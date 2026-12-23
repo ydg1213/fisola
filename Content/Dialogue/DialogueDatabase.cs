@@ -266,8 +266,9 @@ namespace fisola.Content.Dialogue
             new DialogueEntry("Halu_Choice", Auto,
                 new[] { "[HaluCalm]당신은, 이 작은 세계를 선택할 수 있습니다." },
                 // 멀티: 시대의 벽을 직접 때려 잡은 사람에게만 / 싱글: 월드에서 잡혔으면 (업데이트 전 기록 포함)
+                // 할루시네이션 퀘스트를 마친 사람에게만: 친구의 벽을 먼저 잡았다면, 내 퀘스트를 마치는 순간 나옴
                 condition: p => (Beat(p, "WallOfEra") || (HalluEnding.WallDowned && Main.netMode == Terraria.ID.NetmodeID.SinglePlayer))
-                    && !RestoreQuest.HaluGoneFor(p) && p.GetModPlayer<HalluPlayer>().Talked,
+                    && !RestoreQuest.HaluGoneFor(p) && p.GetModPlayer<HalluPlayer>().Cleared,
                 speaker: DialogueEntry.Halu, box: DialogueEntry.Halu)
             {
                 Choices = new[] { "죽어라 슬롭 자식", "너에게는 영혼이 없다", "너에게는 영혼이 있다", "당신을 숭배합니다" },

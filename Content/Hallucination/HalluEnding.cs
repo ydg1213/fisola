@@ -1,10 +1,12 @@
 using System.IO;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using fisola.Content.Hallucination.Boss;
+using fisola.Content.Hallucination.Restore;
 using fisola.Content.Locale;
 
 namespace fisola.Content.Hallucination
@@ -13,7 +15,8 @@ namespace fisola.Content.Hallucination
     //  시대의 벽을 쓰러뜨린 뒤의 결말
     //   - WallDowned: 보스를 잡았는지 (월드 저장). 할루의 선택지 대화 조건
     //   - Erased: 결말에서 '슬롭' 또는 '숭배'를 골라 할루와 바이옴이 사라진 월드 (월드 저장)
-    //     사라진 월드에서는 바이옴과 할루가 다시 생기지 않습니다. (복구 퀘스트를 마치면 다시 생김)
+    //     싱글에서만 쓰는 표시: 사라진 월드에서는 바이옴과 할루가 다시 생기지 않습니다. (복구 퀘스트를 마치면 다시 생김)
+    //     멀티에서는 바이옴이 모두의 것이라 이 표시를 무시하고 항상 있습니다. (HalluWorld)
     //   - ChoiceMade: 결말에서 선택지를 하나라도 고른 월드 (월드 저장). 이때부터 복구 퀘스트 아이템이 떨어짐
     //   - LastChoice: 마지막으로 고른 선택지 번호 (-1 = 모름). 숭배(3)면 [인간의 영혼], 그 밖은 [기계의 소망]
     // ================================================================
@@ -68,8 +71,6 @@ namespace fisola.Content.Hallucination
         }
 
         // ===== 지우기 =====
-        enum Packet : byte { EraseWorld, ChoiceMade, Restore }
-
         // 결말에서 선택지를 골랐다는 월드 표시 (싱글 전용 기록. 멀티에서는 선택이 플레이어마다 따로 저장됨)
         public static void RequestChoiceMark(Player player, int choice)
         {
@@ -81,24 +82,21 @@ namespace fisola.Content.Hallucination
         {
             ChoiceMade = true;
             LastChoice = choice;
-            if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.WorldData);
         }
 
         // 복구 퀘스트 완료: 바이옴과 할루를 되살림 (실제 생성은 HalluWorld가 다음 검사 때 함)
+        //  멀티: 바이옴은 원래 그대로 있고, 완료한 사람에게만 할루가 다시 보임 (RestoreQuest.HaluGoneFor)
         public static void RequestRestore(Player player)
         {
             if (Main.netMode == NetmodeID.SinglePlayer)
                 Restore();
-            else if (Main.netMode == NetmodeID.MultiplayerClient)
-                Send(Packet.Restore);
         }
 
-        static void Send(Packet type)
+        // 멀티에서 복구 퀘스트를 마친 뒤 자기 싱글 월드로 돌아온 경우: 지워진 표시를 풀어 줌 (싱글에서 1초마다)
+        public static void RestoreIfDone(Player player)
         {
-            ModPacket p = ModContent.GetInstance<FisolaMod>().GetPacket();
-            p.Write((byte)type);
-            p.Send();
+            if (Erased && RestoreQuest.All.Any(q => q.IsDone(player)) && !RestoreQuest.Pending(player))
+                Restore();
         }
 
         static void Restore()
@@ -107,8 +105,6 @@ namespace fisola.Content.Hallucination
                 return;
             Erased = false;
             ChoiceMade = true;
-            if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.WorldData);
         }
 
         // 결말 선택에서 부름 (선택한 플레이어의 컴퓨터에서 실행)
@@ -120,28 +116,15 @@ namespace fisola.Content.Hallucination
                 EraseWorld();
         }
 
-        // FisolaNet.Handle에서 첫 바이트(종류)를 읽은 뒤 부름
-        public static void HandlePacket(byte packetType, BinaryReader reader, int whoAmI)
-        {
-            Packet type = (Packet)packetType;
-            if (type == Packet.ChoiceMade)
-                reader.ReadByte();   // 예전 버전과 맞추기 위한 자리 (지금은 보내지 않음)
-            if (Main.netMode != NetmodeID.Server)
-                return;
-            if (type == Packet.EraseWorld)
-                EraseWorld();
-
-            else if (type == Packet.Restore)
-                Restore();
-        }
-
         // 할루시네이션 바이옴의 블럭·벽인지 (이 폴더의 코드로 만든 것만)
         static bool IsHallu(object o) => o != null && o.GetType().Namespace == typeof(HalluEnding).Namespace;
 
-        // 월드에서 할루시네이션 바이옴(블럭·벽)과 할루만 지움 (서버 / 싱글)
+        // 월드에서 할루시네이션 바이옴(블럭·벽)과 할루만 지움 (싱글 전용)
         //  캐릭터의 아이템, 피솔라 등 이 모드의 다른 것들은 그대로 둡니다.
         public static void EraseWorld()
         {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                return;   // 멀티에서는 바이옴이 모두의 것
             Erased = true;
             ChoiceMade = true;
 
@@ -172,8 +155,6 @@ namespace fisola.Content.Hallucination
                     if (!dirty[cx, cy]) continue;
                     int x0 = cx * Chunk, y0 = cy * Chunk;
                     WorldGen.RangeFrame(x0, y0, x0 + Chunk, y0 + Chunk);
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendTileSquare(-1, x0, y0, Chunk, Chunk);
                 }
 
             int halu = ModContent.NPCType<Halu>();
@@ -181,15 +162,9 @@ namespace fisola.Content.Hallucination
             {
                 NPC n = Main.npc[i];
                 if (n.active && n.type == halu)
-                {
                     n.active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, number: i);
-                }
             }
             HalluWorld.Forget();
-            if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.WorldData);
         }
     }
 }

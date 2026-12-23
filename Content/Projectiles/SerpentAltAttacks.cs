@@ -665,8 +665,12 @@ namespace fisola.Content.Projectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(ModContent.BuffType<SerpentWhipTag>(), SerpentAlt.WhipTagTicks);
-            Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;   // 소환수가 이 적을 노림
+            // 표식과 소환수 표적은 채찍을 친 사람에게만 적용
+            if (Projectile.owner == Main.myPlayer)
+            {
+                QuenchMarkNPC.MarkWhip(target, SerpentAlt.WhipTagTicks);
+                Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;   // 소환수가 이 적을 노림
+            }
             Projectile.damage = (int)(Projectile.damage * 0.7f);                    // 여러 적을 맞힐수록 피해 감소 (바닐라 채찍과 같음)
         }
 
@@ -711,17 +715,6 @@ namespace fisola.Content.Projectiles
                 Main.EntitySpriteDraw(tip, end - Main.screenPosition, null, Color.White, rot, new Vector2(tip.Width / 2f, 2f), 1f, SpriteEffects.None, 0);
             }
             return false;
-        }
-    }
-
-    // 채찍 표식: 소환수 피해 증가 (serpent_minion에서 적용)
-    public class SerpentWhipTag : ModBuff
-    {
-        public override string Texture => "Terraria/Images/Buff_" + BuffID.BlandWhipEnemyDebuff;
-
-        public override void SetStaticDefaults()
-        {
-            BuffID.Sets.IsATagBuff[Type] = true;
         }
     }
 }

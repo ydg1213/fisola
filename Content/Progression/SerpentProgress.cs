@@ -163,6 +163,7 @@ namespace fisola
                 case NPCID.Golem: return "Golem";
                 case NPCID.CultistBoss: return "Cultist";
                 case NPCID.DukeFishron: return "DukeFishron";
+                case NPCID.Deerclops: return "Deerclops";   // 맥동의 진주 해금에 사용
                 case NPCID.MoonLordCore: return "MoonLord";
             }
             return null;
@@ -196,6 +197,8 @@ namespace fisola
             if (Main.netMode == NetmodeID.MultiplayerClient)
                 return;
 
+            BossCredit.RememberPart(npc);
+
             // 칼라미티 보스: 때린 기록을 잠시 모아 둠 (처치 판정은 CalamityBossWatcher가 함)
             if (npc.ModNPC != null && npc.ModNPC.Mod.Name == SerpentProgress.CalamityModName && (npc.boss || npc.realLife >= 0))
                 CalamityBossWatcher.RememberHits(npc);
@@ -214,10 +217,14 @@ namespace fisola
             Award(key, BossCredit.Collect(group, npc, parts));
         }
 
-        // 처치 기록을 줌. who = 인정할 플레이어 (null이거나 아무도 안 때렸으면 접속 중인 모두)
+        // 처치 기록을 줌. who = 그 보스를 한 번이라도 때린 플레이어
+        //  멀티: 때린 사람에게만 (아무도 안 때렸으면 아무에게도 주지 않음)
+        //  싱글: 용암·함정 등으로 쓰러져 때린 기록이 없어도 내 처치로 인정
         public static void Award(string key, bool[] who)
         {
-            bool everyone = !BossCredit.AnyOf(who);
+            bool everyone = Main.netMode == NetmodeID.SinglePlayer;
+            if (!everyone && who == null)
+                return;
             for (int i = 0; i < Main.maxPlayers; i++)
             {
                 Player p = Main.player[i];
@@ -316,6 +323,15 @@ namespace fisola
                 SerpentBossTracker.Award(kv.Key, who);   // 이미 잡은 보스를 다시 잡아도 이번에 때린 사람은 인정
                 return;
             }
+        }
+
+        // 게임을 나간 플레이어의 기록을 지움
+        public static void ForgetPlayer(int player)
+        {
+            if (recentHits != null)
+                recentHits[player] = false;
+            foreach (bool[] who in lastCredit.Values)
+                who[player] = false;
         }
 
         static bool AnyAlive(string[] names, int except)

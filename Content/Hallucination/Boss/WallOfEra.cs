@@ -28,6 +28,7 @@ namespace fisola.Content.Hallucination.Boss
 
         // ===== 조정하기 쉬운 숫자들 =====
         public const int LifeMax = 960000;
+        const float LifePerExtraPlayer = 0.2f;    // 멀티: 소환할 때 접속해 있던 사람이 한 명 늘 때마다 체력 +20% (2명 1.2배, 3명 1.4배, 4명 1.6배)
         const int Defense = 90;
         const int ContactDamage = 120;
         public const int ProjDamage = 70;         // 레이저·칼 피해 (게임이 난이도에 맞춰 키움). 깃털·총알·불은 아래 비율로 줄임
@@ -102,6 +103,19 @@ namespace fisola.Content.Hallucination.Boss
                 Music = MusicLoader.GetMusicSlot(Mod, MusicHoly);
             SceneEffectPriority = SceneEffectPriority.BossHigh;
         }
+
+        // 멀티: 소환되는 순간의 인원수에 맞춰 체력을 조금씩 늘림 (모든 난이도). 서버 / 싱글에서만 불림
+        //  싸우는 도중 누가 들어오거나 나가도 체력은 바뀌지 않습니다.
+        public override void OnSpawn(IEntitySource source)
+        {
+            int players = 0;
+            foreach (Player p in Main.ActivePlayers)
+                players++;
+            if (players > 1)
+                NPC.life = NPC.lifeMax = LifeFor(NPC.lifeMax, players);
+        }
+
+        public static int LifeFor(int life, int players) => (int)Math.Round(life * (1.0 + (double)LifePerExtraPlayer * (players - 1)));
 
         public override void ModifyTypeName(ref string typeName)
         {
@@ -364,6 +378,8 @@ namespace fisola.Content.Hallucination.Boss
         // 돌진 방향·남은 거리를 멀티플레이에서 맞춤
         public override void SendExtraAI(System.IO.BinaryWriter writer)
         {
+            writer.Write(NPC.lifeMax);   // 인원수로 늘어난 체력 (받는 쪽은 스스로 계산하지 않음)
+            writer.Write(NPC.life);
             writer.Write(dashAngle);
             writer.Write(dashLeft);
             writer.Write(dashEnd);
@@ -371,6 +387,8 @@ namespace fisola.Content.Hallucination.Boss
 
         public override void ReceiveExtraAI(System.IO.BinaryReader reader)
         {
+            NPC.lifeMax = reader.ReadInt32();
+            NPC.life = reader.ReadInt32();
             dashAngle = reader.ReadSingle();
             dashLeft = reader.ReadSingle();
             dashEnd = reader.ReadInt32();

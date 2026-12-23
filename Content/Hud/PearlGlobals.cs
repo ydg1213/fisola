@@ -12,7 +12,7 @@ namespace fisola.Content.Hud
     // 진주 정보는 발사한 본인 클라이언트만 알고 있으므로, 내가 쏜 검기에만 적용합니다.
     public class PearlProjectile : GlobalProjectile
     {
-        static bool IsSlash(Projectile p) =>
+        internal static bool IsSlash(Projectile p) =>
             p.type == ModContent.ProjectileType<small_slash>() ||
             p.type == ModContent.ProjectileType<big_slash>() ||
             p.ModProjectile is SerpentShot;   // 원거리 탄, 마법 구체
@@ -76,6 +76,34 @@ namespace fisola.Content.Hud
                 return;
 
             Main.LocalPlayer.GetModPlayer<PearlPlayer>().RegisterSlashHit();
+        }
+    }
+
+    // 멀티플레이: 다른 사람이 쏜 검기도 그 사람의 [거대의 진주] 크기대로 보이게 함 (피해 판정은 쏜 사람의 컴퓨터가 함)
+    public class PearlRemoteSize : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        bool done;
+
+        public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => PearlProjectile.IsSlash(entity);
+
+        public override bool PreAI(Projectile projectile)
+        {
+            if (done)
+                return true;
+            done = true;
+            if (Main.netMode == NetmodeID.SinglePlayer || projectile.owner == Main.myPlayer
+                || projectile.owner < 0 || projectile.owner >= Main.maxPlayers)
+                return true;
+            if (Main.player[projectile.owner].GetModPlayer<PearlPlayer>().HasEffect(PearlEffect.Giant))
+            {
+                // 받은 위치는 이미 커진 검기의 왼쪽 위라서, 위치는 그대로 두고 크기만 맞춤
+                float m = PearlTable.GiantRangeMult;
+                projectile.scale *= m;
+                projectile.width = (int)(projectile.width * m);
+                projectile.height = (int)(projectile.height * m);
+            }
+            return true;
         }
     }
 

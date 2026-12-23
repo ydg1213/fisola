@@ -100,6 +100,10 @@ namespace fisola.Content.Skill
                 Attack(target);
 
             Animate(target != null);
+
+            // 멀티플레이: 다른 사람 화면의 소환수 위치가 어긋나지 않게 0.5초마다 맞춤
+            if (Projectile.owner == Main.myPlayer && Main.GameUpdateCount % 30 == (uint)(Projectile.whoAmI % 30))
+                Projectile.netUpdate = true;
         }
 
         // 무기 공격력이 바뀌면(레벨, 먹이, 진주 등) 소환수 피해도 따라가도록 갱신
@@ -246,8 +250,8 @@ namespace fisola.Content.Skill
             if (Projectile.owner == Main.myPlayer)
                 SerpentForm.ApplyProvidence(Main.player[Projectile.owner], ref modifiers);
 
-            // 삼지창 우클릭(채찍)에 맞은 적: 소환수 피해 증가
-            if (target.HasBuff(ModContent.BuffType<fisola.Content.Projectiles.SerpentWhipTag>()))
+            // 삼지창 우클릭(채찍)으로 내가 때린 적: 내 소환수 피해 증가
+            if (Projectile.owner == Main.myPlayer && QuenchMarkNPC.WhipMarked(target))
                 modifiers.SourceDamage *= 1f + fisola.Content.Projectiles.SerpentAlt.WhipTagBonus;
         }
 

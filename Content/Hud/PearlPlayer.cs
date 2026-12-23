@@ -1,11 +1,13 @@
 using fisola.Content.Locale;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using fisola.Content.Net;
 
 namespace fisola.Content.Hud
 {
@@ -41,6 +43,10 @@ namespace fisola.Content.Hud
         public float DaysSpent => (float)(WorldTicks / 86400.0); // 낮 54000 + 밤 32400 = 하루
         public bool HasCrafted(int itemType) => crafted.Contains(itemType);
 
+        // 보스를 잡았는지 (해금 조건). 멀티: 내가 때려 잡은 기록만 / 싱글: 월드에서 잡혔으면 인정
+        public bool Beat(string key, bool worldDowned) =>
+            Player.GetModPlayer<SerpentPlayer>().Has(key) || (worldDowned && Main.netMode == NetmodeID.SinglePlayer);
+
         public bool HasEffect(PearlEffect effect)
         {
             for (int s = 0; s < equipped.Length; s++)
@@ -66,6 +72,49 @@ namespace fisola.Content.Hud
         public void Unequip(int socket)
         {
             equipped[socket] = -1;
+        }
+
+        // ===== 멀티플레이: 장착한 진주를 서버와 다른 사람에게 알림 =====
+        // 아이템 드롭의 행운은 서버가 계산하므로, 서버가 몰라서는 [발견의 진주]가 효과를 내지 못합니다.
+        public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+        {
+            ModPacket p = FisolaNet.Packet(FisolaNet.PearlSync);
+            p.Write((byte)Player.whoAmI);
+            p.Write((sbyte)equipped[0]);
+            p.Write((sbyte)equipped[1]);
+            p.Send(toWho, fromWho);
+        }
+
+        public override void CopyClientState(ModPlayer targetCopy)
+        {
+            var t = (PearlPlayer)targetCopy;
+            t.equipped[0] = equipped[0];
+            t.equipped[1] = equipped[1];
+        }
+
+        public override void SendClientChanges(ModPlayer clientPlayer)
+        {
+            var old = (PearlPlayer)clientPlayer;
+            if (old.equipped[0] != equipped[0] || old.equipped[1] != equipped[1])
+                SyncPlayer(-1, Main.myPlayer, false);
+        }
+
+        public static void HandlePacket(BinaryReader reader, int whoAmI)
+        {
+            int index = reader.ReadByte();
+            int top = reader.ReadSByte(), bottom = reader.ReadSByte();
+            if (Main.netMode == NetmodeID.Server)
+                index = whoAmI;   // 보낸 사람 자신의 값만 받음
+            else if (index == Main.myPlayer)
+                return;
+            if (index < 0 || index >= Main.maxPlayers)
+                return;
+
+            PearlPlayer pp = Main.player[index].GetModPlayer<PearlPlayer>();
+            pp.equipped[0] = Math.Clamp(top, -1, PearlTable.Count - 1);
+            pp.equipped[1] = Math.Clamp(bottom, -1, PearlTable.Count - 1);
+            if (Main.netMode == NetmodeID.Server)
+                pp.SyncPlayer(-1, whoAmI, false);   // 다른 사람들에게 전달
         }
 
         // ===== 제작 기록 (PearlCraftTracker에서 호출) =====
@@ -224,7 +273,7 @@ namespace fisola.Content.Hud
         // 저항의 진주: 디버프 시간이 매 틱 한 번 더 줄어들어 지속시간이 절반이 됨
         public override void PostUpdateMiscEffects()
         {
-            if (!HasEffect(PearlEffect.Resistance))
+            if (Player.whoAmI != Main.myPlayer || !HasEffect(PearlEffect.Resistance))
                 return;
 
             for (int i = 0; i < Player.buffType.Length; i++)

@@ -97,7 +97,7 @@ namespace fisola.Content.Hud
                 Key = "Pulse",
                 DescArgs = new object[] { PulseHitsRequired, PulseBuffTicks / 60 },
                 Effects = PearlEffect.Pulse,
-                IsMet = p => NPC.downedDeerclops,
+                IsMet = p => p.Beat("Deerclops", NPC.downedDeerclops),
             },
             new PearlInfo
             {
@@ -117,7 +117,7 @@ namespace fisola.Content.Hud
             {
                 Key = "Cosmos",
                 Effects = PearlEffect.Giant | PearlEffect.Pulse | PearlEffect.Accuracy | PearlEffect.Swift,
-                IsMet = p => p.IsUnlocked(0) && p.IsUnlocked(1) && p.IsUnlocked(2) && p.IsUnlocked(3) && NPC.downedMoonlord,
+                IsMet = p => p.IsUnlocked(0) && p.IsUnlocked(1) && p.IsUnlocked(2) && p.IsUnlocked(3) && p.Beat("MoonLord", NPC.downedMoonlord),
             },
 
             new PearlInfo

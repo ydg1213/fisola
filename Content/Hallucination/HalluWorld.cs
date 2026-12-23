@@ -13,12 +13,14 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 using fisola.Content.Locale;
+using fisola.Content.Net;
 
 namespace fisola.Content.Hallucination
 {
     // ================================================================
     //  할루시네이션 바이옴: 하늘에 떠 있는 거대한 눈 (가로 500 x 세로 100 칸)
     //   - 기계 보스 3종을 모두 잡으면 하늘의 빈 공간에 한 번만 생깁니다. (위치는 월드에 저장)
+    //   - 월드에 하나뿐이고 멀티에서는 모두가 함께 씁니다. 누가 어떤 결말을 골라도 멀티에서는 사라지지 않습니다.
     //   - 양쪽 눈꼬리의 통로(눈물샘)로 들어가면 가운데 동공 방에 할루가 있습니다.
     //   - 바이옴 블럭은 골렘을 잡은 뒤부터 부술 수 있습니다.
     // ================================================================
@@ -82,7 +84,7 @@ namespace fisola.Content.Hallucination
         // ===== 생성 조건 검사 / 할루 소환 =====
         public override void PostUpdateWorld()
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient || Main.GameUpdateCount % 60 != 0 || HalluEnding.Erased)
+            if (Main.netMode == NetmodeID.MultiplayerClient || Main.GameUpdateCount % 60 != 0)
                 return;
 
             bool anyPlayer = false;
@@ -90,6 +92,18 @@ namespace fisola.Content.Hallucination
                 if (Main.player[i].active) { anyPlayer = true; break; }
             if (!anyPlayer)
                 return;
+
+            // 결말에서 지운 월드 (싱글). 멀티로 열면 바이옴이 다시 생겨 모두가 쓰고, 싱글로 돌아오면 다시 사라짐
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                HalluEnding.RestoreIfDone(Main.LocalPlayer);
+                if (HalluEnding.Erased)
+                {
+                    if (Generated)
+                        HalluEnding.EraseWorld();
+                    return;
+                }
+            }
 
             if (!Generated && NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3)
                 Generate();
@@ -124,20 +138,22 @@ namespace fisola.Content.Hallucination
             Build(EyeX, EyeY);
             Generated = true;
 
-            Color color = new Color(120, 230, 255);
             if (Main.netMode == NetmodeID.Server)
             {
                 for (int x = EyeX - LipLength - 2; x < EyeX + EyeW + LipLength + 2; x += 40)
                     for (int y = EyeY - 12; y < EyeY + EyeH + 2; y += 40)
                         NetMessage.SendTileSquare(-1, x, y, 40, 40);
                 NetMessage.SendData(MessageID.WorldData);
-                ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(L.In(ModLanguage.English, "hallu.spawn")), color);
+                FisolaNet.Packet(FisolaNet.HalluSpawned).Send();   // 각자 고른 언어로 표시
             }
             else
             {
-                FText.Chat(L.T("hallu.spawn"), color);
+                AnnounceSpawn();
             }
         }
+
+        // "하늘에서 거대한 시선이 느껴집니다..." (받는 사람의 언어로)
+        internal static void AnnounceSpawn() => FText.Chat(L.T("hallu.spawn"), new Color(120, 230, 255));
 
         // 하늘에서 (눈 + 여유) 크기의 완전히 빈 자리를 찾음. 월드 가운데에 가까운 곳 우선.
         static bool FindSpot(out int bestX, out int bestY)

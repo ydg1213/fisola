@@ -24,7 +24,7 @@ namespace fisola.Content.Dialogue
         // 대화 중에는 이동, 점프, 공격을 막음 (스페이스바가 점프로 먹히는 것도 방지)
         public override void SetControls()
         {
-            if (!DialogueManager.InputBlocked)
+            if (Player.whoAmI != Main.myPlayer || !DialogueManager.InputBlocked)
                 return;
 
             Player.controlLeft = false;

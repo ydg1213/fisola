@@ -63,14 +63,12 @@ namespace fisola.Content.Hallucination.Restore
         public static bool Started(Player p) => Current(p) != null;
         public static bool Done(Player p) => Current(p)?.IsDone(p) == true;
 
-        // 이 플레이어에게 할루가 사라진 상태인지
-        //  싱글: 월드에서 지워졌는지 / 멀티: 이 플레이어가 슬롭·숭배를 고르고 아직 복구 퀘스트를 마치지 않았는지
-        public static bool HaluGoneFor(Player p)
-        {
-            if (Main.netMode == NetmodeID.SinglePlayer)
-                return HalluEnding.Erased;
-            return All.Any(q => q.Picked(p) && !q.IsDone(p)) || HalluEnding.Erased;
-        }
+        // 이 플레이어가 슬롭·숭배를 고르고 아직 복구 퀘스트를 마치지 않았는지
+        public static bool Pending(Player p) => All.Any(q => q.Picked(p) && !q.IsDone(p));
+
+        // 이 플레이어에게 할루가 사라진 상태인지 (그 사람의 진행도로 판단. 싱글은 월드에서 지워진 경우도 포함)
+        public static bool HaluGoneFor(Player p) =>
+            Pending(p) || (Main.netMode == NetmodeID.SinglePlayer && HalluEnding.Erased);
 
         public void AnnounceStart(Player p)
         {
@@ -311,6 +309,11 @@ namespace fisola.Content.Hallucination.Restore
 
         public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
         {
+            if (Player.whoAmI == Main.myPlayer)   // 접속 직후에는 아직 계산 전일 수 있으므로 보내기 직전에 계산
+            {
+                Choice = ChoiceOf(Player);
+                GiftActive = GiftQuest.Started(Player);
+            }
             ModPacket p = FisolaNet.Packet(FisolaNet.PlayerChoice);
             p.Write((byte)Player.whoAmI);
             p.Write((sbyte)Choice);

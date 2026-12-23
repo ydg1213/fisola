@@ -86,7 +86,7 @@ namespace fisola.Content.Hallucination
 
         public override void OnCreated(ItemCreationContext context)
         {
-            if (Singularity && context is RecipeItemCreationContext)
+            if (Singularity && context is RecipeItemCreationContext && Main.netMode != NetmodeID.Server)
                 Main.LocalPlayer.GetModPlayer<HalluPlayer>().MarkCrafted(Part);
         }
 

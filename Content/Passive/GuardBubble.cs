@@ -110,6 +110,7 @@ namespace fisola.Content.Passive
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 5;
+            Projectile.netImportant = true;   // 나중에 접속한 사람에게도 보이게
         }
 
         public override void AI()

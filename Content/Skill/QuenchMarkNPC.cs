@@ -17,6 +17,13 @@ namespace fisola.Content.Skill
 
         public int Timer;
 
+        // 채찍 표식: 맞은 적은 잠시 동안 '채찍을 친 사람의' 소환수에게 더 큰 피해를 받음
+        //  두 표식 모두 때린 사람의 컴퓨터에만 기록되므로, 다른 플레이어의 공격에는 적용되지 않습니다.
+        public int WhipTimer;
+
+        public static void MarkWhip(NPC npc, int ticks) => npc.GetGlobalNPC<QuenchMarkNPC>().WhipTimer = ticks;
+        public static bool WhipMarked(NPC npc) => npc.GetGlobalNPC<QuenchMarkNPC>().WhipTimer > 0;
+
         public static void Mark(NPC npc)
         {
             npc.GetGlobalNPC<QuenchMarkNPC>().Timer = MarkTicks; // 다시 맞으면 7초로 갱신
@@ -24,6 +31,9 @@ namespace fisola.Content.Skill
 
         public override void PostAI(NPC npc)
         {
+            if (WhipTimer > 0)
+                WhipTimer--;
+
             if (Timer <= 0)
                 return;
 
