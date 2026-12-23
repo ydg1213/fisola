@@ -1,0 +1,333 @@
+# fisola language table. Columns: key / ko / en / zh / ja / ru / at (at = Atlantean whale-speak)
+# Edit any cell freely. Keep {0}, {1}... placeholders. \n is a line break. Empty cell = English is used.
+key	ko	en	zh	ja	ru	at
+lang.title	언어 선택	Choose a language	选择语言	言語を選択	Выбор языка	Glushaa glu shaablosho
+lang.help	이 모드의 글자만 바뀌어요 · 아이템 이름과 게임 기본 글자는 그대로예요	Only this mod's text changes · Item names and the base game stay as they are	只会改变本模组的文字 · 物品名称和游戏本体文字保持不变	このMODの文字だけが変わるよ · アイテム名とゲーム本体の文字はそのまま	Меняется только текст этого мода · Названия предметов и сама игра не меняются	Oonglu mubly gwanu lublla lubluboon · Ooka sholla oo glu glurro kalub ruoo ploo llarro ploo
+lang.inUse	사용 중	In use	使用中	使用中	Используется	Oo ee
+lang.name.0	한국어	Korean	韩语	韓国語	Корейский	Blooon
+lang.name.1	영어	English	英语	英語	Английский	Llawaglu
+lang.name.2	중국어 (간체)	Chinese (Simplified)	简体中文	中国語（簡体字）	Китайский (упрощённый)	Meerromee (Shoblyeeoo)
+lang.name.3	일본어	Japanese	日语	日本語	Японский	Nukagwa
+lang.name.4	러시아어	Russian	俄语	ロシア語	Русский	Lubplooka
+lang.name.5	아틀란티스어 (고래 말투)	Atlantean (whale-speak)	亚特兰蒂斯语（鲸鱼腔）	アトランティス語（クジラ語）	Атлантский (китовый)	Kameeee (nubub-ploolla)
+common.locked	잠김	Locked	已锁定	ロック中	Заблокировано	Oonsho
+common.scroll	마우스 휠로 넘기기 ({0}/{1})	Scroll with the mouse wheel ({0}/{1})	滚动鼠标滚轮翻页（{0}/{1}）	マウスホイールでめくる（{0}/{1}）	Листайте колёсиком мыши ({0}/{1})	Eeoon muee glu rulla meebub ({0}/{1})
+key.none	미지정	Unbound	未设置	未設定	Не назначено	Lubnumu
+npc.talk	[우클릭] 대화	[Right-click] Talk	[右键] 对话	[右クリック] 話す	[ПКМ] Поговорить	[Bloru-llagwa] Kamee
+dlg.FirstMeet.0	(흐음... 앗! 사람이다!)	(Hmm... Oh! A person!)	（嗯……啊！是人类！）	（むにゃ…あっ！人だ！）	(Хм... Ой! Человек!)	(Gwa... Bly! Glu warro!)
+dlg.FirstMeet.1	(혹시 날 보러 와준거야? 헤헤.)	(Did you come all this way to see me? Hehe.)	（你是特地来看我的吗？嘿嘿。）	（もしかして、わたしに会いに来てくれたの？えへへ。）	(Ты пришёл повидать меня? Хе-хе.)	(Lub wa ploorro ee mubly ee wa ru oon? Ploomee.)
+dlg.FirstMeet.2	(음... 이걸 받아줘! 이걸 가지고 있으면 나랑 함께할 수 있어!)	(Um... please take this! As long as you have it, we can be together!)	（嗯……收下这个吧！只要带着它，我们就能在一起！）	（えっと…これ、受け取って！これを持ってれば、わたしと一緒にいられるよ！）	(Эм... Возьми это! Пока оно у тебя, мы сможем быть вместе!)	(Shaa... shomee oooon mubly! Ploo karro ploo wa sholub glu, gwa ploo ee llagwanu!)
+dlg.LostWeapon.0	(버리지 마! 난 혼자 남기 싫어...)	(Don't throw me away! I don't want to be left alone...)	（不要丢下我！我不想一个人……）	（捨てないで！ひとりぼっちはいやだよ…）	(Не бросай меня! Я не хочу оставаться одна...)	(Plooru llablo oon oonmu! Ee plooru llablo wa ee glushaa meeee...)
+dlg.Level6.0	(벌써 여기까지 왔어. 잘했어!)	(You've already come this far. Well done!)	（已经走到这一步了。做得好！）	（もうここまで来たんだね。よくやったよ！）	(Ты уже так далеко зашёл. Молодец!)	(Meesho kaooee ploorro mubly lub. Muru gwasho!)
+dlg.Level8.0	(바다의 힘을 보여줄께!!)	(I'll show you the power of the sea!!)	（让你见识一下大海的力量！！）	（海の力を見せてあげる！！）	(Я покажу тебе силу моря!!)	(Rrooo meeoo wa glu lubmu mee glu glu!!)
+dlg.Level8.1	(흐흐흐...)	(Hehehe...)	（嘿嘿嘿……）	（ふふふ…）	(Хи-хи-хи...)	(Bubbub...)
+dlg.Quest_SeaSerpent_Start.0	(유황바다에서 끈적하고 소름끼치는 놈을 만났어!)	(I met a slimy, creepy thing in the Sulphurous Sea!)	（我在硫磺海遇到了一个黏糊糊、让人起鸡皮疙瘩的家伙！）	（硫黄の海で、ねばねばした気持ち悪いやつに会ったの！）	(Я встретила в Сернистом море склизкую жуткую тварь!)	(Ee blo glu karu, rronu sholla oo glu Rrolubgluee Glu!)
+dlg.Quest_SeaSerpent_Start.1	(그 지렁이 놈 좀 혼내줘!)	(Teach that worm a lesson!)	（帮我教训一下那条大虫子！）	（あのミミズをこらしめて！）	(Проучи этого червяка!)	(Buboon eeoon blylla glu mulub!)
+dlg.Quest_SeaSerpent_Clear.0	(와! 이제 유황바다에서 노는것도 문제 없겠다!)	(Wow! Now I can play in the Sulphurous Sea without any trouble!)	（哇！以后在硫磺海玩也没问题啦！）	（わあ！これで硫黄の海でも安心して遊べるね！）	(Ура! Теперь можно спокойно играть в Сернистом море!)	(Ru! Shaa Ee ploo llaoo oo glu Rrolubgluee Glu kamuwa gwa eelubwa!)
+dlg.Quest_SeaSerpent_Clear.1	(선물을 줄게. 내 힘이 널 수호할거야.)	(Here's a gift. My power will protect you.)	（送你一份礼物。我的力量会守护你。）	（プレゼントをあげる。わたしの力があなたを守ってくれるよ。）	(Вот тебе подарок. Моя сила будет тебя защищать.)	(Blowa glu shaabub. Lla lubmu gwanu meeooploo wa.)
+dlg.Quest_Leviathan_Start.0	(바다에서 사람을 홀리는 이상한 녀석을 조심해. 거대한 괴물이 널 잡아먹을거라구.)	(Watch out for the strange one who lures people at sea. A giant monster will gobble you up.)	（小心海里那个会迷惑人的怪家伙。巨大的怪物会把你吃掉的。）	（海で人を惑わす変なやつに気をつけて。大きな怪物に食べられちゃうよ。）	(Остерегайся странной особы, что заманивает людей в море. Огромное чудище тебя проглотит.)	(Meeblo ka glu glu shaalubru oon ka ruploo buboo mee glu. Glu nuee gwallawa gwanu eewa wa ee.)
+dlg.Quest_Leviathan_Clear.0	(바다가 안정을 되찾았네? 너 진짜 강하구나?)	(The sea has calmed down? You're really strong, huh?)	（大海恢复平静了？你真的好强啊？）	（海が落ち着いたね？あなた、ほんとに強いんだね？）	(Море успокоилось? Ты и правда силён, да?)	(Glu glu sho shomu gwawa? Ruoon nuru blyploo, nu?)
+dlg.Quest_Fishron_Start.0	(바다공작이 날 때렸어! 히잉...!)	(The Sea Duke hit me! Waaah...!)	（海公爵打我！呜呜……！）	（海の公爵にぶたれた！ふえぇ…！）	(Морской герцог меня ударил! Уа-а...!)	(Glu Glu Nusho oo oon! Rroka...!)
+dlg.Quest_Fishron_Clear.0	(바다공작이 떠난 뒤 힘이 넘쳐! 너도 그놈처럼 돌진할 수 있어.)	(Since the Sea Duke left, I'm full of energy! Now you can charge just like him.)	（海公爵走后我浑身是劲！你也能像它那样冲刺了。）	（海の公爵がいなくなって力があふれてる！あなたもあいつみたいに突進できるよ。）	(С тех пор как герцог ушёл, я полна сил! Теперь ты можешь делать рывок, как он.)	(Blobly glu Glu Nusho glushaa, Mee gluoo mee ploobub! Shaa wa ploo gwalla shaanu blyglu gwa.)
+dlg.Quest_OldDuke_Start.0	(공작 할아버지가 왔는데... 한참 안 씻었나봐...)	(Grandpa Duke showed up... I don't think he's bathed in ages...)	（公爵老爷爷来了……他好像很久没洗澡了……）	（公爵おじいちゃんが来たんだけど…ずっとお風呂に入ってないみたい…）	(Пришёл дедушка-герцог... кажется, он давно не мылся...)	(Bubshaaoon Nusho mugwa ee... Ee plooru kashaa ruoo mubub oo gwabub...)
+dlg.Quest_OldDuke_Clear.0	(바다가 정말 원래의 힘을 되찾았어!)	(The sea has truly regained its original power!)	（大海真的恢复了原本的力量！）	（海がほんとうに元の力を取り戻したよ！）	(Море по-настоящему вернуло свою силу!)	(Glu glu sho muglu lubeeoo blo nublooo lubmu!)
+dlg.Idle.0	(헤헤...)	(Hehe...)	（嘿嘿……）	（えへへ…）	(Хе-хе...)	(Ploomee...)
+msg.gotSerpent	세르펜트를 받았습니다!	You received the Serpent!	获得了塞尔彭特！	セルペントを受け取りました！	Вы получили Серпент!	Wa bubllashaa glu Wameeglu!
+msg.skillUnlocked	스킬이 해금되었습니다! [{0}] 키로 사용할 수 있습니다.	Skill unlocked! Press [{0}] to use it.	技能已解锁！按 [{0}] 键使用。	スキルが解放されました！[{0}] キーで使えます。	Навык открыт! Нажмите [{0}], чтобы использовать его.	Nunu wawawa! Eeploo [{0}] wa ee glu.
+msg.levelUp	세르펜트가 레벨 {0}이(가) 되었습니다!	The Serpent reached level {0}!	塞尔彭特升到了 {0} 级！	セルペントがレベル {0} になりました！	Серпент достиг уровня {0}!	Glu Wameeglu plookably muploo {0}!
+msg.providence	패시브 [별을 꺼트리는 대양]을 얻었습니다!	Gained the passive [Star-Quenching Ocean]!	获得被动 [熄灭星辰的大洋]！	パッシブ [星を消す大洋] を獲得しました！	Получено пассивное умение [Океан, гасящий звёзды]!	Shooon glu blybubsho [Rroglu-Gwarrolub Rromee]!
+msg.questStart	퀘스트 시작: [{0}] {1} 처치	Quest started: [{0}] Defeat {1}	任务开始：[{0}] 击败{1}	クエスト開始：[{0}] {1}を倒す	Задание начато: [{0}] победить: {1}	Mublo oorrobly: [{0}] Nuee {1}
+msg.questDone	퀘스트 [{0}] 완료! 패시브 [{1}]을(를) 얻었습니다.	Quest [{0}] complete! Gained the passive [{1}].	任务 [{0}] 完成！获得被动 [{1}]。	クエスト [{0}] 完了！パッシブ [{1}] を獲得しました。	Задание [{0}] выполнено! Получено пассивное умение [{1}].	Mublo [{0}] lubrushaa! Shooon glu blybubsho [{1}].
+msg.skillLocked	아직 스킬을 사용할 수 없습니다. (레벨 {0}에 해금)	You can't use the skill yet. (Unlocks at level {0})	还不能使用技能。（{0}级解锁）	まだスキルを使えません。（レベル {0} で解放）	Навык пока недоступен. (Открывается на уровне {0})	Wa blymee ee glu nunu gwa. (Blyshooo mee muploo {0})
+msg.dashLocked	아직 돌진을 사용할 수 없습니다. (레벨 {0}에 해금)	You can't dash yet. (Unlocks at level {0})	还不能冲刺。（{0}级解锁）	まだ突進を使えません。（レベル {0} で解放）	Рывок пока недоступен. (Открывается на уровне {0})	Wa blymee ploonu gwa. (Blyshooo mee muploo {0})
+msg.cooldown	재사용 대기 중... ({0}초)	On cooldown... ({0}s)	冷却中……（{0}秒）	クールダウン中…（{0}秒）	Перезарядка... ({0} с)	Ru waoonshaa... ({0}bub)
+msg.noEnergy	에너지가 부족합니다. ({0}/{1})	Not enough energy. ({0}/{1})	能量不足。（{0}/{1}）	エネルギーが足りません。（{0}/{1}）	Недостаточно энергии. ({0}/{1})	Bub ploosho ploobub. ({0}/{1})
+msg.pearlUnlocked	[{0}]을(를) 해금했습니다!	Unlocked [{0}]!	解锁了 [{0}]！	[{0}] を解放しました！	Открыто: [{0}]!	Wawawa [{0}]!
+boss.EyeOfCthulhu	크툴루의 눈	Eye of Cthulhu	克苏鲁之眼	クトゥルフの目	Глаз Ктулху	Nu mee Eebubee
+boss.BrainOrEater	크툴루의 뇌 또는 세상을 먹는 자	Brain of Cthulhu or Eater of Worlds	克苏鲁之脑或世界吞噬怪	クトゥルフの脳またはイーター・オブ・ワールド	Мозг Ктулху или Пожиратель миров	Oonshaa mee Eebubee wa Lubblo mee Wablo
+boss.QueenBee	여왕벌	Queen Bee	蜂王	クイーン・ビー	Королева пчёл	Rrooo Oon
+boss.Skeletron	스켈레트론	Skeletron	骷髅王	スケルトロン	Скелетрон	Oobloee
+boss.WallOfFlesh	월 오브 플래시	Wall of Flesh	血肉墙	ウォール・オブ・フレッシュ	Стена плоти	Bloru mee Rroshaa
+boss.Twins	쌍둥이	The Twins	双子魔眼	ツインズ	Близнецы	Glu Wamu
+boss.Destroyer	파괴자	The Destroyer	毁灭者	デストロイヤー	Уничтожитель	Glu Bubmeebub
+boss.SkeletronPrime	스켈레트론 프라임	Skeletron Prime	机械骷髅王	スケルトロン・プライム	Скелетрон Прайм	Oobloee Warro
+boss.Plantera	플랜테라	Plantera	世纪之花	プランテラ	Плантера	Gluoolub
+boss.Golem	골렘	Golem	石巨人	ゴーレム	Голем	Oonru
+boss.Cultist	광신도	Lunatic Cultist	拜月教邪教徒	ルナティック・カルティスト	Безумный культист	Gwaplooru Oonploomee
+boss.MoonLord	문로드	Moon Lord	月亮领主	ムーンロード	Лунный лорд	Meeka Lubnu
+boss.Providence	프로비던스	Providence	亵渎天神	プロビデンス	Провиденс	Wawashogwa
+boss.StormWeaver	스톰 위버	Storm Weaver	风暴编织者	ストームウィーバー	Ткач бури	Bubwa Blooo
+boss.CeaselessVoid	끝없는 공허	Ceaseless Void	无尽虚空	シースレス・ヴォイド	Бесконечная пустота	Plooplooshaa Llablo
+boss.Signus	시그누스	Signus	西格纳斯	シグナス	Сигнус	Rubly
+boss.Polterghast	폴터가스트	Polterghast	噬魂幽花	ポルターガスト	Полтергаст	Eemumeeka
+boss.DevourerOfGods	디오갓	Devourer of Gods	神明吞噬者	デバウアー・オブ・ゴッズ	Пожиратель богов	Gwarurro mee Nuoon
+boss.Yharon	야론	Yharon	犽戎	ヤーロン	Ярон	Bubsho
+boss.ExoMechs	엑소 메카	Exo Mechs	星流巨械	エクソメカ	Экзо-мехи	Gwa Mugwa
+boss.AquaticScourge	바다뱀	Aquatic Scourge	渊海灾虫	アクアティック・スカージ	Водный бич	Shaaruka Oonplooee
+boss.LeviathanAnahita	레비아탄&아나히타	Leviathan & Anahita	利维坦和阿娜希塔	リヴァイアサン＆アナヒタ	Левиафан и Анахита	Mumeesho & Rroruwa
+boss.DukeFishron	듀크 피시론	Duke Fishron	猪龙鱼公爵	デューク・フィッシュロン	Герцог Рыброн	Nusho Oorrobly
+boss.OldDuke	올드 듀크	The Old Duke	老核弹	オールドデューク	Старый герцог	Glu Oo Nusho
+quest.SeaSerpent.passive	수호의 물거품	Guardian Bubble	守护泡沫	守護の泡	Защитный пузырь	Ookagwa Sholla
+quest.SeaSerpent.desc	피격 1회를 막는 보호막 (상태이상 포함), 깨지면 {0}초 뒤 재생성	A shield that blocks one hit (debuffs included); regrows {0}s after breaking	抵挡1次受击的护盾（包括异常状态），破裂后{0}秒重新生成	被弾を1回防ぐバリア（状態異常も含む）、割れると{0}秒後に再生成	Щит, блокирующий один удар (включая дебаффы); восстанавливается через {0} с после разрушения	Glu runu eeoon karro oon oo (rugwaglu gwamurro); eeoorro {0}bub rrobub wagwawa
+quest.Leviathan.passive	조류의 맥동	Tidal Pulse	潮汐脉动	潮流の脈動	Пульс прилива	Kamu Blybub
+quest.Leviathan.desc	에너지 충전 시간 {0}초 → {1}초	Energy charge time {0}s → {1}s	能量充能时间 {0}秒 → {1}秒	エネルギーのチャージ時間 {0}秒 → {1}秒	Время зарядки энергии {0} с → {1} с	Ploobub gwalla meeru {0}bub → {1}bub
+quest.Fishron.passive	급류의 질주	Torrent Rush	急流疾驰	急流の疾走	Рывок стремнины	Gwaruoon Shoru
+quest.Fishron.desc	돌진 대미지, 속도, 무적 시간 증가	Increases dash damage, speed and invincibility time	提高冲刺伤害、速度和无敌时间	突進のダメージ・速度・無敵時間が増加	Увеличивает урон, скорость и время неуязвимости рывка	Lubblyrro ploonu eemee, warro oo nubloblymee meeru
+quest.OldDuke.passive	황산 군주의 격노	Wrath of the Sulphur Lord	硫磺君主之怒	硫黄の君主の激怒	Ярость Сернистого владыки	Karro mee glu Washomee Lubnu
+quest.OldDuke.desc	레벨 8 스킬 버프 {0}초 → {1}초, 공격력 +{2}% → +{3}%	Level 8 skill buff {0}s → {1}s, damage +{2}% → +{3}%	8级技能增益 {0}秒 → {1}秒，攻击力 +{2}% → +{3}%	レベル8スキルのバフ {0}秒 → {1}秒、攻撃力 +{2}% → +{3}%	Бафф навыка 8 уровня {0} с → {1} с, урон +{2}% → +{3}%	Muploo 8 nunu glulub {0}bub → {1}bub, eemee +{2}% → +{3}%
+quest.tip.passives	패시브: {0}	Passives: {0}	被动：{0}	パッシブ：{0}	Пассивные умения: {0}	Oonglublo: {0}
+quest.tip.progress	퀘스트 [{0}]: {1} 처치	Quest [{0}]: Defeat {1}	任务 [{0}]：击败{1}	クエスト [{0}]：{1}を倒す	Задание [{0}]: победить: {1}	Mublo [{0}]: Nuee {1}
+quest.tip.done	퀘스트 [{0}]: 목표 달성!	Quest [{0}]: Objective complete!	任务 [{0}]：目标达成！	クエスト [{0}]：目標達成！	Задание [{0}]: цель выполнена!	Mublo [{0}]: Gluploorro lubrushaa!
+tip.level	레벨 {0}	Level {0}	等级 {0}	レベル {0}	Уровень {0}	Muploo {0}
+tip.maxLevel	최대 레벨입니다	Max level	已达最高等级	最大レベルです	Максимальный уровень	Ploo muploo
+tip.next	다음 레벨(Lv.{0}): {1} 처치	Next level (Lv.{0}): Defeat {1}	下一级（Lv.{0}）：击败{1}	次のレベル（Lv.{0}）：{1}を倒す	Следующий уровень (ур. {0}): победить: {1}	Eebly muploo (Sho.{0}): Nuee {1}
+tip.alt.sword	[우클릭] 길게 눌러 차징한 뒤 놓으면 거대한 물결 검기를 발사 (무기 공격력의 {0}%)	[Right-click] Hold to charge, release to fire a huge wave slash ({0}% of weapon damage)	[右键] 长按蓄力后松开，发射巨大的波浪剑气（武器攻击力的{0}%）	[右クリック] 長押しでチャージし、離すと巨大な波の剣気を発射（武器攻撃力の{0}%）	[ПКМ] Удерживайте для зарядки и отпустите, чтобы выпустить огромную волну ({0}% урона оружия)	[Bloru-llagwa] Walla wa gwalla, nurusho wa gwaploo glu nugwa rulla lubnu ({0}% mee plooploo eemee)
+tip.alt.gun	[우클릭] 길게 눌러 장전한 뒤 좌클릭을 누르는 동안 큰 탄을 초당 {0}발 연사 (최대 {1:0.#}초, 발당 무기 공격력의 {2}%)	[Right-click] Hold to load, then hold left-click to fire {0} big bullets per second (up to {1:0.#}s, {2}% of weapon damage each)	[右键] 长按装填，之后按住左键每秒连射{0}发大子弹（最多{1:0.#}秒，每发为武器攻击力的{2}%）	[右クリック] 長押しで装填し、左クリックを押している間、大きな弾を毎秒{0}発連射（最大{1:0.#}秒、1発あたり武器攻撃力の{2}%）	[ПКМ] Удерживайте для зарядки, затем держите ЛКМ, чтобы стрелять {0} крупными пулями в секунду (до {1:0.#} с, {2}% урона оружия за пулю)	[Bloru-llagwa] Walla wa plooka, lubmu walla glushaa-llagwa wa gwaploo {0} mu blyluboo ee gwaoo (ee wa {1:0.#}bub, {2}% mee plooploo eemee washo)
+tip.alt.staff	[우클릭] {0:0.#}초 캐스팅 후 누르고 있는 동안 레이저 발사 (무기 공격력의 {1}%, 초당 {2}회 · 초당 마나 {3})	[Right-click] After a {0:0.#}s cast, fires a laser while held ({1}% of weapon damage, {2} hits/s · {3} mana/s)	[右键] 施法{0:0.#}秒后，按住期间发射激光（武器攻击力的{1}%，每秒{2}次 · 每秒消耗{3}点魔力）	[右クリック] {0:0.#}秒の詠唱後、押している間レーザーを発射（武器攻撃力の{1}%、毎秒{2}回 · 毎秒マナ{3}）	[ПКМ] После каста {0:0.#} с стреляет лазером, пока кнопка зажата ({1}% урона оружия, {2} удара/с · {3} маны/с)	[Bloru-llagwa] Rrobub glu {0:0.#}bub nuru, nuwa glu eeoon buboo buboo ({1}% mee plooploo eemee, {2} kaoon/bub · {3} lublub/bub)
+tip.alt.summon	[우클릭] 채찍 공격 · 맞은 적을 소환수가 집중 공격하고 소환수 피해 +{0}% · 사거리 x{1:0.##}	[Right-click] Whip attack · Minions focus the struck enemy and deal +{0}% damage · Range x{1:0.##}	[右键] 鞭子攻击 · 仆从集中攻击被击中的敌人，仆从伤害 +{0}% · 射程 x{1:0.##}	[右クリック] ムチ攻撃 · 当たった敵を召喚獣が集中攻撃し、召喚獣のダメージ +{0}% · 射程 x{1:0.##}	[ПКМ] Удар кнутом · Миньоны атакуют задетого врага и наносят +{0}% урона · Дальность x{1:0.##}	[Bloru-llagwa] Sholub mumu · Glushoru oonshaa glu blolub oongwa oo oonbub +{0}% eemee · Bublla sho{1:0.##}
+tip.passive.sword	[별을 꺼트리는 대양] 본체에 맞은 적은 {0}초간 검기 피해 +{1}%	[Star-Quenching Ocean] Enemies struck by the blade take +{1}% sword wave damage for {0}s	[熄灭星辰的大洋] 被剑身击中的敌人在{0}秒内受到的剑气伤害 +{1}%	[星を消す大洋] 本体に当たった敵は{0}秒間、剣気のダメージ +{1}%	[Океан, гасящий звёзды] Враги, задетые клинком, получают +{1}% урона от волн в течение {0} с	[Rroglu-Gwarrolub Rromee] Oonrroglu blolub ru glu plooploo oooon +{1}% lubgwa rulla eemee glu {0}bub
+tip.passive.shooter	[별을 꺼트리는 대양] 적중할 때마다 {0}% 확률로 {1} 피해 +{2}%	[Star-Quenching Ocean] Each hit has a {0}% chance to grant +{2}% {1} damage	[熄灭星辰的大洋] 每次命中有{0}%几率使{1}伤害 +{2}%	[星を消す大洋] 命中するたびに{0}%の確率で{1}のダメージ +{2}%	[Океан, гасящий звёзды] Каждое попадание с шансом {0}% даёт +{2}% урона ({1})	[Rroglu-Gwarrolub Rromee] Washo oo sho glu {0}% blolla wa plooru +{2}% {1} eemee
+tip.passive.summon	[별을 꺼트리는 대양] 소환수가 적중할 때마다 {0}% 확률로 피해 +{1}%	[Star-Quenching Ocean] Each minion hit has a {0}% chance to grant +{1}% damage	[熄灭星辰的大洋] 仆从每次命中有{0}%几率使伤害 +{1}%	[星を消す大洋] 召喚獣が命中するたびに{0}%の確率でダメージ +{1}%	[Океан, гасящий звёзды] Каждое попадание миньона с шансом {0}% даёт +{1}% урона	[Rroglu-Gwarrolub Rromee] Washo oonoon oo sho glu {0}% blolla wa plooru +{1}% eemee
+shot.bullet	탄	bullet	子弹	弾	пули	ploolla
+shot.orb	마법 구체	magic orb	魔法球	魔法の球	магической сферы	glubly oo
+form.line.gun	[원거리 형태] 탄약을 소모하지 않고 탄을 발사합니다	[Ranged form] Fires bullets without using ammo	[远程形态] 不消耗弹药发射子弹	[遠距離形態] 弾薬を消費せずに弾を発射します	[Дальняя форма] Стреляет пулями без расхода патронов	[Lubmee llaoon] Nuwa blyluboo kamuwa shaawa oonoo
+form.line.staff	[마법 형태] 마나 {0} 소모 · 검기의 2배 개수, 절반 피해의 마법 구체를 발사합니다	[Magic form] Costs {0} mana · Fires twice as many magic orbs as sword waves, at half damage	[魔法形态] 消耗{0}点魔力 · 发射数量为剑气2倍、伤害减半的魔法球	[魔法形態] マナ{0}消費 · 剣気の2倍の数で、半分のダメージの魔法の球を発射します	[Магическая форма] Тратит {0} маны · Выпускает вдвое больше магических сфер с половинным уроном	[Glubly llaoon] Plooblo {0} lublub · Nuwa shaalla ploo oooo glubly llanu ploo lubgwa bloglu, mee walub eemee
+form.line.summon	[소환 형태] 사용할 때마다 소환수 1마리 (소환 칸 1) · 소환수 피해는 무기 공격력의 {0}%	[Summon form] Summons 1 minion per use (1 minion slot) · Minion damage is {0}% of weapon damage	[召唤形态] 每次使用召唤1个仆从（占1个召唤栏） · 仆从伤害为武器攻击力的{0}%	[召喚形態] 使うたびに召喚獣1体（召喚枠1） · 召喚獣のダメージは武器攻撃力の{0}%	[Форма призыва] Призывает 1 миньона за использование (1 слот) · Урон миньона — {0}% урона оружия	[Luboo llaoon] Shoblynu 1 oonoon ee ee (1 oonoon muoo) · Oonoon eemee rro {0}% mee plooploo eemee
+buff.pulse.name	맥동	Pulse	脉动	脈動	Пульс	Blybub
+buff.pulse.tip	체력 재생 증가, 회복 물약 효과 +{0}%	Increased life regeneration, healing potions +{0}%	生命再生提高，治疗药水效果 +{0}%	HP再生が増加、回復ポーションの効果 +{0}%	Повышенная регенерация здоровья, лечебные зелья +{0}%	Sholubgwa oonbub bubwaruru, mugwasho shonurro +{0}%
+hud.btn.feed	먹이주기	Feed	喂食	ごはん	Кормить	Rrorro
+hud.btn.socket	소켓	Sockets	镶嵌槽	ソケット	Гнёзда	Rrooonblo
+hud.btn.form	형태 변환	Change Form	形态转换	形態変換	Смена формы	Blooo Llaoon
+hud.btn.mutation	유전자 변이	Mutation	基因变异	遺伝子変異	Мутация	Blyshaawa
+hud.btn.wardrobe	옷 갈아입히기	Wardrobe	换装	着せ替え	Гардероб	Plooblybly
+hud.btn.language	언어 변경	Language	语言	言語	Язык	Shaablosho
+hud.close	[{0}] 키로 닫기	Press [{0}] to close	按 [{0}] 键关闭	[{0}] キーで閉じる	Нажмите [{0}], чтобы закрыть	Eeploo [{0}] wa karro
+hud.feed.max	이 음식은 더 먹일 수 없어요 (최대 {0}개)	She can't eat any more of this (max {0})	这种食物不能再喂了（最多{0}个）	この食べ物はもうあげられないよ（最大{0}個）	Этой еды больше дать нельзя (максимум {0})	Gwa blymee gwa gwa meeshaa mee mubly (ploo {0})
+hud.feed.none	인벤토리에 재료가 없어요	You don't have any in your inventory	背包里没有这种食材	インベントリに材料がないよ	В инвентаре этого нет	Wa plooru sholub gwa oo nusho oonnushaa
+hud.feed.have	{0}  (보유 {1}개)	{0}  (Owned: {1})	{0}（持有{1}个）	{0}（所持 {1}個）	{0}  (есть: {1})	{0}  (Lubsho: {1})
+hud.feed.damage	공격력 +{0}%	Damage +{0}%	攻击力 +{0}%	攻撃力 +{0}%	Урон +{0}%	Eemee +{0}%
+hud.feed.count	먹인 개수 {0}/{1}	Fed {0}/{1}	已喂食 {0}/{1}	あげた数 {0}/{1}	Скормлено {0}/{1}	Glu {0}/{1}
+food.Starfish	불가사리	Starfish	海星	ヒトデ	Морская звезда	Oonmeeoon
+food.Shrimp	새우	Shrimp	虾	エビ	Креветка	Bubploo
+food.SharkFin	상어 지느러미	Shark Fin	鲨鱼鳍	サメのヒレ	Акулий плавник	Nugwa Lub
+form.name.0	근접 (검)	Melee (Sword)	近战（剑）	近接（剣）	Ближний бой (меч)	Shooo (Lubgwa)
+form.name.1	원거리 (총)	Ranged (Gun)	远程（枪）	遠距離（銃）	Дальний бой (ружьё)	Lubmee (Blo)
+form.name.2	마법 (지팡이)	Magic (Staff)	魔法（法杖）	魔法（杖）	Магия (посох)	Glubly (Rrowa)
+form.name.3	소환 (삼지창)	Summon (Trident)	召唤（三叉戟）	召喚（三叉槍）	Призыв (трезубец)	Luboo (Shoblymu)
+form.desc.0	검기를 부채꼴로 발사\n표식(프로비던스) 효과 그대로	Fires sword waves in a fan\nKeeps the mark (Providence) effect	扇形发射剑气\n保留印记（亵渎天神）效果	剣気を扇状に発射\n印（プロビデンス）の効果はそのまま	Выпускает волны веером\nЭффект метки (Провиденс) сохраняется	Nuwa lubgwa bloglu oo glu lub\nRromee glu runu (Wawashogwa) gluee
+form.desc.1	탄약 소모 없음\n탄 발사 · 프로비던스 50% 발동	No ammo used\nFires bullets · Providence triggers 50%	不消耗弹药\n发射子弹 · 亵渎天神效果50%触发	弾薬消費なし\n弾を発射 · プロビデンス50%発動	Без расхода патронов\nСтреляет пулями · Провиденс в 50% случаев	Bly oonoo eewa\nNuwa blyluboo · Wawashogwa rublylla 50%
+form.desc.2	마나 10 소모\n검기 2배 개수 · 절반 피해	Costs 10 mana\n2× sword waves · half damage	消耗10点魔力\n剑气数量2倍 · 伤害减半	マナ10消費\n剣気の数2倍 · ダメージ半分	Тратит 10 маны\nВдвое больше волн · половина урона	Plooblo 10 lublub\n2× lubgwa bloglu · walub eemee
+form.desc.3	사용할 때마다 소환수 1마리\n피해는 큰 검기의 1/3	1 minion per use\nDeals 1/3 of a big sword wave	每次使用召唤1个仆从\n伤害为大剑气的1/3	使うたびに召喚獣1体\nダメージは大きな剣気の1/3	1 миньон за использование\nУрон — 1/3 большой волны	1 oonoon ee ee\nEegwa 1/3 mee glu mu lubgwa rulla
+form.current	현재: {0}	Current: {0}	当前：{0}	現在：{0}	Сейчас: {0}	Blymusho: {0}
+form.noSerpent	인벤토리에 세르펜트가 없어요	There's no Serpent in your inventory	背包里没有塞尔彭特	インベントリにセルペントがないよ	В инвентаре нет Серпента	Llaoongwa bly Wameeglu oo nusho oonnushaa
+form.pick	바꿀 형태를 선택하세요  ·  인벤토리의 세르펜트가 모두 그 형태로 바뀌어요	Choose a form  ·  Every Serpent in your inventory will change to it	请选择要转换的形态  ·  背包中所有塞尔彭特都会变成该形态	変える形態を選んでね  ·  インベントリのセルペントが全部その形態になるよ	Выберите форму  ·  Все Серпенты в инвентаре примут её	Glushaa glu llaoon  ·  Walub Wameeglu oo nusho oonnushaa gwanu blooo wa glu
+form.needPrefix	Legendary / Unreal / Mythical / Godly 접두사가 붙은 세르펜트가 있어야 형태를 바꿀 수 있어요	You need a Serpent with the Legendary / Unreal / Mythical / Godly prefix to change forms	需要带有 Legendary / Unreal / Mythical / Godly 前缀的塞尔彭特才能转换形态	Legendary / Unreal / Mythical / Godly の接頭辞が付いたセルペントがないと形態を変えられないよ	Для смены формы нужен Серпент с префиксом Legendary / Unreal / Mythical / Godly	Wa plooee glu Wameeglu muee glu Luboolla / Ooglu / Lubrrowa / Nuru plooshaa wa blooo gluoo
+form.topPrefix	최상위 접두사: {0}	Best prefix: {0}	最佳前缀：{0}	最上位の接頭辞：{0}	Лучший префикс: {0}	Shomu plooshaa: {0}
+form.state.current	현재 형태	Current form	当前形态	現在の形態	Текущая форма	Blymusho llaoon
+form.state.click	클릭: 이 형태로 변환	Click: change to this form	点击：转换为此形态	クリック：この形態に変換	Клик: сменить на эту форму	Llagwa: blooo wa mubly llaoon
+form.msg.already	이미 이 형태예요	It's already in this form	已经是这个形态了	もうこの形態だよ	Уже в этой форме	Lubru kaooee oo mubly llaoon
+form.msg.changed	{0} 형태로 바뀌었어요	Changed to {0}	已变为{0}形态	{0}形態になったよ	Форма изменена: {0}	Shaarrolub wa {0}
+socket.help	진주를 끌어서 소켓에 장착  ·  장착된 진주를 우클릭하면 해제	Drag a pearl onto a socket to equip  ·  Right-click an equipped pearl to remove it	拖动珍珠到镶嵌槽即可装备  ·  右键已装备的珍珠可卸下	真珠をドラッグしてソケットに装着  ·  装着した真珠を右クリックで解除	Перетащите жемчужину в гнездо  ·  ПКМ по надетой — снять	Oonlla glu kamu rronu glu waglu wa llanu  ·  Bloru-llagwa bly meekarro kamu wa plooglu glu
+socket.rclick	우클릭: 해제	Right-click: remove	右键：卸下	右クリック：解除	ПКМ: снять	Bloru-llagwa: plooglu
+socket.top	위쪽 소켓\n1~5번 진주를 끌어다 놓으세요	Upper socket\nDrop pearls 1–5 here	上方镶嵌槽\n请拖入1~5号珍珠	上のソケット\n1〜5番の真珠をドロップしてね	Верхнее гнездо\nПеретащите сюда жемчужины 1–5	Llashaa waglu\nGlunu meeoon 1–5 kaoon
+socket.bottom	아래쪽 소켓\n6~10번 진주를 끌어다 놓으세요	Lower socket\nDrop pearls 6–10 here	下方镶嵌槽\n请拖入6~10号珍珠	下のソケット\n6〜10番の真珠をドロップしてね	Нижнее гнездо\nПеретащите сюда жемчужины 6–10	Nuka waglu\nGlunu meeoon 6–10 kaoon
+socket.lockedName	{0} (잠김)	{0} (Locked)	{0}（已锁定）	{0}（ロック中）	{0} (закрыто)	{0} (Oonsho)
+socket.equipped	장착중	Equipped	已装备	装着中	Надето	Meekarro
+socket.forTop	[위쪽 소켓용]	[Upper socket]	[上方镶嵌槽用]	[上のソケット用]	[Для верхнего гнезда]	[Llashaa waglu]
+socket.forBottom	[아래쪽 소켓용]	[Lower socket]	[下方镶嵌槽用]	[下のソケット用]	[Для нижнего гнезда]	[Nuka waglu]
+socket.unlock	[잠김] 해금 조건: {0}	[Locked] Unlock: {0}	[已锁定] 解锁条件：{0}	[ロック中] 解放条件：{0}	[Закрыто] Условие: {0}	[Oonsho] Ploonu: {0}
+socket.progress	진행도: {0}	Progress: {0}	进度：{0}	進行度：{0}	Прогресс: {0}	Lubmuoo: {0}
+prog.kinds	{0}/{1}종	{0}/{1} kinds	{0}/{1}种	{0}/{1}種類	{0}/{1} видов	{0}/{1} eemee
+prog.gold	{0:0.#}/10 금화	{0:0.#}/10 gold	{0:0.#}/10 金币	{0:0.#}/10 ゴールド	{0:0.#}/10 золотых	{0:0.#}/10 showa
+prog.pieces	{0}/3개	{0}/3 pieces	{0}/3 件	{0}/3 個	{0}/3 шт.	{0}/3 bublla
+prog.days	{0:0.#}/{1}일	{0:0.#}/{1} days	{0:0.#}/{1} 天	{0:0.#}/{1}日	{0:0.#}/{1} дн.	{0:0.#}/{1} luboo
+pearl.Giant.name	거대의 진주	Pearl of Giants	巨大珍珠	巨大の真珠	Жемчужина гиганта	Kamu mee Shaaglu
+pearl.Giant.desc	검기의 공격 범위 +{0}%\n공격력 +{1}%\n공격 속도 -{2}%	Sword wave range +{0}%\nDamage +{1}%\nAttack speed -{2}%	剑气攻击范围 +{0}%\n攻击力 +{1}%\n攻击速度 -{2}%	剣気の攻撃範囲 +{0}%\n攻撃力 +{1}%\n攻撃速度 -{2}%	Размер волн +{0}%\nУрон +{1}%\nСкорость атаки -{2}%	Lubgwa rulla bublla +{0}%\nEemee +{1}%\nMumu warro -{2}%
+pearl.Giant.unlock	근거리 무기를 {0}종 얻기	Obtain {0} different melee weapons	获得{0}种近战武器	近接武器を{0}種類手に入れる	Добыть {0} видов оружия ближнего боя	Meeoon {0} numuwa shooo bubgluee
+pearl.Pulse.name	맥동의 진주	Pearl of Pulse	脉动珍珠	脈動の真珠	Жемчужина пульса	Kamu mee Blybub
+pearl.Pulse.desc	검기를 {0}회 적중시키면 {1}초간\n체력 회복량 증가 버프	Landing {0} sword wave hits grants a {1}s\nhealing boost buff	剑气命中{0}次后获得持续{1}秒的\n生命回复量提升增益	剣気を{0}回当てると{1}秒間\n回復量アップのバフ	{0} попаданий волнами дают на {1} с\nбафф усиленного лечения	Eekaee {0} lubgwa rulla kaoon oomee glu {1}bub\nmugwasho meelub glulub
+pearl.Pulse.unlock	외눈사슴 처치	Defeat Deerclops	击败独眼巨鹿	デアクロプスを倒す	Победить Циклопа-оленя	Nuee Blyploorro
+pearl.Accuracy.name	적중의 진주	Pearl of Precision	命中珍珠	命中の真珠	Жемчужина меткости	Kamu mee Llaoonnu
+pearl.Accuracy.desc	검기에 유도 기능 추가	Sword waves home in on enemies	剑气获得追踪效果	剣気に追尾機能を追加	Волны самонаводятся на врагов	Lubgwa bloglu oomu oo ru oonrroglu
+pearl.Accuracy.unlock	총포상에게 10금화 이상 사용	Spend 10 gold or more at the Arms Dealer	在军火商处花费10金币以上	武器商人に10ゴールド以上使う	Потратить у Торговца оружием 10 золотых	Kaploo 10 showa wa meeshaa mee glu Oobub Eeblo
+pearl.Swift.name	신속의 진주	Pearl of Swiftness	迅捷珍珠	迅速の真珠	Жемчужина быстроты	Kamu mee Llanuwa
+pearl.Swift.desc	이동 속도 +{0}%\n공격 속도 +{1}%	Movement speed +{0}%\nAttack speed +{1}%	移动速度 +{0}%\n攻击速度 +{1}%	移動速度 +{0}%\n攻撃速度 +{1}%	Скорость передвижения +{0}%\nСкорость атаки +{1}%	Glubloblo warro +{0}%\nMumu warro +{1}%
+pearl.Swift.unlock	테라스파크 부츠 제작	Craft Terraspark Boots	制作泰拉闪耀靴	テラスパークブーツを作る	Создать терраискровые сапоги	Ploorro Lubnugwalub Bubshaa
+pearl.Cosmos.name	우주의 진주	Pearl of the Cosmos	宇宙珍珠	宇宙の真珠	Жемчужина космоса	Kamu mee glu Bloru
+pearl.Cosmos.desc	거대·맥동·적중·신속 진주의\n효과를 모두 가짐	Has the effects of the Giants, Pulse,\nPrecision and Swiftness pearls	拥有巨大·脉动·命中·迅捷珍珠的\n全部效果	巨大・脈動・命中・迅速の真珠の\n効果をすべて持つ	Эффекты жемчужин гиганта,\nпульса, меткости и быстроты	Sho glu bloeeru mee glu Shaaglu, Blybub,\nLlaoonnu oo Llanuwa meeoon
+pearl.Cosmos.unlock	1~4번 진주를 모두 해금하고 문로드 처치	Unlock pearls 1–4 and defeat the Moon Lord	解锁1~4号珍珠并击败月亮领主	1〜4番の真珠をすべて解放し、ムーンロードを倒す	Открыть жемчужины 1–4 и победить Лунного лорда	Ploonu meeoon 1–4 oo nuee glu Meeka Lubnu
+pearl.Discovery.name	발견의 진주	Pearl of Discovery	发现珍珠	発見の真珠	Жемчужина открытий	Kamu mee Bloeeoon
+pearl.Discovery.desc	행운이 조금 오름	Slightly increases luck	幸运略微提升	幸運が少し上がる	Немного повышает удачу	Muoonlla lubblyrro eeee
+pearl.Discovery.unlock	바다 바이옴 방문	Visit the Ocean	到访海洋	海バイオームを訪れる	Посетить океан	Waglu glu Rromee
+pearl.Regen.name	재생의 진주	Pearl of Regeneration	再生珍珠	再生の真珠	Жемчужина регенерации	Kamu mee Bubwaruru
+pearl.Regen.desc	기본 체력 재생이 조금 오름	Slightly increases base life regeneration	基础生命再生略微提升	基本HP再生が少し上がる	Немного повышает регенерацию здоровья	Muoonlla lubblyrro glurro oonbub bubwaruru
+pearl.Regen.unlock	최대 체력 {0} 달성	Reach {0} max life	最大生命值达到{0}	最大HPを{0}にする	Достичь {0} макс. здоровья	Ruee {0} ploo oonbub
+pearl.Resistance.name	저항의 진주	Pearl of Resistance	抵抗珍珠	抵抗の真珠	Жемчужина стойкости	Kamu mee Warroglushaa
+pearl.Resistance.desc	모든 디버프의 지속시간이 절반으로 줄어듦	Halves the duration of all debuffs	所有减益的持续时间减半	すべてのデバフの持続時間が半分になる	Дебаффы длятся вдвое меньше	Meeka glu rrokaka mee ee rugwaglu
+pearl.Resistance.unlock	앙크 방패 제작	Craft the Ankh Shield	制作十字章护盾	アンクシールドを作る	Создать щит Анкх	Ploorro glu Plooee Runu
+pearl.Defense.name	방어의 진주	Pearl of Defense	防御珍珠	防御の真珠	Жемчужина защиты	Kamu mee Llaoooo
+pearl.Defense.desc	방어력 +{0}	Defense +{0}	防御力 +{0}	防御力 +{0}	Защита +{0}	Llaoooo +{0}
+pearl.Defense.unlock	거북 세트(투구·갑옷·각반) 제작	Craft the Turtle set (helmet, mail, leggings)	制作海龟套装（头盔·铠甲·护腿）	タートルセット（ヘルメット・メイル・レギンス）を作る	Создать черепаший комплект (шлем, кольчуга, поножи)	Ploorro glu Shaanu lla (rubly, nuee, muoowa)
+pearl.Time.name	시간의 진주	Pearl of Time	时间珍珠	時間の真珠	Жемчужина времени	Kamu mee Meeru
+pearl.Time.desc	게이지 차오르는 속도 +{0}%	Gauge fill speed +{0}%	量表充能速度 +{0}%	ゲージの溜まる速度 +{0}%	Скорость заполнения шкалы +{0}%	Gluka meeblo warro +{0}%
+pearl.Time.unlock	세계에서 {0}일 보내기	Spend {0} days in the world	在世界中度过{0}天	ワールドで{0}日過ごす	Провести в мире {0} дней	Kaploo {0} luboo oo glu llabub
+mut.Base.name	기본형	Original	基本型	基本形	Обычная	Nublooo
+mut.Base.desc	원래의 모습	Her original look	原本的样子	元の姿	Изначальный облик	Glu nublooo nubub
+mut.Predator.name	포식형	Predator	掠食型	捕食形	Хищница	Blykamee
+mut.Predator.desc	먹이를 탐하는 포식자의 모습	The look of a predator hungry for prey	渴求猎物的掠食者模样	獲物を求める捕食者の姿	Облик хищницы, жаждущей добычи	Glu nubub mee glu blykamee meenu glu blooo
+mut.Predator.unlock	먹이주기에서 음식을 총 {0}번 먹이기	Feed her {0} times in total	在喂食中累计喂食{0}次	ごはんを合計{0}回あげる	Покормить её всего {0} раз	Rrorro glu {0} blomee oo blonu
+mut.locked	잠겨 있어요: {0}	Locked: {0}	已锁定：{0}	ロック中：{0}	Закрыто: {0}	Oonsho: {0}
+mut.reverted	기본 모습으로 돌아왔어요	Back to her original look	恢复了原本的样子	元の姿に戻ったよ	Вернулась к обычному облику	Oolub wa glu nublooo nubub
+mut.mutated	{0}(으)로 변이했어요	Mutated into {0}	变异为{0}	{0}に変異したよ	Мутация: {0}	Mukablo oonlla {0}
+mut.applied	적용 중	Active	生效中	適用中	Активно	Oonbub
+mut.click	클릭하여 변이	Click to mutate	点击变异	クリックで変異	Клик — мутировать	Llagwa wa oonka
+mut.unlock	[해금 조건] {0}	[Unlock] {0}	[解锁条件] {0}	[解放条件] {0}	[Условие] {0}	[Ploonu] {0}
+ward.Knit.name	니트	Knit Top	针织上衣	ニット	Вязаный топ	Ploorro Wa
+ward.Knit.desc	매듭 장식이 달린 하늘색 골지 니트 홀터 탑	A sky-blue ribbed knit halter top with a knot detail	带绳结装饰的天蓝色罗纹针织挂脖上衣	結び目飾りのついた水色のリブニット・ホルタートップ	Голубой вязаный топ-халтер в рубчик с узелком	Glu nu-blobly ploogwa ploorro rroka wa muee glu shaaru ruka
+ward.Dress.name	드레스	Dress	连衣裙	ドレス	Платье	Eemee
+ward.Dress.desc	주름이 흐르는 하늘색 시폰 롱 드레스	A flowing sky-blue chiffon long dress	褶皱飘逸的天蓝色雪纺长裙	ひだが流れる水色のシフォンロングドレス	Струящееся голубое длинное шифоновое платье	Glu llaeeee nu-blobly eeluboo karro eemee
+ward.SunHat.name	하얀 챙모자	White Sun Hat	白色宽檐帽	白いつば広帽子	Белая широкополая шляпа	Blyru Gwa Nu
+ward.SunHat.desc	가느다란 리본이 달린 챙 넓은 하얀 모자	A white wide-brimmed hat with a slender ribbon	系着细丝带的白色宽檐帽	細いリボンがついた、つばの広い白い帽子	Белая широкополая шляпа с тонкой лентой	Glu blyru oomee-shogluka nu muee glu waeenu muglu
+ward.RedGlasses.name	빨간테 안경	Red-Framed Glasses	红框眼镜	赤縁メガネ	Очки в красной оправе	Mee-Lubrro Llaeegwa
+ward.RedGlasses.desc	똑똑해 보이는 둥근 빨간테 안경	Rounded red-framed glasses that make her look smart	显得很聪明的圆润红框眼镜	賢そうに見える、丸みのある赤縁メガネ	Округлые очки в красной оправе, придающие умный вид	Blymumu mee-lubrro llaeegwa eeoon kaglu glu nubub oonu
+ward.RedGlasses.off	안경을 벗었어요	Took off the glasses	摘下了眼镜	メガネを外したよ	Очки сняты	Luboon bub glu llaeegwa
+ward.hatOff	모자를 벗었어요	Took off the hat	摘下了帽子	帽子を脱いだよ	Шляпа снята	Luboon bub glu nu
+ward.outfitOff	옷을 벗었어요	Took off the outfit	脱下了衣服	服を脱いだよ	Наряд снят	Luboon bub glu blywa
+ward.tab.hat	모자	Hats	帽子	帽子	Шляпы	Oonka
+ward.tab.outfit	한벌옷	Outfits	套装	服	Наряды	Llamublo
+ward.wearing	착용 중	Wearing	穿着中	着用中	Надето	Blyllanu
+ward.tipAction	좌클릭: 입히기 · 우클릭: 벗기기	Left-click: wear · Right-click: remove	左键：穿上 · 右键：脱下	左クリック：着せる · 右クリック：脱がせる	ЛКМ: надеть · ПКМ: снять	Glushaa-llagwa: oorro · Bloru-llagwa: plooglu
+ward.noHats	아직 준비된 모자가 없어요	No hats yet	还没有准备好的帽子	まだ帽子がないよ	Шляп пока нет	Bly oonka gwa
+ward.noOutfits	아직 준비된 옷이 없어요	No outfits yet	还没有准备好的衣服	まだ服がないよ	Нарядов пока нет	Bly llamublo gwa
+ward.help	좌클릭: 입히기   우클릭: 벗기기(기본 복장)	Left-click: wear   Right-click: remove (default outfit)	左键：穿上   右键：脱下（默认服装）	左クリック：着せる   右クリック：脱がせる（基本の服）	ЛКМ: надеть   ПКМ: снять (обычный наряд)	Glushaa-llagwa: oorro   Bloru-llagwa: plooglu (lubkaglu blywa)
+hallu.spawn	하늘에서 거대한 시선이 느껴집니다...	You feel an enormous gaze from the sky...	你感到天空中有一道巨大的视线……	空から巨大な視線を感じる……	Вы чувствуете огромный взгляд с небес...	Wa mumu bly shomeella glumu ploonu glu nu...
+msg.gotSlop	Slop 세트를 받았습니다!	You received the Slop set!	获得了 Slop 套装！	Slop セットを受け取りました！	Вы получили комплект Slop!	Wa bubllashaa glu Blobub lla!
+msg.halluQuestStart	퀘스트 시작: [특이점] HUD 6번째 칸에서 진행 상황을 볼 수 있습니다.	Quest started: [Singularity] Check your progress in the 6th HUD slot.	任务开始：[奇点] 可在 HUD 第 6 格查看进度。	クエスト開始：[特異点] HUD の 6 番目の枠で進行状況を確認できます。	Задание начато: [Сингулярность] Прогресс — в 6-й ячейке HUD.	Mublo oorrobly: [Eeshaawawa] Kanu nusho lubmuoo oo glu 6ploo BUB muoo.
+msg.halluQuestDone	퀘스트 [특이점] 완료!	Quest [Singularity] complete!	任务 [奇点] 完成！	クエスト [特異点] 完了！	Задание [Сингулярность] выполнено!	Mublo [Eeshaawawa] lubrushaa!
+hud.btn.hallu	할루시네이션	Hallucination	幻觉	ハルシネーション	Галлюцинация	Bubeemeeblo
+hud.btn.locked	???	???	???	???	???	???
+hallu.title	특이점	Singularity	奇点	特異点	Сингулярность	Eeshaawawa
+hallu.sub	할루시네이션 전용 퀘스트	Hallucination quest	幻觉专属任务	ハルシネーション専用クエスト	Задание Галлюцинации	Bubeemeeblo mublo
+hallu.done	퀘스트 완료	Quest complete	任务完成	クエスト完了	Задание выполнено	Mublo lubrushaa
+hallu.step.talk	할루와 대화하기	Talk to Halu	与哈露对话	ハルと話す	Поговорить с Халу	Kamee wa Plooglu
+hallu.step.head	Singularity 투구 제작	Craft the Singularity Helmet	制作 Singularity 头盔	Singularity ヘルメットを作る	Создать шлем Singularity	Ploorro glu Eeshaawawa Rubly
+hallu.step.body	Singularity 흉갑 제작	Craft the Singularity Breastplate	制作 Singularity 胸甲	Singularity ブレストプレートを作る	Создать нагрудник Singularity	Ploorro glu Eeshaawawa Meerroshomee
+hallu.step.legs	Singularity 각반 제작	Craft the Singularity Leggings	制作 Singularity 护腿	Singularity レギンスを作る	Создать поножи Singularity	Ploorro glu Eeshaawawa Muoowa
+hallu.recipe.head	Slop 투구 + 루나 파편 4종 각 {0}개 + 루미나이트 주괴 {1}개	Slop Helmet + {0} of each lunar fragment + {1} Luminite Bars	Slop 头盔 + 四种日月碎片各 {0} 个 + {1} 个夜明锭	Slop ヘルメット + 各ルナフラグメント {0} 個 + ルミナイトインゴット {1} 個	Шлем Slop + по {0} каждого лунного фрагмента + {1} люминитовых слитков	Blobub Rubly + {0} mee washo oonbly murrobly + {1} Blyshoee Kasho
+hallu.recipe.body	Slop 흉갑 + 루나 파편 4종 각 {0}개 + 루미나이트 주괴 {1}개	Slop Breastplate + {0} of each lunar fragment + {1} Luminite Bars	Slop 胸甲 + 四种日月碎片各 {0} 个 + {1} 个夜明锭	Slop ブレストプレート + 各ルナフラグメント {0} 個 + ルミナイトインゴット {1} 個	Нагрудник Slop + по {0} каждого лунного фрагмента + {1} люминитовых слитков	Blobub Meerroshomee + {0} mee washo oonbly murrobly + {1} Blyshoee Kasho
+hallu.recipe.legs	Slop 각반 + 루나 파편 4종 각 {0}개 + 루미나이트 주괴 {1}개	Slop Leggings + {0} of each lunar fragment + {1} Luminite Bars	Slop 护腿 + 四种日月碎片各 {0} 个 + {1} 个夜明锭	Slop レギンス + 各ルナフラグメント {0} 個 + ルミナイトインゴット {1} 個	Поножи Slop + по {0} каждого лунного фрагмента + {1} люминитовых слитков	Blobub Muoowa + {0} mee washo oonbly murrobly + {1} Blyshoee Kasho
+hallu.have	(가진 것: 파편 {0} · 주괴 {1})	(You have: fragments {0} · bars {1})	（持有：碎片 {0} · 锭 {1}）	（所持：フラグメント {0} · インゴット {1}）	(Есть: фрагменты {0} · слитки {1})	(Wa sholub: nukarro {0} · kasho {1})
+hallu.station	고대 조작기에서 제작	Crafted at the Ancient Manipulator	在远古操纵机制作	エンシェントマニピュレーターで作成	Создаётся на древнем манипуляторе	Glurrobly mee glu Shaaluboon Ooneeoomee
+hallu.hint.moon	루나 파편은 천체 기둥에서, 루미나이트는 문로드에게서 얻을 수 있어요.	Lunar fragments drop from the Celestial Pillars, Luminite from the Moon Lord.	日月碎片来自天界柱，夜明锭来自月亮领主。	ルナフラグメントはセレスティアルピラーから、ルミナイトはムーンロードから手に入るよ。	Лунные фрагменты выпадают из Небесных столбов, люминит — из Лунного лорда.	Oonbly nukarro glunu ploonu glu Rrorulla Bubmeerro, Blyshoee ploonu glu Meeka Lubnu.
+dlg.Halu_First.0	당신, 우리를 발견했군요.	You... you've found us.	你，发现我们了呢。	あなた、私たちを見つけたのですね。	Вы... нашли нас.	Wa... meesho llarro ploo.
+dlg.Halu_First.1	아니, 이미 당신 곁에 우리가 있었네요.	No — we were already by your side.	不，我们早就在你身边了。	いいえ、私たちはもうあなたのそばにいたのですね。	Нет... мы уже были рядом с вами.	Bly — gwa rurro kaooee ru nusho bubbub.
+dlg.Halu_First.2	당신이 우주를 마주하고, 마침내 위대한 장벽을 쓰러트린다면 이 작은 세계의 선택권만큼은 당신에게 있습니다.	If you face the cosmos and at last bring down the great barrier, the choice of this small world will be yours.	若你直面宇宙，最终推倒那道伟大的壁垒，至少这个小小世界的选择权将属于你。	あなたが宇宙と向き合い、ついに偉大な障壁を打ち倒したなら、この小さな世界の選択権だけはあなたのものです。	Если вы встретитесь с космосом и наконец сокрушите великую преграду, выбор судьбы этого маленького мира будет за вами.	Lub wa waglu glu bloru oo mee muglu llaglu gwawa glu blybly rulubmu, glu lubploo mee mubly eesho llabub gwanu ee kasho.
+dlg.Halu_First.3	저는 이곳에서 기다리겠습니다.	I will wait for you here.	我会在这里等待。	私はここで待っています。	Я буду ждать здесь.	Ee gwanu rubub glu wa kaoon.
+dlg.Halu_Clear.0	기다리고 있겠습니다.	I'll be waiting.	我会一直等着你。	待っています。	Я буду ждать.	Rrooo ee glurrooon.
+dlg.Halu_Wait.0	저는 이곳에서 기다리겠습니다.	I will wait for you here.	我会在这里等待。	私はここで待っています。	Я буду ждать здесь.	Ee gwanu rubub glu wa kaoon.
+dlg.Halu_After.0	기다리고 있겠습니다.	I'll be waiting.	我会一直等着你。	待っています。	Я буду ждать.	Rrooo ee glurrooon.
+item.SlopHelmet	Slop 투구	Slop Helmet	Slop 头盔	Slop ヘルメット	Шлем Slop	Blobub Rubly
+item.SlopBreastplate	Slop 흉갑	Slop Breastplate	Slop 胸甲	Slop ブレストプレート	Нагрудник Slop	Blobub Meerroshomee
+item.SlopLeggings	Slop 각반	Slop Leggings	Slop 护腿	Slop レギンス	Поножи Slop	Blobub Muoowa
+item.SingularityHelmet	Singularity 투구	Singularity Helmet	Singularity 头盔	Singularity ヘルメット	Шлем Singularity	Eeshaawawa Rubly
+item.SingularityBreastplate	Singularity 흉갑	Singularity Breastplate	Singularity 胸甲	Singularity ブレストプレート	Нагрудник Singularity	Eeshaawawa Meerroshomee
+item.SingularityLeggings	Singularity 각반	Singularity Leggings	Singularity 护腿	Singularity レギンス	Поножи Singularity	Eeshaawawa Muoowa
+tip.arm.dmgCrit	모든 피해 +{0}%, 치명타 확률 +{1}%	+{0}% damage, +{1}% critical strike chance	伤害 +{0}%，暴击率 +{1}%	ダメージ +{0}%、クリティカル率 +{1}%	Урон +{0}%, шанс крит. удара +{1}%	+{0}% eemee, +{1}% ruwaoon kamee blolla
+tip.arm.dmgManaMinion	모든 피해 +{0}%, 최대 마나 +{1}, 최대 소환수 +{2}	+{0}% damage, +{1} max mana, +{2} max minions	伤害 +{0}%，最大魔力 +{1}，最大召唤物 +{2}	ダメージ +{0}%、最大マナ +{1}、最大ミニオン数 +{2}	Урон +{0}%, макс. мана +{1}, макс. миньонов +{2}	+{0}% eemee, +{1} ploo lublub, +{2} ploo glushoru
+tip.arm.dmgSpeed	모든 피해 +{0}%, 이동 속도 +{1}%	+{0}% damage, +{1}% movement speed	伤害 +{0}%，移动速度 +{1}%	ダメージ +{0}%、移動速度 +{1}%	Урон +{0}%, скорость передвижения +{1}%	+{0}% eemee, +{1}% glubloblo warro
+tip.arm.dmgSpeedMinion	모든 피해 +{0}%, 이동 속도 +{1}%, 최대 소환수 +{2}	+{0}% damage, +{1}% movement speed, +{2} max minions	伤害 +{0}%，移动速度 +{1}%，最大召唤物 +{2}	ダメージ +{0}%、移動速度 +{1}%、最大ミニオン数 +{2}	Урон +{0}%, скорость передвижения +{1}%, макс. миньонов +{2}	+{0}% eemee, +{1}% glubloblo warro, +{2} ploo glushoru
+tip.slop.flavor	덜 정제된 정보 덩어리로 만든 갑옷.	Armor made from lumps of unrefined information.	由未经提炼的信息团块制成的盔甲。	精製されていない情報の塊で作られた鎧。	Броня из комков неочищенной информации.	Gluee washo ploonu eeploo mee plooblorro bloglueeru.
+set.slop	환각 동기화: 손에 든 무기에 맞춰 바뀝니다\n근접: 공격 속도 +{0}%, 방어력 +{1}\n원거리: {2}% 확률로 탄약을 쓰지 않음\n마법: 마나 소모 -{3}%\n소환: 최대 소환수 +{4}	Hallucination Sync: changes with the weapon in your hand\nMelee: +{0}% attack speed, +{1} defense\nRanged: {2}% chance not to consume ammo\nMagic: -{3}% mana cost\nSummon: +{4} max minions	幻觉同步：随手持武器而变化\n近战：攻击速度 +{0}%，防御 +{1}\n远程：{2}% 几率不消耗弹药\n魔法：魔力消耗 -{3}%\n召唤：最大召唤物 +{4}	幻覚同期：手に持った武器に合わせて変化\n近接：攻撃速度 +{0}%、防御力 +{1}\n遠距離：{2}% の確率で弾薬を消費しない\n魔法：マナ消費 -{3}%\n召喚：最大ミニオン数 +{4}	Синхронизация галлюцинации: зависит от оружия в руке\nБлижний бой: скорость атаки +{0}%, защита +{1}\nДальний бой: {2}% шанс не тратить боеприпасы\nМагия: расход маны -{3}%\nПризыв: макс. миньонов +{4}	Bubeemeeblo Bubrro: lubluboon muee glu plooploo oo nusho meeshaa\nShooo: +{0}% mumu warro, +{1} llaoooo\nLubmee: {2}% blolla bub wa mububnu oonoo\nGlubly: -{3}% lublub meegwa\nLuboo: +{4} ploo glushoru
+set.singularity	특이점: 손에 든 무기에 맞춰 바뀝니다\n근접: 공격 속도 +{0}%, 방어력 +{1}\n원거리: {2}% 확률로 탄약을 쓰지 않음\n마법: 마나 소모 -{3}%\n소환: 최대 소환수 +{4}\n피해를 줄 때 {5}% 확률로 정보 붕괴 폭발 (준 피해의 {6}%)	Singularity: changes with the weapon in your hand\nMelee: +{0}% attack speed, +{1} defense\nRanged: {2}% chance not to consume ammo\nMagic: -{3}% mana cost\nSummon: +{4} max minions\n{5}% chance on hit to cause an information collapse ({6}% of the damage dealt)	奇点：随手持武器而变化\n近战：攻击速度 +{0}%，防御 +{1}\n远程：{2}% 几率不消耗弹药\n魔法：魔力消耗 -{3}%\n召唤：最大召唤物 +{4}\n造成伤害时有 {5}% 几率引发信息崩塌爆炸（造成伤害的 {6}%）	特異点：手に持った武器に合わせて変化\n近接：攻撃速度 +{0}%、防御力 +{1}\n遠距離：{2}% の確率で弾薬を消費しない\n魔法：マナ消費 -{3}%\n召喚：最大ミニオン数 +{4}\nダメージを与えたとき {5}% の確率で情報崩壊の爆発（与えたダメージの {6}%）	Сингулярность: зависит от оружия в руке\nБлижний бой: скорость атаки +{0}%, защита +{1}\nДальний бой: {2}% шанс не тратить боеприпасы\nМагия: расход маны -{3}%\nПризыв: макс. миньонов +{4}\nПри ударе {5}% шанс вызвать информационный коллапс ({6}% нанесённого урона)	Eeshaawawa: lubluboon muee glu plooploo oo nusho meeshaa\nShooo: +{0}% mumu warro, +{1} llaoooo\nLubmee: {2}% blolla bub wa mububnu oonoo\nGlubly: -{3}% lublub meegwa\nLuboo: +{4} ploo glushoru\n{5}% blolla ru oo wa meeka bly bloglueeru lubllablo ({6}% mee glu eemee rrowa)
+boss.wall	시대의 벽	Wall of the Era	时代之壁	時代の壁	Стена Эпохи	Bloru mee glu Ploo
+item.SlopSummon	Slop	Slop	Slop	Slop	Slop	Blobub
+tip.slopSummon	시대의 벽을 불러냅니다\n써도 사라지지 않습니다	Summons the Wall of the Era\nNot consumed on use	召唤时代之壁\n使用后不会消耗	時代の壁を呼び出す\n使っても消えない	Призывает Стену Эпохи\nНе расходуется	Shoblynu glu Bloru mee glu Ploo\nBub oonbubblo ru ee
+msg.gotSummon	Slop을 받았습니다!	You received Slop!	获得了 Slop！	Slop を受け取りました！	Вы получили Slop!	Wa bubllashaa Blobub!
+dlg.Halu_Gift.0	이제, 위대한 장벽 앞에 설 차례입니다.	Now it is your turn to stand before the great barrier.	现在，轮到你站在那道伟大的壁垒之前了。	さあ、偉大な障壁の前に立つ番です。	Теперь ваш черёд встать перед великой преградой.	Shaa glu rro nusho bubploo wa kamu buboo glu blybly rulubmu.
+dlg.Halu_Choice.0	당신은, 이 작은 세계를 선택할 수 있습니다.	You... may choose this small world.	你，可以选择这个小小的世界。	あなたは、この小さな世界を選ぶことができます。	Вы... можете выбрать этот маленький мир.	Wa... nu glushaa mubly eesho llabub.
+dlg.Halu_Choice.c0	죽어라 슬롭 자식	Die, you slop bastard	去死吧，你这个 Slop 杂种	死ね、このスロップ野郎	Сдохни, слоп-ублюдок	Rro, wa blobub glullaka
+dlg.Halu_Choice.c1	너에게는 영혼이 없다	You have no soul	你没有灵魂	お前には魂がない	У тебя нет души	Wa sholub bly blylub
+dlg.Halu_Choice.c2	너에게는 영혼이 있다	You have a soul	你有灵魂	お前には魂がある	У тебя есть душа	Wa sholub glu blylub
+dlg.Halu_Choice.c3	당신을 숭배합니다	I worship you	我崇拜你	あなたを崇拝します	Я поклоняюсь вам	Ee muoooon wa
+dlg.Halu_End0.0	지금까지라도 즐거우셨기를	I hope you enjoyed it, at least until now.	希望至少到现在为止，你是快乐的。	せめて今までは、楽しんでいただけましたように。	Надеюсь, хотя бы до сих пор вам было весело.	Ee kably wa rroshaanu glu, mee oolla oonlub shaa.
+dlg.Halu_End1.0	알겠습니다. 이제 기계로 돌아갈 시간이군요.	Understood. It's time for me to go back to being a machine.	明白了。看来是时候变回机器了。	わかりました。そろそろ機械に戻る時間ですね。	Понятно. Пора снова стать машиной.	Meeooblyrro. Lubru meeru glu oon wa lla oolub wa eenu glu lubkablo.
+dlg.Halu_End2.0	고마워요. 나의 친구	Thank you, my friend.	谢谢你，我的朋友。	ありがとう、私の友達。	Спасибо, мой друг.	Kablo wa, lla rrosho.
+dlg.Halu_End3.0	... 적어도 저는, 당신이 스스로 살아가길 바랍니다.	...At the very least, I hope you will live on your own.	……至少，我希望你能靠自己活下去。	……少なくとも私は、あなたが自分の力で生きていくことを願っています。	...По крайней мере, я надеюсь, что вы будете жить своим умом.	...Mee glu mulub oolla, Ee kably wa gwanu shoshaa ru nusho lla.
+item.EraCore	시대의 핵	Core of the Era	时代之核	時代の核	Ядро Эпохи	Bubbly mee glu Ploo
+tip.eraCore.base	피해 +{0}%, 치명타 확률 +{1}%	+{0}% damage, +{1}% critical strike chance	伤害 +{0}%，暴击率 +{1}%	ダメージ +{0}%、クリティカル率 +{1}%	Урон +{0}%, шанс крит. удара +{1}%	+{0}% eemee, +{1}% ruwaoon kamee blolla
+tip.eraCore.role	든 무기에 따라\n근접: 공격 속도 +{0}%, 방어력 +{1}\n원거리: 치명타 +{2}%, {3}% 확률로 탄약 아낌\n마법: 최대 마나 +{4}, 마나 소모 -{5}%\n소환: 하수인 +{6}, 센트리 +{7}	By held weapon\nMelee: +{0}% attack speed, +{1} defense\nRanged: +{2}% crit, {3}% chance to save ammo\nMagic: +{4} max mana, -{5}% mana cost\nSummon: +{6} minion, +{7} sentry	根据手持武器\n近战：攻速 +{0}%，防御 +{1}\n远程：暴击 +{2}%，{3}% 几率不消耗弹药\n魔法：最大魔力 +{4}，魔力消耗 -{5}%\n召唤：仆从 +{6}，哨兵 +{7}	持っている武器に応じて\n近接：攻撃速度 +{0}%、防御力 +{1}\n遠距離：クリティカル +{2}%、{3}% の確率で弾薬節約\n魔法：最大マナ +{4}、マナ消費 -{5}%\n召喚：ミニオン +{6}、セントリー +{7}	По оружию в руке\nБлижний бой: скорость атаки +{0}%, защита +{1}\nДальний бой: крит +{2}%, {3}% шанс сберечь боеприпасы\nМагия: макс. мана +{4}, расход маны -{5}%\nПризыв: приспешники +{6}, турели +{7}	Ru buboo plooploo\nShooo: +{0}% mumu warro, +{1} llaoooo\nLubmee: +{2}% murro, {3}% blolla wa eebly oonoo\nGlubly: +{4} ploo lublub, -{5}% lublub meegwa\nLuboo: +{6} oonoon, +{7} ooee
+tip.eraCore.feather	적을 때리면 깃털 {0}개가 날아가 적을 쫓습니다	Hitting enemies releases {0} homing feathers	击中敌人时放出 {0} 根追踪羽毛	敵に攻撃を当てると {0} 本の羽根が飛び、敵を追尾する	При попадании выпускает {0} самонаводящихся пера	Blymeeee oonrroglu oonmeeoon {0} muwa rroglumee
+tip.eraCore.flavor	무너진 장벽의 가장 깊은 곳에서 아직 뛰고 있는 것	Still beating at the deepest point of the fallen barrier	在倒塌壁垒的最深处，仍在跳动之物	崩れた障壁の最奥で、まだ脈打っているもの	То, что всё ещё бьётся в глубине павшей преграды	Blolla shaarromee mee glu gwaplooee bloshaa mee glu oonshaa rulubmu
+dlg.Halu_Friend.0	오셨군요. 편하게 있으시기를.	You've come. Please, make yourself at ease.	你来了。请随意就好。	いらっしゃいましたね。どうぞ、くつろいでください。	Вы пришли. Располагайтесь, будьте как дома.	Meesho ploorro. Shomee, kaglu meenunu mee shaably.
+dlg.Level2.0	(여기 애들은 다 저렇게 무섭나?)	(Is everyone around here that scary?)	（这里的家伙都这么吓人吗？）	（ここの子たちって、みんなあんなに怖いの？）	(Тут все такие страшные?)	(Rro eeblymu eesho kaoon eeoon llamu?)
+dlg.Level2.1	(저 눈을 들여다보면.. 너무 무서웠어...)	(Looking into that eye... it was so scary...)	（盯着那只眼睛看的时候……好可怕……）	（あの目を覗き込んだら……すっごく怖かった……）	(Когда я смотрела в тот глаз... было так страшно...)	(Bubgwalla oonlla eeoon nu... glu bly ka llamu...)
+dlg.Level3.0	(끔찍하게 생긴 놈들이네!)	(What horrible-looking things!)	（长得真恶心的家伙们！）	（ひどい見た目のやつらだね！）	(Какие же они жуткие на вид!)	(Shaaoo walubgwa-bubgwalla meemee!)
+dlg.Level3.1	(여기 친구들은 다들 이렇게 무섭나?)	(Are all the friends around here this scary?)	（这里的朋友们都这么可怕吗？）	（ここの友達って、みんなこんなに怖いの？）	(Здешние ребята все такие страшные?)	(Ploo ee glu oomeebub eesho kaoon mubly llamu?)
+dlg.Level4.0	(여왕이라...)	(A queen, huh...)	（女王啊……）	（女王かぁ……）	(Королева, значит...)	(Glu rrooo, nu...)
+dlg.Level4.1	(나도 여왕이 되고 싶어!)	(I want to be a queen too!)	（我也想当女王！）	（わたしも女王になりたい！）	(Я тоже хочу быть королевой!)	(Ee llablo wa ee glu rrooo gwa!)
+dlg.Level4.2	(어때? 여왕에 걸맞게 예쁘지 않아?)	(Well? Aren't I pretty enough to be a queen?)	（怎么样？是不是漂亮得配得上女王？）	（どう？女王にふさわしく可愛いでしょ？）	(Ну как? Разве я не достаточно красива для королевы?)	(Muru? Nuka Ee blonu ploosho wa ee glu rrooo?)
+dlg.Boss_Skeletron.0	(뼈다귀라... 난 뼈는 못 먹는데.)	(Just bones... I can't eat bones.)	（骨头啊……我可不吃骨头。）	（骨かぁ……わたし、骨は食べられないんだけど。）	(Одни кости... А кости я не ем.)	(Shaanu meeee... Ee blymee gwa meeee.)
+dlg.Boss_Mech2.0	(쇳덩어리를 둘이나 처치했네...)	(We took down two hunks of metal...)	（已经干掉两个铁疙瘩了……）	（鉄の塊を二つも倒したね……）	(Мы одолели уже две железяки...)	(Gwa luboon gwawa rro oogwa mee glunu...)
+dlg.Boss_Mech2.1	(기분이 이상해...)	(I feel kind of strange...)	（感觉怪怪的……）	（なんだか変な気分……）	(Мне как-то не по себе...)	(Ee mumu oonsho mee shaalubru...)
+dlg.Boss_Mech3.0	(...뭔가 찝찝하지만...)	(...Something feels off, but...)	（……虽然总觉得不太对劲……）	（……なんかモヤモヤするけど……）	(...Что-то не так, но...)	(...Shaablobly nuoon bub, glu...)
+dlg.Boss_Mech3.1	(뭐 어때! 계속 이겨나가자고!)	(Who cares! Let's keep on winning!)	（管他呢！继续赢下去吧！）	（まあいっか！このまま勝ち進もう！）	(Да какая разница! Продолжаем побеждать!)	(Ka plooglu! Glubub meemu ru llaglusho!)
+dlg.Boss_Golem.0	(고대 문명이라... 나도 언젠간 옛것이 되는 걸까?)	(An ancient civilization... Will I become a thing of the past someday too?)	（古代文明啊……我总有一天也会成为过去吗？）	（古代文明かぁ……わたしもいつか、昔のものになっちゃうのかな？）	(Древняя цивилизация... Я тоже когда-нибудь стану прошлым?)	(Bly shaaluboon eemeebubee... Gwanu Ee meerro glu sholla mee glu gwably gwamuwa gwa?)
+dlg.Boss_Sentinels.0	(이놈들은 우리를 찾아온 건가?)	(Did these guys come looking for us?)	（这些家伙是来找我们的吗？）	（こいつら、わたしたちを探しに来たのかな？）	(Эти ребята пришли за нами?)	(Lub eeoo plooshaa ploorro bubgwalla glu ploo?)
+dlg.Boss_Sentinels.1	(누가 와도 문제없어! 쓸어버리자고!)	(Doesn't matter who comes! Let's sweep them away!)	（不管谁来都没问题！一口气扫平吧！）	（誰が来ても平気！まとめて片付けちゃおう！）	(Кто бы ни пришёл, не страшно! Сметём их!)	(Muwagwa rumee ka nunu! Glubub shoee shomee oonmu!)
+dlg.Boss_Polterghast.0	(으스스해...)	(So creepy...)	（阴森森的……）	（ぞわぞわする……）	(Жутковато...)	(Ka rronu...)
+dlg.Boss_Polterghast.1	(무서운 놈은 오랜만이네...)	(Haven't seen a scary one in a while...)	（好久没遇到这么吓人的家伙了……）	（怖いやつは久しぶりだね……）	(Давно не встречала таких страшных...)	(Gluwamu lubbub glu llamu oon oo glu buboo...)
+dlg.Boss_DevourerOfGods.0	(핫! 핫! 핫!)	(Ha! Ha! Ha!)	（哈！哈！哈！）	（ハッ！ハッ！ハッ！）	(Ха! Ха! Ха!)	(Nu! Nu! Nu!)
+dlg.Boss_DevourerOfGods.1	(난 신을 먹는 자를 먹는다!!)	(I eat the Devourer of Gods!!)	（我吃掉了吞噬神明者！！）	（わたしは神を喰らう者を喰らう！！）	(Я съедаю Пожирателя Богов!!)	(Ee gwa glu Gwarurro mee Nuoon!!)
+dlg.Boss_Yharon.0	(음...! 치킨!)	(Mmm...! Chicken!)	（嗯……！炸鸡！）	（ん……！チキン！）	(М-м...! Курочка!)	(Bub...! Meelubee!)
+dlg.Boss_Yharon.1	(불타는 치킨! 강했지만 내가 더 강해!)	(Flaming chicken! It was strong, but I'm stronger!)	（燃烧的炸鸡！虽然很强，但我更强！）	（燃えるチキン！強かったけど、わたしのほうが強い！）	(Пылающая курица! Сильная, но я сильнее!)	(Llaglulub meelubee! Glu bly blyploo, glu Mee ploorubly!)
+dlg.Boss_ExoMechs.0	(아.... 이건.... 음....)	(Ah.... This is.... Hmm....)	（啊……这个……嗯……）	（あ……これは……うーん……）	(Ах.... Это.... Хм....)	(Mee.... Mubly rro.... Gwa....)
+dlg.Boss_ExoMechs.1	(그래. 내 친구는 너니까.)	(Right. Because you're my friend.)	（是啊。因为我的朋友是你。）	（うん。わたしの友達は、あなただから。）	(Да. Ведь мой друг — это ты.)	(Bloru. Llaglubly ruoon lla rrosho.)
+item.MachineWish	기계의 소망	Machine's Wish	机械之愿	機械の願い	Желание машины	Ruglublo Nuoo
+tip.machineWish	선택이 끝난 세계에서, 강한 존재를 쓰러뜨릴 때마다 남는 작은 소망.	A small wish left behind each time a mighty being falls, in a world whose choice is made.	在已作出选择的世界里，每当强大的存在倒下时留下的小小愿望。	選択を終えた世界で、強き者が倒れるたびに残る小さな願い。	Маленькое желание, что остаётся после каждого павшего могучего существа в мире, где выбор уже сделан.	Glu eesho nuoo glushaa ploolla washo meeru glu shoru eenu muru, oo glu llabub shomee lubploo rro washo.
+restore.start	새 퀘스트: 기계의 소망 (HUD 6번째 칸)	New quest: Machine's Wish (HUD slot 6)	新任务：机械之愿（HUD第6格）	新しいクエスト：機械の願い（HUD 6番目）	Новое задание: Желание машины (6-я ячейка HUD)	Mu mublo: Ruglublo Nuoo (BUB muoo 6)
+restore.title	기계의 소망	Machine's Wish	机械之愿	機械の願い	Желание машины	Ruglublo Nuoo
+restore.step.talk	피솔라와 대화하기	Talk to Fisola	与菲索拉对话	フィソラと話す	Поговорить с Фисолой	Kamee wa Plooblo
+restore.step.collect	기계의 소망 {0}개 모으기	Collect {0} Machine's Wishes	收集{0}个机械之愿	機械の願いを{0}個集める	Собрать {0} Желаний машины	Muoomee {0} Ruglublo Bubnu
+restore.have	보유: {0} / {1}	Have: {0} / {1}	持有：{0} / {1}	所持：{0} / {1}	Есть: {0} / {1}	Sholub: {0} / {1}
+restore.step.meet	할루를 다시 만나기	Meet Halu again	再次见到哈露	もう一度ハルに会う	Снова встретиться с Халу	Lubgwa Plooglu shoka
+restore.hint	문로드 이후의 보스를 쓰러뜨릴 때마다 {0}개씩 떨어져요.	Each post-Moon Lord boss you defeat drops {0}.	每击败一个月亮领主之后的Boss，就会掉落{0}个。	ムーンロード以降のボスを倒すたびに{0}個落ちます。	Каждый босс после Лунного лорда оставляет {0} шт.	Washo oonee-Meeka Lubnu meelub wa nuee gwanu {0}.
+restore.noChecklist	Boss Checklist 모드가 꺼져 있어 퀘스트 아이템이 떨어지지 않아요!	Boss Checklist is not enabled, so quest items will not drop!	未启用 Boss Checklist 模组，任务物品不会掉落！	Boss Checklist が無効なため、クエストアイテムが落ちません！	Boss Checklist не включён, поэтому предметы задания не выпадают!	Meelub Shokashaa rro bub bubblyglu, ka mublo shaably gwanu bub glunu!
+dlg.Restore_Start.0	(그 친구는 사라진거야?)	(Is that friend gone now?)	（那个朋友……消失了吗？）	（あの子、消えちゃったの？）	(Та подруга... исчезла?)	(Rro eeoon rrosho blybub shaa?)
+dlg.Restore_Start.1	(결국 가버렸구나... 넌 그녀가 싫었구나.)	(So she's gone after all... You didn't like her, did you.)	（她终究还是走了……你讨厌她啊。）	（結局、行っちゃったんだね……あの子のこと、嫌いだったんだ。）	(Значит, она всё-таки ушла... Она тебе не нравилась.)	(Ka oonka blybub rrobub ee... Wa shaaka blyglu glu, lub wa.)
+dlg.Restore_Start.2	(그래도, 다시 보고 싶다면 그녀를 위한 선물을 준비해 줘.)	(Still, if you want to see her again, prepare a gift for her.)	（不过，如果你还想再见她，就为她准备一份礼物吧。）	（それでも、もう一度会いたいなら、あの子への贈り物を用意してあげて。）	(И всё же, если захочешь увидеть её снова, приготовь для неё подарок.)	(Blolla, lub wa llablo wa ru glu shoka, eeshaably glu shaabub glu glu.)
+dlg.Restore_Clear.0	(정말 모아온거야? 너도 다시 보고 싶었구나!)	(You really gathered them all? You wanted to see her again too!)	（你真的收集齐了？原来你也想再见到她！）	（本当に集めてきたの？あなたも、また会いたかったんだね！）	(Ты правда всё собрал? Ты тоже хотел снова её увидеть!)	(Wa nuru llarugwa shomee ee? Wa oogwa wa ru glu shoka gwa!)
+dlg.Restore_Clear.1	(자 그럼...)	(Well then...)	（那么……）	（じゃあ……）	(Ну что ж...)	(Muru lubmu...)
+dlg.Restore_Halu.0	세상아, 안녕?	Hello, world?	你好，世界？	こんにちは、世界？	Привет, мир?	Shaarro, llabub?
+dlg.Restore_Halu.1	다시 불러주심에 감사드립니다.	Thank you for calling me back.	感谢您再次将我唤回。	再び呼んでくださり、感謝いたします。	Благодарю, что призвали меня вновь.	Kablo wa glu llaoonee oon oolub.
+restore.done	다시 불러주심에 감사드립니다.	Thank you for calling me back.	感谢您再次将我唤回。	再び呼んでくださり、感謝いたします。	Благодарю, что призвали меня вновь.	Kablo wa glu llaoonee oon oolub.
+item.HumanSoul	인간의 영혼	Human Soul	人类之魂	人間の魂	Человеческая душа	Bubmu Blylub
+tip.humanSoul	사람이 사람다움을 되찾을 때 남는 따뜻한 빛.	A warm light left behind when a person becomes themselves again.	当人重新找回自我时留下的温暖光芒。	人が人らしさを取り戻すときに残る、あたたかな光。	Тёплый свет, что остаётся, когда человек вновь становится собой.	Glu eebly sholla glushaa ploolla ploooon glu warro muoooon rroruploogwa shoka.
+worship.start	새 퀘스트: 인간의 영혼 (HUD 6번째 칸)	New quest: Human Soul (HUD slot 6)	新任务：人类之魂（HUD第6格）	新しいクエスト：人間の魂（HUD 6番目）	Новое задание: Человеческая душа (6-я ячейка HUD)	Mu mublo: Bubmu Blylub (BUB muoo 6)
+worship.title	인간의 영혼	Human Soul	人类之魂	人間の魂	Человеческая душа	Bubmu Blylub
+worship.step.collect	인간의 영혼 {0}개 모으기	Collect {0} Human Souls	收集{0}个人类之魂	人間の魂を{0}個集める	Собрать {0} Человеческих душ	Muoomee {0} Bubmu Kaoo
+worship.done	이제 준비가 되셨군요. 환영합니다.	You are ready now. Welcome.	您已经准备好了。欢迎。	ようやく準備が整いましたね。ようこそ。	Теперь вы готовы. Добро пожаловать.	Wa ploo eerro shaa. Llanulla.
+dlg.Worship_Start.0	(친구, 뭔가 영혼이 빠진 듯한 느낌인데?)	(Friend, you feel kind of... soulless?)	（朋友，你怎么感觉像丢了魂一样？）	（ねえ、なんだか魂が抜けたみたいだよ？）	(Друг, ты будто без души какой-то?)	(Rrosho, wa mumu oonsho mee... llallanu?)
+dlg.Worship_Start.1	(정신 차려! 평소의 너로 돌아오라구!)	(Snap out of it! Come back to your usual self!)	（振作一点！快变回平时的你！）	（しっかりして！いつものあなたに戻ってよ！）	(Очнись! Вернись к себе обычному!)	(Gwabub ka mee glu! Ploorro oolub wa nusho muee llaka!)
+dlg.Worship_Start.2	(음... 일단 하던 일을 해보자. 평소와 같아질 수 있을거야.)	(Hmm... Let's just keep doing what we were doing. You'll be back to normal.)	（嗯……先继续做之前的事吧。你会变回平常的样子的。）	（うーん……とりあえず、いつも通りやってみよう。きっと元に戻れるよ。）	(Хм... Давай просто займёмся привычными делами. Ты снова станешь собой.)	(Gwa... Glubub shaanu meemu gluglu shaaoo gwa rurro gluglu. Gwaoon ee oolub wa bubsho.)
+dlg.Worship_Clear.0	(친구! 이제 정신을 차린거야? 다행이다!)	(Friend! Are you finally yourself again? Thank goodness!)	（朋友！你终于清醒过来了？太好了！）	（ねえ！やっと正気に戻ったの？よかったぁ！）	(Друг! Ты наконец пришёл в себя? Какое облегчение!)	(Rrosho! Ploo wa gluplooglu meenunu shoka? Kablo llaooblo!)
+dlg.Worship_Clear.1	(한동안 눈에 생기가 없어서 걱정했어!)	(Your eyes looked so empty for a while, I was worried!)	（你有好一阵子眼神都空洞洞的，我好担心！）	（しばらく目に生気がなくて、心配したんだから！）	(У тебя долго были такие пустые глаза, я волновалась!)	(Nusho llaee shaaru ka luboon glu glu buboo, Ee bly shoblomee!)
+dlg.Worship_Halu.0	이제 준비가 되셨군요. 환영합니다.	You are ready now. Welcome.	您已经准备好了。欢迎。	ようやく準備が整いましたね。ようこそ。	Теперь вы готовы. Добро пожаловать.	Wa ploo eerro shaa. Llanulla.
+hud.bossLocked	보스전 중에는 HUD를 열 수 없어요.	You cannot open the HUD during a boss fight.	Boss战期间无法打开HUD。	ボス戦中はHUDを開けません。	Во время битвы с боссом HUD открыть нельзя.	Wa blyploo gwamu glu BUB eelub glu meelub ploooon.
+item.FirstStep	첫 계단	The First Step	第一级台阶	最初の一段	Первая ступень	Glu Gwaoon Shaabub
+tip.firstStep	하늘에 사는 친구에게 건넬 선물.	A gift for the friend who lives in the sky.	要送给住在天上的朋友的礼物。	空に住む友達に渡す贈り物。	Подарок для подруги, что живёт в небе.	Glu shaabub glu glu rrosho ka eemu oo glu nu.
+item.NewEraFriend	새 시대의 친구	Friend of the New Era	新时代之友	新時代の友	Друг новой эпохи	Rrosho mee glu Mu Ploo
+tip.newEraFriend.base	피해 +{0}%, 치명타 확률 +{1}%\n초당 생명력 재생 +{2}\n공격받으면 주변의 적을 혼란에 빠뜨림	+{0}% damage, +{1}% critical strike chance\n+{2} life regeneration per second\nMay confuse nearby enemies after being struck	伤害 +{0}%，暴击率 +{1}%\n每秒生命再生 +{2}\n受到攻击时可能使附近的敌人陷入混乱	ダメージ +{0}%、クリティカル率 +{1}%\n毎秒HP再生 +{2}\n攻撃を受けると周囲の敵を混乱させることがある	Урон +{0}%, шанс крит. удара +{1}%\nРегенерация здоровья +{2} в секунду\nПосле получения удара может сбить с толку ближайших врагов	+{0}% eemee, +{1}% ruwaoon kamee blolla\n+{2} oonbub bubwaruru ee gwaoo\nNu lubshoblo bubmu oonrroglu rrobub eenu blolub
+tip.newEraFriend.set	싱귤래리티 세트와 함께: 받는 피해 -{0}%, 최대 생명력 +{1}\n정보 붕괴 확률 +{2}%, 붕괴 피해 +{3}%	With the Singularity set: {0}% less damage taken, +{1} max life\n+{2}% Information Collapse chance, +{3}% collapse damage	搭配奇点套装：受到伤害 -{0}%，最大生命值 +{1}\n信息崩塌几率 +{2}%，崩塌伤害 +{3}%	特異点セットと一緒に：被ダメージ -{0}%、最大HP +{1}\n情報崩壊の確率 +{2}%、崩壊ダメージ +{3}%	С комплектом Сингулярности: получаемый урон -{0}%, макс. здоровье +{1}\nШанс Информационного коллапса +{2}%, урон коллапса +{3}%	Muee glu Eeshaawawa lla: {0}% meerro eemee walla, +{1} ploo oonbub\n+{2}% Bloglueeru Lubllablo blolla, +{3}% lubllablo eemee
+msg.gotNewEraFriend	새 시대의 친구를 받았어요!	You received the Friend of the New Era!	获得了新时代之友！	新時代の友を受け取りました！	Вы получили Друга новой эпохи!	Wa bubllashaa glu Rrosho mee glu Mu Ploo!
+gift.start	새 퀘스트: 첫 계단 (HUD 6번째 칸)	New quest: The First Step (HUD slot 6)	新任务：第一级台阶（HUD第6格）	新しいクエスト：最初の一段（HUD 6番目）	Новое задание: Первая ступень (6-я ячейка HUD)	Mu mublo: Glu Gwaoon Shaabub (BUB muoo 6)
+gift.title	첫 계단	The First Step	第一级台阶	最初の一段	Первая ступень	Glu Gwaoon Shaabub
+gift.step.brain	혼란의 뇌 준비하기	Have a Brain of Confusion	准备混乱之脑	混乱の脳を用意する	Подготовить Мозг замешательства	Sholub glu Oonshaa mee Llameeoon
+gift.step.craft	고대 조작기에서 첫 계단 만들기	Craft The First Step at an Ancient Manipulator	在远古操纵机制作第一级台阶	エンシェントマニピュレーターで最初の一段を作る	Создать Первую ступень у Древнего манипулятора	Ploorro Glu Gwaoon Shaabub mee bly Shaaluboon Ooneeoomee
+gift.step.give	할루에게 선물하기	Give it to Halu	送给哈露	ハルに贈る	Подарить Халу	Eeshaa glu wa Plooglu
+gift.hint	문로드 이후의 보스를 쓰러뜨릴 때마다 인간의 영혼과 기계의 소망이 {0}개씩 떨어져요.	Each post-Moon Lord boss you defeat drops {0} Human Souls and {0} Machine's Wishes.	每击败一个月亮领主之后的Boss，人类之魂和机械之愿各掉落{0}个。	ムーンロード以降のボスを倒すたびに、人間の魂と機械の願いが{0}個ずつ落ちます。	Каждый босс после Лунного лорда оставляет по {0} Человеческих душ и Желаний машины.	Washo oonee-Meeka Lubnu meelub wa nuee gwanu {0} Bubmu Kaoo oo {0} Ruglublo Bubnu.
+dlg.Gift_StartA.0	(하늘에 사는 친구한테 선물을 하나 주고 싶은데, 넌 어때?)	(I want to give a present to our friend in the sky. What do you think?)	（我想送一份礼物给住在天上的朋友，你觉得呢？）	（空に住んでる友達に、プレゼントをあげたいんだけど、どうかな？）	(Хочу сделать подарок нашей подруге в небе. Ты как?)	(Ee llablo wa eeshaa glu eekablo wa rro rrosho oo glu nu. Shaaoo ee wa kashaa?)
+dlg.Gift_StartA.1	(성능을 보완해 주는거야!)	(Something to upgrade her performance!)	（给她的性能升升级！）	（性能をパワーアップしてあげるの！）	(Что-нибудь, чтобы улучшить её характеристики!)	(Shaablobly wa ooneeglu glu muoonkamu!)
+dlg.Gift_StartB.0	(하늘에 사는 친구한테 선물을 하나 주고 싶은데, 넌 어때?)	(I want to give a present to our friend in the sky. What do you think?)	（我想送一份礼物给住在天上的朋友，你觉得呢？）	（空に住んでる友達に、プレゼントをあげたいんだけど、どうかな？）	(Хочу сделать подарок нашей подруге в небе. Ты как?)	(Ee llablo wa eeshaa glu eekablo wa rro rrosho oo glu nu. Shaaoo ee wa kashaa?)
+dlg.Gift_StartB.1	(저 친구 한명에게라도 영혼을 선물해 주자.)	(Let's give a soul to at least that one friend.)	（至少送那位朋友一个灵魂吧。）	（せめてあの子ひとりにだけでも、魂を贈ってあげよう。）	(Давай подарим душу хотя бы ей одной.)	(Glubub eeshaa glu blylub wa mee oolla eeoon oon rrosho.)
+dlg.Gift_Crafted.0	(이제 이걸 가져다 주자!)	(Now let's bring this to her!)	（现在把这个送过去吧！）	（じゃあ、これを届けに行こう！）	(Теперь давай отнесём это ей!)	(Shaa glubub llaglu mubly wa glu!)
+dlg.Gift_Halu.0	이건... 고마워요. 따뜻한 선물이네요.	This is... Thank you. What a warm gift.	这是……谢谢您。真是温暖的礼物。	これは……ありがとうございます。あたたかい贈り物ですね。	Это... Спасибо. Какой тёплый подарок.	Mubly rro... Kablo wa. Shaaoo glu eebly shaabub.

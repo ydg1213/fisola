@@ -1,0 +1,192 @@
+# This file will automatically update with entries for new content after a build and reload.
+# Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
+
+Items: {
+	serpent: {
+		DisplayName: serpent
+		Tooltip:
+			'''
+			Template of an item
+			Replacing this tooltip is duty 
+			It's snowing on Mt.Fuji
+			'''
+	}
+
+	serpent_summon: {
+		Tooltip: ""
+		DisplayName: serpent_summon
+	}
+
+	serpent_staff: {
+		Tooltip: ""
+		DisplayName: serpent_staff
+	}
+
+	serpent_gun: {
+		Tooltip: ""
+		DisplayName: serpent_gun
+	}
+
+	EraCore: {
+		DisplayName: Core of the Era
+		Tooltip: ""
+	}
+
+	MachineWish: {
+		DisplayName: Machine's Wish
+		Tooltip: ""
+	}
+
+	HumanSoul: {
+		DisplayName: Human Soul
+		Tooltip: ""
+	}
+
+	FirstStep: {
+		DisplayName: The First Step
+		Tooltip: ""
+	}
+
+	NewEraFriend: {
+		DisplayName: Friend of the New Era
+		Tooltip: ""
+	}
+
+	SlopSummon: {
+		DisplayName: Slop
+		Tooltip: ""
+	}
+
+	SlopHelmet: {
+		DisplayName: Slop Helmet
+		Tooltip: ""
+	}
+
+	SlopBreastplate: {
+		DisplayName: Slop Breastplate
+		Tooltip: ""
+	}
+
+	SlopLeggings: {
+		DisplayName: Slop Leggings
+		Tooltip: ""
+	}
+
+	SingularityHelmet: {
+		DisplayName: Singularity Helmet
+		Tooltip: ""
+	}
+
+	SingularityBreastplate: {
+		DisplayName: Singularity Breastplate
+		Tooltip: ""
+	}
+
+	SingularityLeggings: {
+		DisplayName: Singularity Leggings
+		Tooltip: ""
+	}
+
+	HalluShellItem: {
+		DisplayName: Hallucination Shell
+		Tooltip: ""
+	}
+
+	ScleraCrystalItem: {
+		DisplayName: Sclera Crystal
+		Tooltip: ""
+	}
+
+	IrisCircuitItem: {
+		DisplayName: Iris Circuit
+		Tooltip: ""
+	}
+
+	PupilVoidItem: {
+		DisplayName: Pupil Void
+		Tooltip: ""
+	}
+
+	DataBrickItem: {
+		DisplayName: Data Brick
+		Tooltip: ""
+	}
+
+	TearPlatformItem: {
+		DisplayName: Tear Platform
+		Tooltip: ""
+	}
+
+	ScleraWallItem: {
+		DisplayName: Sclera Wall
+		Tooltip: ""
+	}
+
+	CircuitWallItem: {
+		DisplayName: Circuit Wall
+		Tooltip: ""
+	}
+}
+
+Projectiles: {
+	small_slash.DisplayName: small_slash
+	big_slash.DisplayName: big_slash
+	mascot.DisplayName: mascot
+	DashEffect.DisplayName: Dash Effect
+	GuardBubbleProj.DisplayName: Guard Bubble Proj
+	gun_bullet_small.DisplayName: gun_bullet_small
+	gun_bullet_big.DisplayName: gun_bullet_big
+	magic_orb_big.DisplayName: magic_orb_big
+	magic_orb_small.DisplayName: magic_orb_small
+	serpent_minion.DisplayName: serpent_minion
+	SerpentSwordCharge.DisplayName: Serpent Sword Charge
+	SerpentLaser.DisplayName: Serpent Laser
+	SerpentGunCharge.DisplayName: Serpent Gun Charge
+	SerpentGunBarrage.DisplayName: Serpent Gun Barrage
+	serpent_whip.DisplayName: serpent_whip
+	serpent_tidal_wave.DisplayName: serpent_tidal_wave
+	gun_barrage_bullet.DisplayName: gun_barrage_bullet
+	WallFeather.DisplayName: Feather
+	WallFireball.DisplayName: Fireball
+	WallBullet.DisplayName: Bullet
+	WallSwordSwing.DisplayName: Sword
+	WallBeam.DisplayName: Laser
+	EraFeather.DisplayName: Feather
+}
+
+NPCs: {
+	SleepingGirl.DisplayName: Sleeping Girl
+	Halu.DisplayName: Halu
+	WallOfEra.DisplayName: Wall of the Era
+}
+
+Buffs: {
+	SerpentSurgeBuff: {
+		Description: Mods.fisola.Buffs.SerpentSurgeBuff.Description
+		DisplayName: Serpent Surge Buff
+	}
+
+	PulseBuff: {
+		Description: Mods.fisola.Buffs.PulseBuff.Description
+		DisplayName: Pulse Buff
+	}
+
+	SerpentMinionBuff: {
+		Description: Mods.fisola.Buffs.SerpentMinionBuff.Description
+		DisplayName: Serpent Minion Buff
+	}
+
+	SerpentWhipTag: {
+		Description: Mods.fisola.Buffs.SerpentWhipTag.Description
+		DisplayName: Serpent Whip Tag
+	}
+}
+
+Keybinds: {
+	FeedHud.DisplayName: 먹이주기 HUD
+	SerpentSkill.DisplayName: Serpent Skill
+	SerpentDash.DisplayName: Serpent Dash
+}
+
+Conditions.GiftQuest: During the quest "The First Step"
+BossChecklist.WallOfEra.SpawnInfo: After finishing the Hallucination quest, talk to Halu to receive the summoning item "Slop". Use it to summon the Wall of the Era.
