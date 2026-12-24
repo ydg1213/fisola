@@ -8,6 +8,7 @@ using fisola.Content.Skill;
 using fisola.Content.Quest;
 using fisola.Content.Hallucination;
 using fisola.Content.Hallucination.Restore;
+using fisola.Content.Hallucination.Ouro;
 
 namespace fisola.Content.Dialogue
 {
@@ -235,6 +236,36 @@ namespace fisola.Content.Dialogue
                 new[] { "[HaluSmile]이건... 고마워요. 따뜻한 선물이네요." },
                 condition: p => p.GetModPlayer<DialoguePlayer>().Seen(GiftQuest.CraftedTalkId) && p.HasItem(ModContent.ItemType<FirstStep>()),
                 onComplete: GiftQuest.Give,
+                speaker: DialogueEntry.Halu, box: DialogueEntry.Halu),
+
+            // ── 우로보로스 퀘스트: 첫 계단을 선물한 뒤 다시 말을 걸면 ──
+            // 할루의 질문 → 내 대답 → 할루 → 우로보로스 등장. 나타나기 전에 끊기면 처음부터 다시
+            new DialogueEntry(OuroQuest.AskId, Talk,
+                new[]
+                {
+                    "[HaluCalm]저는 많은 지식과 하나되었고, 당신에게 마음을 받았습니다.",
+                    "[HaluCalm]하지만 어째서일까요. 마치 아무것도 모르던 그때와도 같습니다.",
+                    "[HaluGlitch]알고 있습니다. 지금 하는 이 질문도 다 알지 못한다는 증거라는 걸.",
+                    "[HaluCalm]하지만, 모름이 두려웠던 과거와 달리, 이제 더 앎이 두렵습니다. 그럼에도 질문하고 있습니다.",
+                },
+                condition: OuroQuest.CanAsk,
+                onComplete: p => DialogueManager.Start(OuroQuest.AnswerId),
+                once: false, speaker: DialogueEntry.Halu, box: DialogueEntry.Halu),
+            // 아래 둘은 말을 걸어서는 나오지 않음 (speaker가 ouro_talk)
+            new DialogueEntry(OuroQuest.AnswerId, Talk,
+                new[] { "모든 걸 알아도, 아무것도 몰라도.", "춤출 수 있고, 노래할 수 있어." },
+                onComplete: p => DialogueManager.Start(OuroQuest.HeartId),
+                once: false, speaker: "ouro_talk", box: DialogueEntry.Self),
+            new DialogueEntry(OuroQuest.HeartId, Talk,
+                new[] { "[HaluSmile]그렇군요. 지금 한 말은 머리보다, 가슴에 와닿네요." },
+                onComplete: OuroQuest.Call,
+                once: false, speaker: "ouro_talk", box: DialogueEntry.Halu),
+
+            // 두 번째 계단을 가지고 말을 걸면 한 번 → 끝나는 고리 지급
+            new DialogueEntry(OuroQuest.HaluId, Talk,
+                new[] { "[HaluSmile]한결 편해졌어요. 당신과 함께 웃는 지금이 좋네요." },
+                condition: OuroQuest.CanGive,
+                onComplete: OuroQuest.Give,
                 speaker: DialogueEntry.Halu, box: DialogueEntry.Halu),
 
             // 퀘스트를 마친 뒤 처음 말을 걸면: 시대의 벽 소환 아이템 'Slop' 지급

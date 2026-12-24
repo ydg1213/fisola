@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using fisola.Content.Dialogue;
 using fisola.Content.Net;
 
 namespace fisola
@@ -19,6 +20,7 @@ namespace fisola
         public const int BaseDamage = 10;          // 레벨 1 공격력
         public const float RangeMultiplier = 1.5f; // 6레벨 이후 검기 사거리 배율
         public const string ProvidenceKey = "Providence"; // 이 기록이 있으면 패시브 [별을 꺼트리는 대양] 해금
+        public const string GuardiansKey = "ProfanedGuardians";
         public const string CalamityModName = "CalamityMod";
 
         public class Stage
@@ -27,51 +29,89 @@ namespace fisola
             public int Damage;       // 그 레벨의 공격력
             public string[] Keys;    // 필요한 보스 키 (전부 잡아야 함)
             public string[] Names => Keys.Select(k => L.T("boss." + k)).ToArray();   // 툴팁에 표시할 이름 (번역 표의 boss.키)
-            public string RequiresMod; // 이 모드가 없으면 이 단계는 존재하지 않음 (null이면 항상 존재)
 
-            public Stage(int level, int damage, string[] keys, string[] names, string requiresMod = null)
+            public Stage(int level, int damage, params string[] keys)
             {
-                Level = level; Damage = damage; Keys = keys; RequiresMod = requiresMod;
+                Level = level; Damage = damage; Keys = keys;
             }
         }
 
-        // 순서대로 클리어해야 레벨이 오릅니다 (레벨 = 인덱스 + 2)
-        public static readonly Stage[] Stages =
+        // 순서대로 클리어해야 레벨이 오릅니다 (레벨 = 순서 + 2, 빈 번호 없이 이어져야 함)
+        // 문로드까지: 칼라미티가 있든 없든 같음
+        static readonly Stage[] Common =
         {
-            new Stage(2, 24,  new[]{"EyeOfCthulhu"},  new[]{"크툴루의 눈"}),
-            new Stage(3, 27,  new[]{"BrainOrEater"},  new[]{"크툴루의 뇌 또는 세상을 먹는 자"}),
-            new Stage(4, 32,  new[]{"QueenBee"},      new[]{"여왕벌"}),
-            new Stage(5, 40,  new[]{"Skeletron"},     new[]{"스켈레트론"}),
-            new Stage(6, 58,  new[]{"WallOfFlesh"},   new[]{"월 오브 플래시"}),
-            new Stage(7, 78,  new[]{"Twins", "Destroyer", "SkeletronPrime"},
-                              new[]{"쌍둥이", "파괴자", "스켈레트론 프라임"}),
-            new Stage(8, 96,  new[]{"Plantera"},      new[]{"플랜테라"}),
-            new Stage(9, 118, new[]{"Golem"},         new[]{"골렘"}),
-            new Stage(10, 142, new[]{"Cultist"},      new[]{"광신도"}),
-            new Stage(11, 174, new[]{"MoonLord"},     new[]{"문로드"}),
-
-            // ── 칼라미티 연동 구간 (칼라미티가 없으면 자동으로 빠짐) ──
-            new Stage(12, 300,  new[]{"Providence"},   new[]{"프로비던스"}, CalamityModName),
-            new Stage(13, 390,  new[]{"StormWeaver", "CeaselessVoid", "Signus"},
-                                new[]{"스톰 위버", "끝없는 공허", "시그누스"}, CalamityModName),
-            new Stage(14, 520,  new[]{"Polterghast"},  new[]{"폴터가스트"}, CalamityModName),
-            new Stage(15, 710,  new[]{"DevourerOfGods"}, new[]{"디오갓"}, CalamityModName),
-            new Stage(16, 940,  new[]{"Yharon"},       new[]{"야론"}, CalamityModName),
-            new Stage(17, 1250, new[]{"ExoMechs"},     new[]{"엑소 메카"}, CalamityModName),
+            new Stage(2, 24,   "EyeOfCthulhu"),                          // 크툴루의 눈
+            new Stage(3, 27,   "BrainOrEater"),                          // 크툴루의 뇌 또는 세상을 먹는 자
+            new Stage(4, 32,   "QueenBee"),                              // 여왕벌
+            new Stage(5, 40,   "Skeletron"),                             // 스켈레트론
+            new Stage(6, 58,   "WallOfFlesh"),                           // 월 오브 플래시
+            new Stage(7, 78,   "Twins", "Destroyer", "SkeletronPrime"),  // 쌍둥이, 파괴자, 스켈레트론 프라임
+            new Stage(8, 96,   "Plantera"),                              // 플랜테라
+            new Stage(9, 118,  "Golem"),                                 // 골렘
+            new Stage(10, 142, "Cultist"),                               // 광신도
+            new Stage(11, 174, "MoonLord"),                              // 문로드
         };
 
-        // 실제로 쓰는 단계 목록 (설치되지 않은 모드의 단계는 제외). 모드 로딩이 끝난 뒤 채워짐
-        public static Stage[] ActiveStages = Stages.Where(s => s.RequiresMod == null).ToArray();
+        // 문로드 이후: 칼라미티가 없을 때
+        static readonly Stage[] AfterMoonLord =
+        {
+            new Stage(12, 300, "WallOfEra"),                             // 시대의 벽
+            new Stage(13, 390, "Ouroboros"),                             // 우로보로스
+        };
+
+        // 문로드 이후: 칼라미티가 있을 때
+        static readonly Stage[] AfterMoonLordCalamity =
+        {
+            new Stage(12, 230,  GuardiansKey),                           // 수호자들
+            new Stage(13, 300,  ProvidenceKey),                          // 프로비던스
+            new Stage(14, 390,  "WallOfEra"),                            // 시대의 벽
+            new Stage(15, 520,  "Ouroboros"),                            // 우로보로스
+            new Stage(16, 710,  "DevourerOfGods"),                       // 디오갓
+            new Stage(17, 940,  "Yharon"),                               // 야론
+            new Stage(18, 1250, "ExoMechs"),                             // 엑소 메카
+        };
+
+        // 실제로 쓰는 단계 목록. 모드 로딩이 끝난 뒤 칼라미티가 있는지에 따라 정해짐
+        public static Stage[] ActiveStages = Common.Concat(AfterMoonLord).ToArray();
+        public static bool CalamityOrder { get; private set; }
 
         public static void RefreshActiveStages()
         {
-            ActiveStages = Stages.Where(s => s.RequiresMod == null || ModLoader.HasMod(s.RequiresMod)).ToArray();
+            CalamityOrder = ModLoader.HasMod(CalamityModName);
+            ActiveStages = Common.Concat(CalamityOrder ? AfterMoonLordCalamity : AfterMoonLord).ToArray();
         }
 
         public static int GetDamage(int level)
         {
             if (level <= 1) return BaseDamage;
-            return Stages[Math.Min(level, Stages.Length + 1) - 2].Damage;
+            return ActiveStages[Math.Min(level, ActiveStages.Length + 1) - 2].Damage;
+        }
+
+        // ---- 예전 순서로 키운 캐릭터 ----
+        // 예전 칼라미티 순서: 프로비던스 → 디오갓의 부하 셋 → 폴터가스트 → 디오갓 → 야론 → 엑소 메카
+        // 그때 도달한 공격력과 같은 새 레벨을 돌려줌 (업데이트로 무기가 약해지지 않게). 해당 없으면 0
+        static readonly (int newLevel, string[] keys)[] OldCalamityOrder =
+        {
+            (13, new[] { ProvidenceKey }),
+            (14, new[] { "StormWeaver", "CeaselessVoid", "Signus" }),
+            (15, new[] { "Polterghast" }),
+            (16, new[] { "DevourerOfGods" }),
+            (17, new[] { "Yharon" }),
+            (18, new[] { "ExoMechs" }),
+        };
+
+        public static int LevelFromOldOrder(ICollection<string> defeated)
+        {
+            int level = 0;
+            if (!Common.All(s => s.Keys.All(defeated.Contains)))
+                return level;
+            foreach (var (newLevel, keys) in OldCalamityOrder)
+            {
+                if (!keys.All(defeated.Contains))
+                    break;
+                level = newLevel;
+            }
+            return level;
         }
     }
 
@@ -87,6 +127,7 @@ namespace fisola
     public class SerpentPlayer : ModPlayer
     {
         private HashSet<string> defeated = new HashSet<string>();
+        private int keptLevel;   // 예전 칼라미티 순서로 이미 도달한 레벨 (0 = 없음). 이 레벨까지의 단계는 깬 것으로 봄
 
         // 앞 단계부터 차례로 클리어된 만큼만 레벨 상승 (건너뛰기 불가)
         // 나중 보스를 이미 잡아뒀다면, 앞 단계를 잡는 순간 한꺼번에 오름
@@ -95,9 +136,10 @@ namespace fisola
             get
             {
                 int level = 1;
+                int kept = SerpentProgress.CalamityOrder ? keptLevel : 0;
                 foreach (var stage in SerpentProgress.ActiveStages)
                 {
-                    if (stage.Keys.All(defeated.Contains))
+                    if (stage.Level <= kept || stage.Keys.All(defeated.Contains))
                         level = stage.Level;
                     else
                         break;
@@ -129,11 +171,28 @@ namespace fisola
         public override void SaveData(TagCompound tag)
         {
             tag["defeated"] = defeated.ToList();
+            tag["keptLevel"] = keptLevel;
         }
 
         public override void LoadData(TagCompound tag)
         {
             defeated = new HashSet<string>(tag.GetList<string>("defeated"));
+            if (tag.ContainsKey("keptLevel"))
+            {
+                keptLevel = tag.GetInt("keptLevel");
+                return;
+            }
+            // 성장 순서가 바뀌기 전에 저장된 캐릭터: 도달한 만큼은 그대로 인정
+            keptLevel = SerpentProgress.LevelFromOldOrder(defeated);
+            if (defeated.Contains(SerpentProgress.ProvidenceKey))
+                defeated.Add(SerpentProgress.GuardiansKey);   // 예전에는 수호자들을 기록하지 않았음
+        }
+
+        // 처치 기록이 생기기 전에 시대의 벽을 잡은 캐릭터: 결말 대화를 봤다면 잡은 것으로 인정
+        public override void OnEnterWorld()
+        {
+            if (Player.GetModPlayer<DialoguePlayer>().Seen("Halu_Choice"))
+                defeated.Add("WallOfEra");
         }
     }
 
@@ -203,7 +262,9 @@ namespace fisola
             if (npc.ModNPC != null && npc.ModNPC.Mod.Name == SerpentProgress.CalamityModName && (npc.boss || npc.realLife >= 0))
                 CalamityBossWatcher.RememberHits(npc);
 
-            string key = npc.type == ModContent.NPCType<Content.Hallucination.Boss.WallOfEra>() ? "WallOfEra" : GetKey(npc);
+            string key = npc.type == ModContent.NPCType<Content.Hallucination.Boss.WallOfEra>() ? "WallOfEra"
+                : npc.type == ModContent.NPCType<Content.Hallucination.Ouro.Ouroboros>() ? Content.Hallucination.Ouro.OuroQuest.BossKey
+                : GetKey(npc);
             string group = key ?? GroupOf(npc);
             if (group == null)
                 return;
@@ -259,6 +320,7 @@ namespace fisola
         // (칼라미티의 조회 이름, 우리 기록 키)
         static readonly (string alias, string key)[] Watched =
         {
+            ("guardians",      SerpentProgress.GuardiansKey),
             ("providence",     "Providence"),
             ("stormweaver",    "StormWeaver"),
             ("ceaselessvoid",  "CeaselessVoid"),
@@ -282,6 +344,7 @@ namespace fisola
         // 칼라미티 NPC 이름 → 우리 기록 키 (여러 몸인 보스는 모두 쓰러져야 인정)
         static readonly Dictionary<string, string[]> Bodies = new Dictionary<string, string[]>
         {
+            [SerpentProgress.GuardiansKey] = new[] { "ProfanedGuardianCommander" },   // 대장이 쓰러지면 끝 (나머지 둘은 부위로 봄: BossCredit)
             ["Providence"] = new[] { "Providence" },
             ["StormWeaver"] = new[] { "StormWeaverHead" },
             ["CeaselessVoid"] = new[] { "CeaselessVoid" },

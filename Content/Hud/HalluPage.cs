@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using fisola.Content.Hallucination;
 using fisola.Content.Hallucination.Restore;
+using fisola.Content.Hallucination.Ouro;
 using fisola.Content.Locale;
 
 namespace fisola.Content.Hud
@@ -55,7 +56,9 @@ namespace fisola.Content.Hud
         {
             if (icon == null || !icon.IsLoaded)
                 return;
-            if (GiftQuest.Started(Main.LocalPlayer))   // 가장 나중 퀘스트의 완료 여부로 표시
+            if (OuroQuest.Open(Main.LocalPlayer))   // 가장 나중 퀘스트의 완료 여부로 표시
+                cleared = OuroQuest.Done(Main.LocalPlayer);
+            else if (GiftQuest.Started(Main.LocalPlayer))
                 cleared = GiftQuest.Done(Main.LocalPlayer);
             else if (RestoreQuest.Started(Main.LocalPlayer))
                 cleared = RestoreQuest.Done(Main.LocalPlayer);
@@ -68,6 +71,11 @@ namespace fisola.Content.Hud
 
         static void Draw(SpriteBatch sb, Player player, Point mouse, float textScale)
         {
+            if (OuroQuest.Open(player))
+            {
+                DrawOuro(sb, player, textScale);
+                return;
+            }
             if (GiftQuest.Started(player))
             {
                 DrawGift(sb, player, textScale);
@@ -175,7 +183,7 @@ namespace fisola.Content.Hud
             bool made = done || GiftQuest.Made(player) || player.HasItem(ModContent.ItemType<FirstStep>());
             int souls = Math.Min(player.CountItem(ModContent.ItemType<HumanSoul>()), GiftQuest.SoulCost);
             int wishes = Math.Min(player.CountItem(ModContent.ItemType<MachineWish>()), GiftQuest.WishCost);
-            bool brain = player.HasItem(ItemID.BrainOfConfusion);
+            bool brain = player.HasItem(ItemID.BrainOfConfusion) || player.CountItem(ItemID.TissueSample, GiftQuest.TissueCost) >= GiftQuest.TissueCost;
             Texture2D pixel = TextureAssets.MagicPixel.Value;
             Rectangle one = new Rectangle(0, 0, 1, 1);
             Rectangle a = FeedHudSystem.Scaled(Area);
@@ -205,7 +213,7 @@ namespace fisola.Content.Hud
             // 다섯 단계를 한 화면에 넣기 위해 조금 작게 (개수는 같은 줄에 표시)
             float lineH = FText.LineSpacing * textScale * 0.92f;
             float ts = textScale * 0.9f;
-            Step(sb, ref y, x, lineH, ts, made || brain, L.T("gift.step.brain"), null);
+            Step(sb, ref y, x, lineH, ts, made || brain, L.F("gift.step.brain", GiftQuest.TissueCost), null);
             Step(sb, ref y, x, lineH, ts, made || souls >= GiftQuest.SoulCost, L.F("worship.step.collect", GiftQuest.SoulCost)
                 + $"  ({(made ? GiftQuest.SoulCost : souls)}/{GiftQuest.SoulCost})", null);
             Step(sb, ref y, x, lineH, ts, made || wishes >= GiftQuest.WishCost, L.F("restore.step.collect", GiftQuest.WishCost)
@@ -218,6 +226,54 @@ namespace fisola.Content.Hud
             else if (!BossTier.Installed) { hint = L.T("restore.noChecklist"); hc = new Color(255, 140, 120); }
             else { hint = L.F("gift.hint", RestoreQuest.DropAmount); hc = new Color(170, 190, 215); }
             FText.DrawBorderString(sb, hint, new Vector2(x, a.Bottom - 8f * sc), hc, textScale * 0.72f, 0f, 1f);
+        }
+
+        // ---- 우로보로스 퀘스트 [두 번째 계단] ----
+        static void DrawOuro(SpriteBatch sb, Player player, float textScale)
+        {
+            bool done = OuroQuest.Done(player);
+            bool made = done || player.HasItem(ModContent.ItemType<SecondStep>());
+            bool met = OuroQuest.Met(player);
+            int paths = Math.Min(player.CountItem(ModContent.ItemType<DeadEndPath>()), OuroQuest.PathCost);
+            int light = Math.Min(player.CountItem(ItemID.SoulofLight), OuroQuest.SoulCost);
+            int night = Math.Min(player.CountItem(ItemID.SoulofNight), OuroQuest.SoulCost);
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle one = new Rectangle(0, 0, 1, 1);
+            Rectangle a = FeedHudSystem.Scaled(Area);
+            float sc = Scale;
+
+            Rectangle pr = new Rectangle(a.X, a.Y, (int)(a.Width * PortraitWidthRatio), a.Height);
+            sb.Draw(pixel, pr, one, new Color(10, 30, 45) * 0.55f);
+            Asset<Texture2D> portrait = done ? smile : calm;
+            if (portrait != null && portrait.IsLoaded)
+            {
+                Texture2D t = portrait.Value;
+                float s = Math.Min((pr.Height - 8f * sc) / t.Height, (pr.Width - 8f * sc) / t.Width);
+                sb.Draw(t, new Vector2(pr.Center.X, pr.Bottom - 4f * sc), null, Color.White, 0f, new Vector2(t.Width / 2f, t.Height), s, SpriteEffects.None, 0f);
+            }
+
+            float x = pr.Right + 24f * sc;
+            float y = a.Y + 8f * sc;
+            float right = a.Right - 10f * sc;
+            FText.DrawBorderString(sb, L.T("ouro.title"), new Vector2(x, y), new Color(130, 235, 255), textScale * 1.35f);
+            FText.DrawBorderString(sb, done ? L.T("hallu.done") : L.T("hallu.sub"), new Vector2(right, y + 10f * sc),
+                done ? new Color(255, 220, 120) : new Color(180, 205, 230), textScale * 0.8f, 1f, 0f);
+            y += FText.LineSpacing * textScale * 1.35f + 6f * sc;
+            sb.Draw(pixel, new Rectangle((int)x, (int)y, (int)(right - x), Math.Max(1, (int)(2f * sc))), one, new Color(90, 220, 240) * 0.5f);
+            y += 12f * sc;
+
+            float lineH = FText.LineSpacing * textScale * 0.92f;
+            float ts = textScale * 0.9f;
+            Step(sb, ref y, x, lineH, ts, met, L.T("ouro.step.talk"), null);
+            Step(sb, ref y, x, lineH, ts, made || OuroQuest.Beaten(player), L.T("ouro.step.beat"),
+                met && !made ? L.F("ouro.recipe.call", OuroQuest.CallCost) : null);
+            Step(sb, ref y, x, lineH, ts, made, L.T("ouro.step.craft"),
+                made ? null : L.F("ouro.recipe.step", paths, OuroQuest.PathCost, light, night, OuroQuest.SoulCost));
+            Step(sb, ref y, x, lineH, ts, done, L.T("gift.step.give"), null);
+
+            string hint = done ? L.T("dlg.Ouro_Halu.0") : met ? L.T("ouro.hint") : L.T("ouro.hint.first");
+            FText.DrawBorderString(sb, hint, new Vector2(x, a.Bottom - 8f * sc), done ? new Color(175, 238, 255) : new Color(170, 190, 215),
+                textScale * 0.72f, 0f, 1f);
         }
 
         static string Recipe(Player p, string key, int[] cost)

@@ -16,12 +16,13 @@ namespace fisola.Content.Hallucination.Restore
     //   열리는 조건: 결말에서 2·3번을 골랐거나, 1·4번을 고른 뒤 복구 퀘스트를 마침
     //   1) 스폰 지점의 피솔라에게 말을 걸면 시작 (2번째 대사는 고른 선택지에 따라 다름)
     //   2) 문로드 이후 보스에서 [인간의 영혼]과 [기계의 소망]이 모두 떨어지기 시작
-    //   3) 혼란의 뇌 + 인간의 영혼 25 + 기계의 소망 25 → 고대 조작기에서 [첫 계단] 제작
+    //   3) 혼란의 뇌(또는 조직 표본 60) + 인간의 영혼 25 + 기계의 소망 25 → 고대 조작기에서 [첫 계단] 제작
     //   4) 피솔라: "이제 이걸 가져다 주자!" → 할루에게 말을 걸면 [새 시대의 친구] 지급
     // ================================================================
     public static class GiftQuest
     {
         public const int SoulCost = 25, WishCost = 25;
+        public const int TissueCost = 60;   // 혼란의 뇌 대신 넣을 수 있는 조직 표본
 
         // 대화 Id (저장 기록에 쓰이므로 바꾸지 마세요)
         public const string StartedId = "Gift_Started";   // 퀘스트를 받음
@@ -115,14 +116,18 @@ namespace fisola.Content.Hallucination.Restore
             // 퀘스트를 받았고 아직 선물하지 않은 사람만 만들 수 있음
             Condition quest = new Condition(Mod.GetLocalization("Conditions.GiftQuest"),
                 () => GiftQuest.Started(Main.LocalPlayer) && !GiftQuest.Done(Main.LocalPlayer));
+            Register(ItemID.BrainOfConfusion, 1, quest);
+            Register(ItemID.TissueSample, GiftQuest.TissueCost, quest);
+        }
+
+        void Register(int brain, int amount, Condition quest) =>
             CreateRecipe()
-                .AddIngredient(ItemID.BrainOfConfusion)
+                .AddIngredient(brain, amount)
                 .AddIngredient<HumanSoul>(GiftQuest.SoulCost)
                 .AddIngredient<MachineWish>(GiftQuest.WishCost)
                 .AddTile(TileID.LunarCraftingStation)
                 .AddCondition(quest)
                 .Register();
-        }
     }
 
     // ================================================================

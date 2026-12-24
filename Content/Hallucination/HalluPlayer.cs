@@ -152,6 +152,7 @@ namespace fisola.Content.Hallucination
             collapseCooldown = SingularityStats.CollapseCooldown;
             int damage = Math.Max(1, damageDone * (SingularityStats.CollapseDamage + (friend ? Restore.NewEraFriendStats.CollapseDamage : 0)) / 100);
             Vector2 center = target.Center;
+            bool ouroHit = false;   // 우로보로스는 마디가 많으므로 한 번의 붕괴에 한 마디만 맞음
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {
@@ -160,6 +161,11 @@ namespace fisola.Content.Hallucination
                     continue;
                 if (Vector2.Distance(n.Center, center) > SingularityStats.CollapseRadius + n.width / 2f)
                     continue;
+                if (n.ModNPC is Ouro.Ouroboros or Ouro.OuroborosBody)
+                {
+                    if (ouroHit) continue;
+                    ouroHit = true;
+                }
                 n.SimpleStrikeNPC(damage, n.Center.X < center.X ? -1 : 1, false, 0f, DamageClass.Generic);
             }
 

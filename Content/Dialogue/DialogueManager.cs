@@ -52,6 +52,7 @@ namespace fisola.Content.Dialogue
             public float Left, Right, Top, Bottom;   // 글자 영역 (이미지 크기에 대한 비율)
             public Color Text;
             public bool Glitch;                       // 글자가 가끔 어긋나는 효과
+            public bool Plain;                        // 그림 없이 단순한 사각형으로 그림 (플레이어의 대사)
             public Asset<Texture2D> Tex;
         }
 
@@ -60,7 +61,11 @@ namespace fisola.Content.Dialogue
             [""] = new BoxStyle { Path = BoxTexturePath, Left = TextLeft, Right = TextRight, Top = TextTop, Bottom = TextBottom, Text = TextColor },
             // 할루 전용: 어두운 홀로그램 창 (dialog_halu.png, 1096x277)
             [DialogueEntry.Halu] = new BoxStyle { Path = "fisola/Content/Dialogue/dialog_halu", Left = 0.31f, Right = 0.87f, Top = 0.33f, Bottom = 0.84f, Text = new Color(175, 238, 255), Glitch = true },
+            // 플레이어의 대사: 단순한 창 + 내 캐릭터의 모습
+            [DialogueEntry.Self] = new BoxStyle { Plain = true, Left = 0.06f, Right = 0.94f, Top = 0.30f, Bottom = 0.88f, Text = Color.White },
         };
+
+        static readonly Vector2 PlainBoxSize = new Vector2(1096f, 230f);   // 단순한 대화창의 크기 (다른 창과 같은 가로)
 
         static BoxStyle CurrentBox => current != null && current.Box != null && Boxes.TryGetValue(current.Box, out BoxStyle s) ? s : Boxes[""];
 
@@ -85,7 +90,7 @@ namespace fisola.Content.Dialogue
             if (Main.dedServ)
                 return;
             foreach (BoxStyle style in Boxes.Values)
-                if (ModContent.HasAsset(style.Path))
+                if (style.Path != null && ModContent.HasAsset(style.Path))
                     style.Tex = ModContent.Request<Texture2D>(style.Path, AssetRequestMode.ImmediateLoad);
         }
 
@@ -400,20 +405,25 @@ namespace fisola.Content.Dialogue
         static void DrawDialogue(SpriteBatch sb)
         {
             BoxStyle style = CurrentBox;
-            if (!Active || style.Tex == null || !style.Tex.IsLoaded)
+            if (!Active || (!style.Plain && (style.Tex == null || !style.Tex.IsLoaded)))
                 return;
 
-            Texture2D tex = style.Tex.Value;
+            Vector2 size = style.Plain ? PlainBoxSize : style.Tex.Value.Size();
             float uiW = Main.screenWidth / Main.UIScale;
             float uiH = Main.screenHeight / Main.UIScale;
 
-            float scale = Math.Min(uiW * BoxWidthRatio / tex.Width, 1f);
-            float w = tex.Width * scale;
-            float h = tex.Height * scale;
+            float scale = Math.Min(uiW * BoxWidthRatio / size.X, 1f);
+            float w = size.X * scale;
+            float h = size.Y * scale;
             Vector2 pos = new Vector2((uiW - w) / 2f, uiH - h - BoxBottomMargin);
 
-            DrawPortrait(sb, pos.X + w / 2f, pos.Y);
-            sb.Draw(tex, pos, null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            if (style.Plain)
+                PlayerTalk.DrawBox(sb, new Rectangle((int)pos.X, (int)pos.Y, (int)w, (int)h));
+            else
+            {
+                DrawPortrait(sb, pos.X + w / 2f, pos.Y);
+                sb.Draw(style.Tex.Value, pos, null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            }
 
             // 게임 기본 글꼴에 없는 글자(일본어 등)가 있으면 이 단락 전체를 모드 글꼴로 그림
             bool atlas = FText.NeedsAtlas(pages[pageIndex]);

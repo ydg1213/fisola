@@ -21,6 +21,7 @@ namespace fisola.Content.Hallucination.Boss
     //   페이즈가 넘어갈 때 잠깐 무적이 되며 몸이 무너지는 그림으로 바뀝니다.
     //   쓰러뜨리면 할루의 결말 대화(선택지)가 시작됩니다. (HalluEnding.cs)
     // ================================================================
+    [AutoloadBossHead]   // WallBody1_Head_Boss.png: 지도 아이콘. 이것이 있어야 화면 아래 보스 체력바도 나옴
     public class WallOfEra : ModNPC
     {
         const string Dir = "fisola/Content/Hallucination/Boss/";
@@ -28,7 +29,6 @@ namespace fisola.Content.Hallucination.Boss
 
         // ===== 조정하기 쉬운 숫자들 =====
         public const int LifeMax = 960000;
-        const float LifePerExtraPlayer = 0.2f;    // 멀티: 소환할 때 접속해 있던 사람이 한 명 늘 때마다 체력 +20% (2명 1.2배, 3명 1.4배, 4명 1.6배)
         const int Defense = 90;
         const int ContactDamage = 120;
         public const int ProjDamage = 70;         // 레이저·칼 피해 (게임이 난이도에 맞춰 키움). 깃털·총알·불은 아래 비율로 줄임
@@ -104,18 +104,7 @@ namespace fisola.Content.Hallucination.Boss
             SceneEffectPriority = SceneEffectPriority.BossHigh;
         }
 
-        // 멀티: 소환되는 순간의 인원수에 맞춰 체력을 조금씩 늘림 (모든 난이도). 서버 / 싱글에서만 불림
-        //  싸우는 도중 누가 들어오거나 나가도 체력은 바뀌지 않습니다.
-        public override void OnSpawn(IEntitySource source)
-        {
-            int players = 0;
-            foreach (Player p in Main.ActivePlayers)
-                players++;
-            if (players > 1)
-                NPC.life = NPC.lifeMax = LifeFor(NPC.lifeMax, players);
-        }
-
-        public static int LifeFor(int life, int players) => (int)Math.Round(life * (1.0 + (double)LifePerExtraPlayer * (players - 1)));
+        public override void OnSpawn(IEntitySource source) => BossLife.ApplyOnSpawn(NPC);   // 멀티 인원수만큼 체력 증가
 
         public override void ModifyTypeName(ref string typeName)
         {
@@ -125,10 +114,10 @@ namespace fisola.Content.Hallucination.Boss
 
         public override void BossLoot(ref int potionType) => potionType = ItemID.SuperHealingPotion;
 
-        // 보상: 시대의 핵 (멀티플레이에서는 참여한 플레이어마다 하나씩)
+        // 보상: 시대의 핵 (전문가 이상은 보물 꾸러미에서. 참여한 플레이어마다 하나씩)
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<EraCore>(), 1, 1, 1, null));
+            BossDrops.Add(npcLoot, ModContent.ItemType<WallOfEraBag>(), (ModContent.ItemType<EraCore>(), 1));
         }
 
         public override void OnKill()
@@ -378,8 +367,7 @@ namespace fisola.Content.Hallucination.Boss
         // 돌진 방향·남은 거리를 멀티플레이에서 맞춤
         public override void SendExtraAI(System.IO.BinaryWriter writer)
         {
-            writer.Write(NPC.lifeMax);   // 인원수로 늘어난 체력 (받는 쪽은 스스로 계산하지 않음)
-            writer.Write(NPC.life);
+            BossLife.Send(NPC, writer);
             writer.Write(dashAngle);
             writer.Write(dashLeft);
             writer.Write(dashEnd);
@@ -387,8 +375,7 @@ namespace fisola.Content.Hallucination.Boss
 
         public override void ReceiveExtraAI(System.IO.BinaryReader reader)
         {
-            NPC.lifeMax = reader.ReadInt32();
-            NPC.life = reader.ReadInt32();
+            BossLife.Receive(NPC, reader);
             dashAngle = reader.ReadSingle();
             dashLeft = reader.ReadSingle();
             dashEnd = reader.ReadInt32();

@@ -8,7 +8,7 @@ namespace fisola.Content.Net
 {
     // ================================================================
     //  멀티플레이 메시지 번호 (첫 바이트). 모든 메시지는 FisolaMod.HandlePacket에서 여기로 나뉩니다.
-    //  10: 보스 처치 기록 / 11: 플레이어의 결말 선택 / 12: 할루시네이션 바이옴이 생겼다는 알림 / 13: 장착한 진주
+    //  10: 보스 처치 기록 / 11: 플레이어의 결말 선택 / 12: 할루시네이션 바이옴이 생겼다는 알림 / 13: 장착한 진주 / 14: 우로보로스를 불러 달라는 부탁
     //  (0~2는 예전에 바이옴을 지우고 되살리던 번호. 멀티에서는 바이옴이 사라지지 않으므로 없앴습니다)
     // ================================================================
     public static class FisolaNet
@@ -17,6 +17,7 @@ namespace fisola.Content.Net
         public const byte PlayerChoice = 11;
         public const byte HalluSpawned = 12;
         public const byte PearlSync = 13;
+        public const byte CallOuroboros = 14;
 
         public static ModPacket Packet(byte type)
         {
@@ -43,6 +44,11 @@ namespace fisola.Content.Net
                 case PearlSync:
                     Hud.PearlPlayer.HandlePacket(reader, whoAmI);
                     break;
+                case CallOuroboros:
+                    bool first = reader.ReadBoolean();
+                    if (Main.netMode == NetmodeID.Server)
+                        Hallucination.Ouro.Ouroboros.Summon(Main.player[whoAmI], first);
+                    break;
             }
         }
     }
@@ -64,6 +70,8 @@ namespace fisola.Content.Net
         // 칼라미티: 따로 움직이는 부위의 NPC 이름 → 주인 보스의 NPC 이름
         static readonly Dictionary<string, string> PartOwner = new Dictionary<string, string>
         {
+            ["ProfanedGuardianDefender"] = "ProfanedGuardianCommander",
+            ["ProfanedGuardianHealer"] = "ProfanedGuardianCommander",
             ["DarkEnergy"] = "CeaselessVoid",
             ["PolterPhantom"] = "Polterghast",
             ["AnahitasIceShield"] = "Anahita",

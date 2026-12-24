@@ -52,6 +52,56 @@ Items: {
 		Tooltip: ""
 	}
 
+	WallOfEraBag: {
+		DisplayName: Treasure Bag (Wall of the Era)
+		Tooltip: ""
+	}
+
+	OuroborosBag: {
+		DisplayName: Treasure Bag (Ouroboros)
+		Tooltip: ""
+	}
+
+	DeadEndPath: {
+		DisplayName: Endlessly Blocked Path
+		Tooltip: ""
+	}
+
+	SecondStep: {
+		DisplayName: The Second Step - Endlessly Continuing Path
+		Tooltip: ""
+	}
+
+	VoidCall: {
+		DisplayName: Call of the Void
+		Tooltip: ""
+	}
+
+	EndingRing: {
+		DisplayName: The Ring That Ends
+		Tooltip: ""
+	}
+
+	OuroRing: {
+		DisplayName: Tail-Biting Fang (Melee)
+		Tooltip: ""
+	}
+
+	OuroRingRanged: {
+		DisplayName: Tail-Biting Fang (Ranged)
+		Tooltip: ""
+	}
+
+	OuroRingMagic: {
+		DisplayName: Tail-Biting Fang (Magic)
+		Tooltip: ""
+	}
+
+	OuroRingSummon: {
+		DisplayName: Tail-Biting Fang (Summon)
+		Tooltip: ""
+	}
+
 	SlopSummon: {
 		DisplayName: Slop
 		Tooltip: ""
@@ -152,12 +202,20 @@ Projectiles: {
 	WallSwordSwing.DisplayName: Sword
 	WallBeam.DisplayName: Laser
 	EraFeather.DisplayName: Feather
+	OuroShot.DisplayName: Scale
+	OuroBeam.DisplayName: Laser
+	OuroRingBlade.DisplayName: Tail-Biting Fang
+	OuroScale.DisplayName: Tail-Biting Fang
+	OuroEye.DisplayName: Tail-Biting Fang
+	OuroMinion.DisplayName: Little Ouroboros
 }
 
 NPCs: {
 	SleepingGirl.DisplayName: Sleeping Girl
 	Halu.DisplayName: Halu
 	WallOfEra.DisplayName: Wall of the Era
+	Ouroboros.DisplayName: Ouroboros
+	OuroborosBody.DisplayName: Ouroboros
 }
 
 Buffs: {
@@ -180,6 +238,21 @@ Buffs: {
 		Description: Mods.fisola.Buffs.SerpentWhipTag.Description
 		DisplayName: Serpent Whip Tag
 	}
+
+	EndingRingPower: {
+		Description: Increased damage
+		DisplayName: After the Ring Ends
+	}
+
+	EndingRingRest: {
+		Description: You cannot survive another fatal hit yet
+		DisplayName: The Ring Mends
+	}
+
+	OuroMinionBuff: {
+		Description: A little Ouroboros fights for you
+		DisplayName: Little Ouroboros
+	}
 }
 
 Keybinds: {
@@ -188,5 +261,13 @@ Keybinds: {
 	SerpentDash.DisplayName: Serpent Dash
 }
 
-Conditions.GiftQuest: During the quest "The First Step"
-BossChecklist.WallOfEra.SpawnInfo: After finishing the Hallucination quest, talk to Halu to receive the summoning item "Slop". Use it to summon the Wall of the Era.
+Conditions: {
+	GiftQuest: During the quest "The First Step"
+	OuroQuest: During the quest "The Second Step"
+	OuroMet: After meeting Ouroboros
+}
+
+BossChecklist: {
+	WallOfEra.SpawnInfo: After finishing the Hallucination quest, talk to Halu to receive the summoning item "Slop". Use it to summon the Wall of the Era.
+	Ouroboros.SpawnInfo: Give Halu "The First Step", then talk to her again and answer her question. Afterwards, craft the Call of the Void at an Ancient Manipulator to face Ouroboros again.
+}
