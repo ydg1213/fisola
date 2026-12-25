@@ -116,12 +116,8 @@ namespace fisola.Content.Skill
             if (weapon == null)
                 return;
 
-            int dmg = (int)(owner.GetWeaponDamage(weapon) * serpent_summon.MinionDamageRatio);
-            if (dmg > 0)
-            {
-                Projectile.damage = dmg;
-                Projectile.originalDamage = dmg;
-            }
+            // 실제 피해(Projectile.damage)는 게임이 originalDamage에 소환 공격력 보너스를 곱해서 정함
+            Projectile.originalDamage = serpent_summon.MinionOriginalDamage(owner, owner.GetWeaponDamage(weapon), owner.ownedProjectileCounts[Type]);
         }
 
         NPC FindTarget(Player owner)
@@ -249,6 +245,9 @@ namespace fisola.Content.Skill
         {
             if (Projectile.owner == Main.myPlayer)
                 SerpentForm.ApplyProvidence(Main.player[Projectile.owner], ref modifiers);
+
+            // 수가 늘어 한 마리의 피해가 줄어든 만큼 적의 방어력도 덜 받음
+            modifiers.DefenseEffectiveness *= serpent_summon.MinionShare(Main.player[Projectile.owner].ownedProjectileCounts[Type]);
 
             // 삼지창 우클릭(채찍)으로 내가 때린 적: 내 소환수 피해 증가
             if (Projectile.owner == Main.myPlayer && QuenchMarkNPC.WhipMarked(target))

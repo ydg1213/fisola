@@ -115,21 +115,53 @@ namespace fisola.Content.Hallucination.Ouro
     //   - 죽을 피해를 한 번 버티고, 잠시 더 강해짐 (재사용 대기 있음)
     //   - 싱귤래리티 세트와 함께: 대기 시간이 짧아지고, 강해지는 시간이 길어짐
     // ================================================================
+    public sealed class RingTier
+    {
+        public int Damage, Crit, Defense;
+        public int MeleeSpeed;                  // 근접 공격 속도 +%
+        public int ManaCost;                    // 마나 소모량 -%
+        public int Minions;                     // 소환 칸
+        public int ReviveLifePercent;           // 버틴 뒤의 생명력 (최대치의 %)
+        public int ImmuneTicks;                 // 버틴 직후 무적 (60 = 1초)
+        public int PowerDamage;                 // 강해진 동안 피해 +%
+        public int PowerSeconds, PowerSecondsSet;         // Set = 싱귤래리티 세트와 함께
+        public int CooldownSeconds, CooldownSecondsSet;
+        public int PassionMax;                  // 적을 때릴 때마다 피해 +1%, 쌓이는 한도(%). 0이면 없음
+    }
+
     public static class EndingRingStats
     {
-        public const int Damage = 12, Crit = 6, Defense = 10;
-        public const int MeleeSpeed = 10;             // 근접 공격 속도 +10%
-        public const int ManaCost = 8;                // 마나 소모량 -8%
-        public const int Minions = 1;                 // 소환 칸 +1
-        public const int ReviveLifePercent = 40;      // 버틴 뒤의 생명력 (최대치의 %)
-        public const int ImmuneTicks = 120;           // 버틴 직후 무적 (60 = 1초)
-        public const int PowerDamage = 25;            // 강해진 동안 피해 +25%
-        public const int PowerSeconds = 8, PowerSecondsSet = 14;
-        public const int CooldownSeconds = 180, CooldownSecondsSet = 120;
+        // 끝나는 고리
+        public static readonly RingTier Ring = new RingTier
+        {
+            Damage = 12, Crit = 6, Defense = 10,
+            MeleeSpeed = 10, ManaCost = 8, Minions = 1,
+            ReviveLifePercent = 40, ImmuneTicks = 120,
+            PowerDamage = 25, PowerSeconds = 8, PowerSecondsSet = 14,
+            CooldownSeconds = 180, CooldownSecondsSet = 120,
+        };
+
+        // 경계 없는 고리 (네 번째 계단의 보상)
+        public static readonly RingTier Boundless = new RingTier
+        {
+            Damage = 16, Crit = 10, Defense = 16,
+            MeleeSpeed = 15, ManaCost = 12, Minions = 2,
+            ReviveLifePercent = 60, ImmuneTicks = 150,
+            PowerDamage = 35, PowerSeconds = 12, PowerSecondsSet = 18,
+            CooldownSeconds = 120, CooldownSecondsSet = 90,
+            PassionMax = 10,
+        };
+
+        public const int PassionGap = 8;        // 열정이 한 번 차오른 뒤 다시 차오를 때까지 (60 = 1초)
+        public const int PassionHold = 180;     // 이만큼 적을 때리지 못하면 식음
     }
 
     public class EndingRing : LocalizedItem
     {
+        // 강화판(Sea/SeaSteps.cs의 BoundlessRing)이 바꾸는 것
+        protected virtual RingTier Stats => EndingRingStats.Ring;
+        protected virtual string FlavorKey => "tip.EndingRing.flavor";
+
         public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
         public override void SetDefaults()
@@ -137,58 +169,85 @@ namespace fisola.Content.Hallucination.Ouro
             Item.width = 34;
             Item.height = 34;
             Item.accessory = true;
-            Item.defense = EndingRingStats.Defense;
+            Item.defense = Stats.Defense;
             Item.rare = ItemRarityID.Red;
             Item.value = Item.sellPrice(gold: 30);
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage(DamageClass.Generic) += EndingRingStats.Damage / 100f;
-            player.GetCritChance(DamageClass.Generic) += EndingRingStats.Crit;
-            player.GetAttackSpeed(DamageClass.Melee) += EndingRingStats.MeleeSpeed / 100f;
-            player.manaCost -= EndingRingStats.ManaCost / 100f;
-            player.maxMinions += EndingRingStats.Minions;
-            player.GetModPlayer<EndingRingPlayer>().Equipped = true;
+            player.GetDamage(DamageClass.Generic) += Stats.Damage / 100f;
+            player.GetCritChance(DamageClass.Generic) += Stats.Crit;
+            player.GetAttackSpeed(DamageClass.Melee) += Stats.MeleeSpeed / 100f;
+            player.manaCost -= Stats.ManaCost / 100f;
+            player.maxMinions += Stats.Minions;
+            player.GetModPlayer<EndingRingPlayer>().Tier = Stats;
         }
+
+        // 끝나는 고리와 강화판은 함께 장착할 수 없음
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            !(equippedItem.ModItem is EndingRing && incomingItem.ModItem is EndingRing);
 
         protected override IEnumerable<(string, Color?)> Tip()
         {
-            yield return (L.F("tip.EndingRing.base", EndingRingStats.Damage, EndingRingStats.Crit,
-                EndingRingStats.MeleeSpeed, EndingRingStats.ManaCost, EndingRingStats.Minions), null);
-            yield return (L.F("tip.EndingRing.revive", EndingRingStats.ReviveLifePercent,
-                EndingRingStats.PowerSeconds, EndingRingStats.PowerDamage, EndingRingStats.CooldownSeconds), null);
+            yield return (L.F("tip.EndingRing.base", Stats.Damage, Stats.Crit,
+                Stats.MeleeSpeed, Stats.ManaCost, Stats.Minions), null);
+            yield return (L.F("tip.EndingRing.revive", Stats.ReviveLifePercent,
+                Stats.PowerSeconds, Stats.PowerDamage, Stats.CooldownSeconds), null);
+            if (Stats.PassionMax > 0)
+                yield return (L.F("tip.BoundlessRing.passion", Stats.PassionMax, EndingRingStats.PassionHold / 60), new Color(255, 170, 130));
             bool active = Main.LocalPlayer.GetModPlayer<HalluPlayer>().SetTier == 2;
-            yield return (L.F("tip.EndingRing.set", EndingRingStats.CooldownSecondsSet, EndingRingStats.PowerSecondsSet),
+            yield return (L.F("tip.EndingRing.set", Stats.CooldownSecondsSet, Stats.PowerSecondsSet),
                 active ? new Color(120, 255, 200) : new Color(140, 150, 170));
-            yield return (L.T("tip.EndingRing.flavor"), new Color(255, 220, 160));
+            yield return (L.T(FlavorKey), new Color(255, 220, 160));
         }
     }
 
     public class EndingRingPlayer : ModPlayer
     {
-        public bool Equipped;
+        public RingTier Tier;                                          // 장착 중인 단계 (없으면 null)
+        public int PowerDamage { get; private set; } = EndingRingStats.Ring.PowerDamage;    // 마지막으로 버텼을 때의 단계를 따름
+        int passion, passionGap, passionHold;
 
-        public override void ResetEffects() => Equipped = false;
+        public override void ResetEffects() => Tier = null;
 
         public override void PostUpdateEquips()
         {
             if (Player.HasBuff<EndingRingPower>())
-                Player.GetDamage(DamageClass.Generic) += EndingRingStats.PowerDamage / 100f;
+                Player.GetDamage(DamageClass.Generic) += PowerDamage / 100f;
+
+            if (passionGap > 0)
+                passionGap--;
+            if (Tier == null || Tier.PassionMax == 0 || --passionHold <= 0)
+                passion = 0;
+            Player.GetDamage(DamageClass.Generic) += passion / 100f;
+        }
+
+        // 경계 없는 고리: 때릴수록 열정이 차오름
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (Tier == null || Tier.PassionMax == 0)
+                return;
+            passionHold = EndingRingStats.PassionHold;
+            if (passionGap > 0 || passion >= Tier.PassionMax)
+                return;
+            passionGap = EndingRingStats.PassionGap;
+            passion++;
         }
 
         public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genDust, ref PlayerDeathReason damageSource)
         {
-            if (!Equipped || Player.whoAmI != Main.myPlayer || Player.HasBuff<EndingRingRest>())
+            if (Tier == null || Player.whoAmI != Main.myPlayer || Player.HasBuff<EndingRingRest>())
                 return true;
 
             bool set = Player.GetModPlayer<HalluPlayer>().SetTier == 2;
-            int life = Math.Max(1, Player.statLifeMax2 * EndingRingStats.ReviveLifePercent / 100);
+            PowerDamage = Tier.PowerDamage;
+            int life = Math.Max(1, Player.statLifeMax2 * Tier.ReviveLifePercent / 100);
             Player.statLife = life;
             Player.HealEffect(life);
-            Player.SetImmuneTimeForAllTypes(EndingRingStats.ImmuneTicks);
-            Player.AddBuff(ModContent.BuffType<EndingRingPower>(), 60 * (set ? EndingRingStats.PowerSecondsSet : EndingRingStats.PowerSeconds));
-            Player.AddBuff(ModContent.BuffType<EndingRingRest>(), 60 * (set ? EndingRingStats.CooldownSecondsSet : EndingRingStats.CooldownSeconds));
+            Player.SetImmuneTimeForAllTypes(Tier.ImmuneTicks);
+            Player.AddBuff(ModContent.BuffType<EndingRingPower>(), 60 * (set ? Tier.PowerSecondsSet : Tier.PowerSeconds));
+            Player.AddBuff(ModContent.BuffType<EndingRingRest>(), 60 * (set ? Tier.CooldownSecondsSet : Tier.CooldownSeconds));
             playSound = genDust = false;
 
             SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.2f }, Player.Center);
@@ -210,7 +269,7 @@ namespace fisola.Content.Hallucination.Ouro
         public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
         {
             buffName = L.Safe("buff.endingPower.name");
-            tip = L.Safe("buff.endingPower.tip", EndingRingStats.PowerDamage);
+            tip = L.Safe("buff.endingPower.tip", Main.gameMenu ? EndingRingStats.Ring.PowerDamage : Main.LocalPlayer.GetModPlayer<EndingRingPlayer>().PowerDamage);
         }
     }
 

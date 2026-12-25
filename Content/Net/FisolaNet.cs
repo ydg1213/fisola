@@ -8,7 +8,7 @@ namespace fisola.Content.Net
 {
     // ================================================================
     //  멀티플레이 메시지 번호 (첫 바이트). 모든 메시지는 FisolaMod.HandlePacket에서 여기로 나뉩니다.
-    //  10: 보스 처치 기록 / 11: 플레이어의 결말 선택 / 12: 할루시네이션 바이옴이 생겼다는 알림 / 13: 장착한 진주 / 14: 우로보로스를 불러 달라는 부탁
+    //  10: 보스 처치 기록 / 11: 플레이어의 결말 선택 / 12: 할루시네이션 바이옴이 생겼다는 알림 / 13: 장착한 진주 / 14: 우로보로스를 불러 달라는 부탁 / 15: 정보의 바다 보스를 불러 달라는 부탁
     //  (0~2는 예전에 바이옴을 지우고 되살리던 번호. 멀티에서는 바이옴이 사라지지 않으므로 없앴습니다)
     // ================================================================
     public static class FisolaNet
@@ -18,6 +18,7 @@ namespace fisola.Content.Net
         public const byte HalluSpawned = 12;
         public const byte PearlSync = 13;
         public const byte CallOuroboros = 14;
+        public const byte CallSeaBoss = 15;
 
         public static ModPacket Packet(byte type)
         {
@@ -48,6 +49,12 @@ namespace fisola.Content.Net
                     bool first = reader.ReadBoolean();
                     if (Main.netMode == NetmodeID.Server)
                         Hallucination.Ouro.Ouroboros.Summon(Main.player[whoAmI], first);
+                    break;
+                case CallSeaBoss:
+                    bool altlinde = reader.ReadBoolean();
+                    Microsoft.Xna.Framework.Vector2 from = reader.ReadVector2();
+                    if (Main.netMode == NetmodeID.Server)
+                        Hallucination.Sea.SeaBoss.Summon(Main.player[whoAmI], altlinde, from);
                     break;
             }
         }

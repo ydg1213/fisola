@@ -1,3 +1,7 @@
+I've updated multiplayer compatibility, but I couldn't test it with real players due to a no-friend issue.
+
+
+
 [ Boss Checklist ]
 ※ 이 모드는 Boss Checklist 모드와 꼭 함께 사용해 주세요. (문로드 이후 보스를 판정하는 데 쓰입니다)
 ※ Please make sure to use this mod together with Boss Checklist. (It is used to identify post-Moon Lord bosses.)
@@ -13,17 +17,7 @@ A note to those who dislike AI-generated content
 
 English isn't my first language, so I wrote this with the help of Claude (an AI).
 
-I'm currently unemployed. I can't afford to commission an artist, and I don't know how to draw or make pixel art myself.
 
-Once I find a proper job and start earning some money, I plan to replace all of the art in this mod with work made by human artists.
-
-That plan won't change, even as AI gets better at the things it still struggles with (for example, the clothes looking unnatural in this mod's outfit feature).
-
-But to be honest, I'm not doing this for you. I'm doing it for myself.
-
-I like AI-generated art, but I've also truly loved enjoying art made by people ever since I started elementary school.
-
-I sometimes jokingly call this mod my "self-indulgent slop," and I want to make it richer in every way I can.
 
 조작설정에서 돌진키와 스킬키를 설정할 수 있습니다. 
 맵에 들어가서 고래친구를 우클릭하고 대화를 완료하면 무기를 받습니다.
@@ -47,5 +41,12 @@ Hud의 두번째 기능 진주 소켓이 추가되었습니다.
 0.1.7
 외형변경기능 개발중이에요.
 
-0.1.8
-번역.
+0.2 버전
+슬롭이 온다
+
+0.2.2 버전
+할루시네이션 퀘스트라인에 보스 우로보로스 추가
+시대의 벽과 우로보로스를 포함해 무기 성장라인 조정
+
+0.2.2.3
+퀘스트라인 확장 (미완성)

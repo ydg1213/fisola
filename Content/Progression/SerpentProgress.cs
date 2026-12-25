@@ -177,6 +177,8 @@ namespace fisola
         public override void LoadData(TagCompound tag)
         {
             defeated = new HashSet<string>(tag.GetList<string>("defeated"));
+            if (defeated.Remove("Asmodeus"))
+                defeated.Add(Content.Hallucination.Sea.SeaLoot.AsmoKey);   // 이름이 Asmodeius로 바뀌기 전의 처치 기록
             if (tag.ContainsKey("keptLevel"))
             {
                 keptLevel = tag.GetInt("keptLevel");
@@ -264,7 +266,7 @@ namespace fisola
 
             string key = npc.type == ModContent.NPCType<Content.Hallucination.Boss.WallOfEra>() ? "WallOfEra"
                 : npc.type == ModContent.NPCType<Content.Hallucination.Ouro.Ouroboros>() ? Content.Hallucination.Ouro.OuroQuest.BossKey
-                : GetKey(npc);
+                : Content.Hallucination.Sea.SeaLoot.KeyOf(npc) ?? GetKey(npc);
             string group = key ?? GroupOf(npc);
             if (group == null)
                 return;

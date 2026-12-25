@@ -72,6 +72,56 @@ Items: {
 		Tooltip: ""
 	}
 
+	AsmodeiusBag: {
+		DisplayName: Treasure Bag (Asmodeius)
+		Tooltip: ""
+	}
+
+	AltlindeBag: {
+		DisplayName: Treasure Bag (Altlinde)
+		Tooltip: ""
+	}
+
+	DespairTear: {
+		DisplayName: Tear of Despair
+		Tooltip: ""
+	}
+
+	PassionTooth: {
+		DisplayName: Sawtooth of Passion
+		Tooltip: ""
+	}
+
+	SunkenBell: {
+		DisplayName: Sunken Bell
+		Tooltip: ""
+	}
+
+	UndyingEmber: {
+		DisplayName: Undying Ember
+		Tooltip: ""
+	}
+
+	ThirdStep: {
+		DisplayName: The Third Step - Not Laying It All Down
+		Tooltip: ""
+	}
+
+	FourthStep: {
+		DisplayName: The Fourth Step - No Boundaries
+		Tooltip: ""
+	}
+
+	BeyondWall: {
+		DisplayName: Beyond the Wall
+		Tooltip: ""
+	}
+
+	BoundlessRing: {
+		DisplayName: The Boundless Ring
+		Tooltip: ""
+	}
+
 	VoidCall: {
 		DisplayName: Call of the Void
 		Tooltip: ""
@@ -208,14 +258,31 @@ Projectiles: {
 	OuroScale.DisplayName: Tail-Biting Fang
 	OuroEye.DisplayName: Tail-Biting Fang
 	OuroMinion.DisplayName: Little Ouroboros
+	AsmoTear.DisplayName: Tear
+	AsmoLance.DisplayName: Tentacle
+	AsmoJelly.DisplayName: Jellyfish
+	AsmoCrown.DisplayName: Crown of Thorns
+	AsmoGaze.DisplayName: Gaze
+	AltFlame.DisplayName: Flame
+	AltWave.DisplayName: Blazing Slash
+	AltSword.DisplayName: Great Saw
+	AltWarn.DisplayName: Warning
+	AltArc.DisplayName: Warning
+	AltBlade.DisplayName: Wing Blade
+	AltPillar.DisplayName: Pillar of Fire
 }
 
 NPCs: {
-	SleepingGirl.DisplayName: Sleeping Girl
+	SleepingGirl.DisplayName: Fisola
 	Halu.DisplayName: Halu
 	WallOfEra.DisplayName: Wall of the Era
 	Ouroboros.DisplayName: Ouroboros
 	OuroborosBody.DisplayName: Ouroboros
+	AsmodeiusBoss.DisplayName: Asmodeius
+	AltlindeBoss.DisplayName: Altlinde
+	AsmodeiusVisitor.DisplayName: Asmodeius
+	AsmodeiusResident.DisplayName: Asmodeius
+	AltlindeResident.DisplayName: Altlinde
 }
 
 Buffs: {
@@ -265,9 +332,15 @@ Conditions: {
 	GiftQuest: During the quest "The First Step"
 	OuroQuest: During the quest "The Second Step"
 	OuroMet: After meeting Ouroboros
+	AsmoOpen: After meeting Asmodeius
+	AltOpen: After meeting Altlinde
+	ThirdStep: During the quest "The Third Step"
+	FourthStep: During the quest "The Fourth Step"
 }
 
 BossChecklist: {
 	WallOfEra.SpawnInfo: After finishing the Hallucination quest, talk to Halu to receive the summoning item "Slop". Use it to summon the Wall of the Era.
 	Ouroboros.SpawnInfo: Give Halu "The First Step", then talk to her again and answer her question. Afterwards, craft the Call of the Void at an Ancient Manipulator to face Ouroboros again.
+	AsmodeiusBoss.SpawnInfo: After finishing the quest "The Second Step", talk to the stranger at the spawn point. Afterwards, craft the Sunken Bell at an Ancient Manipulator to face Asmodeius again.
+	AltlindeBoss.SpawnInfo: After finishing the quest "The Third Step", talk to Fisola. Afterwards, craft the Undying Ember at an Ancient Manipulator to face Altlinde again.
 }

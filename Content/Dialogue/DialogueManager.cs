@@ -61,6 +61,9 @@ namespace fisola.Content.Dialogue
             [""] = new BoxStyle { Path = BoxTexturePath, Left = TextLeft, Right = TextRight, Top = TextTop, Bottom = TextBottom, Text = TextColor },
             // 할루 전용: 어두운 홀로그램 창 (dialog_halu.png, 1096x277)
             [DialogueEntry.Halu] = new BoxStyle { Path = "fisola/Content/Dialogue/dialog_halu", Left = 0.31f, Right = 0.87f, Top = 0.33f, Bottom = 0.84f, Text = new Color(175, 238, 255), Glitch = true },
+            // 아스모데이우스 / 알트린데 전용 (dialog_asmo.png, dialog_alt.png, 1096x324)
+            [DialogueEntry.Asmo] = new BoxStyle { Path = "fisola/Content/Dialogue/dialog_asmo", Left = 0.36f, Right = 0.94f, Top = 0.32f, Bottom = 0.86f, Text = new Color(232, 218, 255) },
+            [DialogueEntry.Alt] = new BoxStyle { Path = "fisola/Content/Dialogue/dialog_alt", Left = 0.36f, Right = 0.94f, Top = 0.32f, Bottom = 0.86f, Text = new Color(255, 226, 205) },
             // 플레이어의 대사: 단순한 창 + 내 캐릭터의 모습
             [DialogueEntry.Self] = new BoxStyle { Plain = true, Left = 0.06f, Right = 0.94f, Top = 0.30f, Bottom = 0.88f, Text = Color.White },
         };
@@ -347,12 +350,10 @@ namespace fisola.Content.Dialogue
             DialoguePlayer dp = p.GetModPlayer<DialoguePlayer>();
 
             // 1) NPC 우클릭 대화
-            string speaker = rightClick ? HoveredSpeaker(p) : null;
+            string speaker = rightClick && !p.GetModPlayer<FeedHudPlayer>().HudOpen ? HoveredSpeaker(p) : null;
             if (speaker != null)
             {
-                DialogueEntry pick = DialogueDatabase.All
-                    .FirstOrDefault(e => e.Trigger == DialogueTrigger.Talk && e.Speaker == speaker && CanShow(e, p, dp));
-                Start(pick);
+                TalkTo(p, speaker);
                 return;
             }
 
@@ -365,25 +366,37 @@ namespace fisola.Content.Dialogue
             }
         }
 
-        // 마우스 아래에 있는 대화 가능한 NPC ("fisola" / "halu", 없으면 null)
+        // 말을 걸었을 때 나올 대화 (없으면 null)
+        static DialogueEntry PickTalk(Player p, string speaker)
+        {
+            DialoguePlayer dp = p.GetModPlayer<DialoguePlayer>();
+            return DialogueDatabase.All.FirstOrDefault(e => e.Trigger == DialogueTrigger.Talk && e.Speaker == speaker && CanShow(e, p, dp));
+        }
+
+        public static bool HasTalk(Player p, string speaker) => PickTalk(p, speaker) != null;
+
+        // 할 말이 있으면 대화를 시작하고, 피솔라에게 할 말이 없으면 HUD를 엶
+        static void TalkTo(Player p, string speaker)
+        {
+            DialogueEntry pick = PickTalk(p, speaker);
+            if (pick != null)
+                Start(pick);
+            else if (speaker == DialogueEntry.Fisola)
+                p.GetModPlayer<FeedHudPlayer>().SetHud(true);
+        }
+
+        // 마우스 아래에 있는 대화 가능한 NPC의 이름 (없으면 null). 이 플레이어에게 보이지 않는 NPC는 건너뜀
         static string HoveredSpeaker(Player p)
         {
-            int sleeper = ModContent.NPCType<SleepingGirl>();
-            int halu = ModContent.NPCType<Hallucination.Halu>();
             Point mouse = DialoguePlayer.MouseWorld.ToPoint();
-
-            for (int i = 0; i < Main.maxNPCs; i++)
+            foreach (NPC npc in Main.ActiveNPCs)
             {
-                NPC npc = Main.npc[i];
-                if (!npc.active || (npc.type != sleeper && npc.type != halu))
+                if (npc.ModNPC is not ITalkNpc talker || !talker.VisibleTo(p))
                     continue;
-                if (npc.type == halu && Hallucination.Restore.RestoreQuest.HaluGoneFor(p))
-                    continue;   // 이 플레이어에게는 사라진 할루
-
                 Rectangle hit = npc.Hitbox;
                 hit.Inflate(12, 12);
                 if (hit.Contains(mouse) && Vector2.Distance(p.Center, npc.Center) <= TalkRange)
-                    return npc.type == halu ? DialogueEntry.Halu : DialogueEntry.Fisola;
+                    return talker.Speaker;
             }
             return null;
         }
@@ -508,7 +521,7 @@ namespace fisola.Content.Dialogue
 
             // 유전자 변이 중이면 변이 그림(예: SorrowPredator.png)으로 교체
             string path = string.Format(PortraitPathFormat, portraitName);
-            bool fisola = current == null || current.Speaker == DialogueEntry.Fisola;   // 변이·옷은 피솔라에게만
+            bool fisola = current == null || current.Box == null;   // 변이·옷은 피솔라에게만 (기본 대화창 = 피솔라의 대사)
             Texture2D t = fisola ? WardrobeLayers.Base(path, MutationArt.Pick(path, asset.Value)) : asset.Value;
             float uiH = Main.screenHeight / Main.UIScale;
 

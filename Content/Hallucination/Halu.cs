@@ -12,8 +12,12 @@ namespace fisola.Content.Hallucination
 {
     // 동공 방에 있는 정보의 바다 소녀. 맞지 않고, 동공 방에서 천천히 떠다닙니다.
     // 우클릭하면 전용 대화창으로 대화합니다. (대사는 DialogueDatabase.cs의 Halu_ 항목)
-    public class Halu : ModNPC
+    public class Halu : ModNPC, ITalkNpc
     {
+        public string Speaker => DialogueEntry.Halu;
+        // 결말에서 할루를 지운 플레이어에게는 복구 퀘스트를 마칠 때까지 보이지 않음
+        public bool VisibleTo(Player player) => !Restore.RestoreQuest.HaluGoneFor(player);
+
         public override string Texture => "fisola/Content/Hallucination/NPCs/Halu";
 
         // ===== 조정하기 쉬운 숫자들 =====
@@ -52,7 +56,7 @@ namespace fisola.Content.Hallucination
             NPC.timeLeft = NPC.activeTime;
             Lighting.AddLight(NPC.Center, 0.10f, 0.30f, 0.36f);
             if (Main.netMode != NetmodeID.Server)
-                NPC.ShowNameOnHover = !Restore.RestoreQuest.HaluGoneFor(Main.LocalPlayer);   // 사라진 플레이어에게는 이름도 안 보임
+                NPC.ShowNameOnHover = VisibleTo(Main.LocalPlayer);   // 사라진 플레이어에게는 이름도 안 보임
 
             // 바이옴이 없는 월드라면 (다른 모드 등으로 소환된 경우) 조용히 사라짐
             if (Main.netMode != NetmodeID.MultiplayerClient && !HalluWorld.Generated)
@@ -68,7 +72,7 @@ namespace fisola.Content.Hallucination
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             // 멀티: 결말에서 할루를 지운 플레이어에게는 보이지 않음 (복구 퀘스트를 마치면 다시 보임)
-            if (Restore.RestoreQuest.HaluGoneFor(Main.LocalPlayer))
+            if (!VisibleTo(Main.LocalPlayer))
                 return false;
             Texture2D tex = TextureAssets.Npc[Type].Value;
             float t = Main.GlobalTimeWrappedHourly;

@@ -12,13 +12,15 @@ namespace fisola.Content.Projectiles
     {
         protected abstract bool IsBig { get; }
         protected abstract DamageClass ShotClass { get; }
+        protected virtual float DefenseTaken => 1f;   // 적의 방어력을 얼마나 받는지
 
         // 그림에서 머리(날아가는 쪽 끝)가 있는 위치 (가로 0~1). 꼬리가 왼쪽, 머리가 오른쪽인 그림 기준
         const float HeadFracX = 0.72f;
 
         public override void SetDefaults()
         {
-            int size = IsBig ? 96 : 56;
+            // 판정 크기는 검기(small_slash 80 / big_slash 192)와 같음. 작으면 부채꼴로 쏜 탄이 덜 맞아서 검보다 약해짐
+            int size = IsBig ? 192 : 80;
             Projectile.width = size;
             Projectile.height = size;
             Projectile.friendly = true;
@@ -53,6 +55,7 @@ namespace fisola.Content.Projectiles
         // 프로비던스 패시브: 표식 없이 확률로 피해 증가
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
+            modifiers.DefenseEffectiveness *= DefenseTaken;
             if (Projectile.owner == Main.myPlayer)
                 SerpentForm.ApplyProvidence(Main.player[Projectile.owner], ref modifiers);
         }
@@ -90,6 +93,7 @@ namespace fisola.Content.Projectiles
         public override string Texture => "fisola/Content/Projectiles/magic_orb_small";
         protected override bool IsBig => false;
         protected override DamageClass ShotClass => DamageClass.Magic;
+        protected override float DefenseTaken => 0.5f;   // 절반 피해로 두 배를 쏘므로 방어력도 절반만 받아야 검기와 같음
     }
 
     public class magic_orb_big : SerpentShot
@@ -97,5 +101,6 @@ namespace fisola.Content.Projectiles
         public override string Texture => "fisola/Content/Projectiles/magic_orb_big";
         protected override bool IsBig => true;
         protected override DamageClass ShotClass => DamageClass.Magic;
+        protected override float DefenseTaken => 0.5f;   // 절반 피해로 두 배를 쏘므로 방어력도 절반만 받아야 검기와 같음
     }
 }

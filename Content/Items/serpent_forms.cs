@@ -1,4 +1,5 @@
 using fisola.Content.Locale;
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -123,7 +124,7 @@ namespace fisola.Items
         protected override int AltHoldType => ModContent.ProjectileType<SerpentGunCharge>();
         static int BarrageType => ModContent.ProjectileType<SerpentGunBarrage>();
         protected override string AltTooltip =>
-            L.F("tip.alt.gun", 60 / SerpentAlt.BarrageInterval, SerpentAlt.BarrageTicks / 60f, (int)(SerpentAlt.BarrageDamageRatio * 100));
+            L.F("tip.alt.gun", 60 / SerpentAlt.BarrageInterval, SerpentAlt.BarrageTicks / 60f, (int)Math.Round(SerpentAlt.BarrageRatio(Main.LocalPlayer.GetModPlayer<SerpentPlayer>().Level) * 100));
 
         protected override bool CanStartAlt(Player player) =>
             base.CanStartAlt(player) && !player.GetModPlayer<SerpentAltPlayer>().GunLoaded
@@ -201,9 +202,24 @@ namespace fisola.Items
         public override SerpentFormKind Form => SerpentFormKind.Summon;
         public override string Texture => "fisola/Content/Items/serpent_summon";
 
-        // 소환수 피해 = 큰 검기(무기 공격력 x BigDamageRatio)의 1/3
-        public const float MinionDamageOfBig = 1f / 3f;
-        public static float MinionDamageRatio => BigDamageRatio * MinionDamageOfBig;
+        // ===== 소환수 피해 =====
+        // 몇 마리든 채찍과 함께 쓰면 검과 비슷한 초당 피해가 되도록, 수가 늘면 한 마리의 피해가 줄어듦
+        //  전체 피해는 마릿수의 MinionGrowth 제곱에 비례 (1 = 마릿수만큼 늘어남, 0 = 늘지 않음)
+        const float MinionBase = 1.5f;       // 한 마리뿐일 때: 무기 공격력의 150%
+        const float MinionGrowth = 0.4f;
+        // 한 마리가 전체에서 차지하는 몫 (1마리 = 1, 10마리 = 0.25)
+        public static float MinionShare(int count) => (float)Math.Pow(Math.Max(1, count), MinionGrowth - 1f);
+        // 한 마리의 피해 (무기 공격력에 대한 비율)
+        public static float MinionRatio(Player player, int count) =>
+            MinionBase * MinionShare(count) * SerpentAlt.Growth(player.GetModPlayer<SerpentPlayer>().Level);
+
+        // 소환수에 저장할 피해. 게임이 소환 공격력 보너스를 매번 곱하므로, 이미 곱해진 만큼을 미리 빼 둠
+        public static int MinionOriginalDamage(Player player, int weaponDamage, int count)
+        {
+            StatModifier bonus = player.GetTotalDamage(DamageClass.Summon);
+            float scale = Math.Max(0.01f, bonus.Additive * bonus.Multiplicative);
+            return Math.Max(1, (int)Math.Round(weaponDamage * MinionRatio(player, count) / scale));
+        }
         const int ManaCost = 0;   // 소환 마나 소모 (필요하면 올리세요)
 
         public override void SetStaticDefaults()
@@ -274,9 +290,10 @@ namespace fisola.Items
 
             player.AddBuff(Item.buffType, 2);
 
-            int minionDamage = (int)(damage * MinionDamageRatio);
+            int count = player.ownedProjectileCounts[type] + 1;
+            int minionDamage = (int)(damage * MinionRatio(player, count));
             Projectile p = Projectile.NewProjectileDirect(source, position, Vector2.Zero, type, minionDamage, knockback, Main.myPlayer);
-            p.originalDamage = minionDamage;
+            p.originalDamage = MinionOriginalDamage(player, damage, count);
             return false;
         }
 
@@ -290,7 +307,7 @@ namespace fisola.Items
                     line.Text = L.F("tip.passive.summon", (int)(SerpentForm.ProvidenceChance * 100), (int)(QuenchMarkNPC.DamageBonus * 100));
             }
             tooltips.Add(new TooltipLine(Mod, "SerpentForm",
-                L.F("form.line.summon", (int)(MinionDamageRatio * 100))));
+                L.F("form.line.summon", (int)Math.Round(MinionRatio(Main.LocalPlayer, Main.LocalPlayer.ownedProjectileCounts[ModContent.ProjectileType<serpent_minion>()]) * 100))));
         }
 
         public override void AddRecipes() { }

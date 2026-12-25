@@ -22,6 +22,7 @@ namespace fisola.Content.Hallucination.Ouro
     //   - 이 NPC는 머리이고, 몸 마디(OuroborosBody)들은 머리의 상태로 자기 자리를 계산합니다.
     //   1페이즈 (100~50%): 구르기, ∞ 모양, 가두기, 바퀴살 레이저
     //   2페이즈 (50~0%):  공격이 끝날 때마다 방금 쓴 공격이 '깨진 모습'으로 한 번 더 반복됨
+    //   체력이 75%, 50%, 25%가 될 때마다 금빛 보호막을 두르고, 풀릴 때까지 공격만 합니다.
     //   처음 만날 때(할루의 질문 직후)는 대사를 하는 동안 싸움이 시작되지 않습니다.
     // ================================================================
     [AutoloadBossHead]
@@ -34,6 +35,9 @@ namespace fisola.Content.Hallucination.Ouro
         public const int BodyDamage = 100;
         const int ProjDamage = 72;                 // 비늘·눈·레이저 피해 (게임이 난이도에 맞춰 키움)
         const float Phase2At = 0.5f;
+        // 보호막: 체력이 이 비율에 닿을 때마다 GuardTicks 동안 무적 (60 = 1초). 한 번에 큰 피해를 줘도 건너뛸 수 없음
+        static readonly float[] GuardAt = { 0.75f, 0.5f, 0.25f };
+        const int GuardTicks = 600;
         public const int Segments = 60;            // 머리를 포함한 마디 수
         const float Spacing = 46f;                 // 마디 사이 거리
         const float Perimeter = Segments * Spacing;
@@ -71,9 +75,12 @@ namespace fisola.Content.Hallucination.Ouro
         Act lastAttack;
         float dashAngle, dashLeft;
         int dashStep, rolls;
+        int guard;             // 보호막이 남은 시간
+        int guardsUsed;        // 지금까지 두른 보호막 수
 
         public bool Broken => broken;
         public bool Phase2 => phase2;
+        public bool Guarded => guard > 0;
 
         // 방금 쓴 공격의 기록 (서버 / 싱글). 2페이즈에서 깨진 모습으로 다시 나옴
         struct Note { public int Time; public Vector2 Offset, Velocity; public int Kind; public float Angle; }
@@ -175,6 +182,72 @@ namespace fisola.Content.Hallucination.Ouro
         // 깨진 구르기에서는 마디가 둘씩 번갈아 비어 있음 (그 틈으로 지나갈 수 있음)
         public bool SegmentSolid(int index) => Ghost < 0.15f && !(broken && State == Act.Roll && index / 6 % 2 == 1);
 
+        // ================= 보호막 =================
+        int GuardLife(int index) => Math.Max(1, (int)(NPC.lifeMax * GuardAt[index]));
+
+        // 다음 보호막이 뜨는 체력 아래로는 한 번에 깎이지 않게 함 (머리와 마디가 함께 씀)
+        internal void CapHit(ref NPC.HitModifiers modifiers)
+        {
+            modifiers.ModifyHitInfo += (ref NPC.HitInfo info) =>
+            {
+                if (guardsUsed >= GuardAt.Length)
+                    return;
+                info.InstantKill = false;
+                info.Damage = Math.Min(info.Damage, Math.Max(1, NPC.life - GuardLife(guardsUsed)));
+            };
+        }
+
+        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers) => CapHit(ref modifiers);
+
+        // 지금 내려갈 수 있는 가장 낮은 체력: 보호막 중이면 그 보호막의 체력, 아니면 다음 보호막의 체력
+        int LifeFloor => Guarded ? GuardLife(guardsUsed - 1) : guardsUsed < GuardAt.Length ? GuardLife(guardsUsed) : 0;
+
+        // 멀티에서 늦게 도착한 피해처럼 CapHit을 거치지 않은 피해도 여기서 되돌림
+        void HoldLife()
+        {
+            if (NPC.life >= LifeFloor)
+                return;
+            NPC.life = LifeFloor;
+            NPC.netUpdate = true;
+        }
+
+        public override bool CheckDead()
+        {
+            if (LifeFloor <= 0)
+                return true;
+            HoldLife();
+            return false;
+        }
+
+        void UpdateGuard()
+        {
+            if (Server && guard <= 0 && State != Act.Intro && guardsUsed < GuardAt.Length && NPC.life <= GuardLife(guardsUsed))
+            {
+                guardsUsed++;
+                guard = GuardTicks;
+                NPC.netUpdate = true;
+            }
+            if (guard > 0)
+            {
+                if (State == Act.Transition)
+                    guard = GuardTicks;      // 페이즈가 바뀌는 연출이 끝난 뒤부터 셈
+                else
+                    guard--;
+            }
+            if (!Main.dedServ && Guarded != guardShown)
+            {
+                guardShown = Guarded;
+                SoundEngine.PlaySound(Guarded ? SoundID.Item29 with { Pitch = -0.5f, Volume = 1.2f } : SoundID.Item27 with { Pitch = -0.4f, Volume = 1.3f }, RingCenter);
+                for (int i = 0; i < Segments; i += 2)
+                {
+                    Dust d = Dust.NewDustPerfect(SegmentCenter(i), DustID.GoldFlame, Main.rand.NextVector2Circular(6f, 6f), 0, default, 1.8f);
+                    d.noGravity = true;
+                }
+            }
+            NPC.dontTakeDamage = Guarded || State == Act.Intro || State == Act.Transition;
+        }
+        bool guardShown;
+
         // ================= AI =================
         public override void AI()
         {
@@ -205,6 +278,7 @@ namespace fisola.Content.Hallucination.Ouro
                 return;
             }
 
+            HoldLife();
             Timer++;
             switch (State)
             {
@@ -216,6 +290,7 @@ namespace fisola.Content.Hallucination.Ouro
                 case Act.Echo: Echo(); break;
                 case Act.Transition: Transition(); break;
             }
+            UpdateGuard();
         }
 
         // 고리를 움직이고 머리를 제자리에 놓음 (spin = 이번 프레임에 도는 양, 한 바퀴 = 1)
@@ -298,7 +373,6 @@ namespace fisola.Content.Hallucination.Ouro
         // ---- 등장 ----
         void Intro()
         {
-            NPC.dontTakeDamage = true;
             Shape(OuroPath.Circle);
             Resize(0.8f, 0.03f);
             Ghost = Math.Max(0.2f, 1f - Timer / 90f);   // 0.15보다 커서 부딪혀도 아프지 않음
@@ -314,7 +388,6 @@ namespace fisola.Content.Hallucination.Ouro
                 SoundEngine.PlaySound(SoundID.Zombie105 with { Pitch = -0.6f, Volume = 0.7f }, NPC.Center);
             if (Timer >= (FirstMeeting ? SpeechTicks : ShortIntroTicks))
             {
-                NPC.dontTakeDamage = false;
                 SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.3f }, NPC.Center);
                 Enter(Order[0]);
             }
@@ -324,7 +397,6 @@ namespace fisola.Content.Hallucination.Ouro
         // ---- 페이즈 전환: 몸이 어긋나기 시작함 ----
         void Transition()
         {
-            NPC.dontTakeDamage = true;
             phase2 = true;
             broken = false;
             tape.Clear();
@@ -336,7 +408,6 @@ namespace fisola.Content.Hallucination.Ouro
                 SoundEngine.PlaySound(SoundID.Item122 with { Pitch = -0.5f + Timer * 0.005f, Volume = 1.1f }, NPC.Center);
             if (Timer >= TransitionTicks)
             {
-                NPC.dontTakeDamage = false;
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                 Cycle = 0;
                 Enter(Order[0]);
@@ -604,6 +675,7 @@ namespace fisola.Content.Hallucination.Ouro
             w.Write(phase2); w.Write(broken);
             w.Write(dashAngle); w.Write(dashLeft);
             w.Write((byte)dashStep); w.Write((byte)rolls);
+            w.Write((short)guard); w.Write((byte)guardsUsed);
         }
 
         public override void ReceiveExtraAI(BinaryReader r)
@@ -616,6 +688,7 @@ namespace fisola.Content.Hallucination.Ouro
             phase2 = r.ReadBoolean(); broken = r.ReadBoolean();
             dashAngle = r.ReadSingle(); dashLeft = r.ReadSingle();
             dashStep = r.ReadByte(); rolls = r.ReadByte();
+            guard = r.ReadInt16(); guardsUsed = r.ReadByte();
             ready = true;
         }
 
@@ -663,6 +736,16 @@ namespace fisola.Content.Hallucination.Ouro
                 sb.Draw(tex, pos + new Vector2(split, 0f), frame, new Color(50, 230, 255, 0) * 0.5f * alpha, rot, origin, scale, SpriteEffects.None, 0f);
             }
             sb.Draw(tex, pos, frame, c, rot, origin, scale, SpriteEffects.None, 0f);
+
+            if (Guarded)
+            {
+                // 보호막: 금빛 테두리가 몸을 따라 흐르고, 풀리기 1초 전부터 빠르게 깜빡임
+                float glow = guard < 60 ? (guard / 6 % 2 == 0 ? 0.75f : 0.15f)
+                    : 0.45f + 0.25f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 5f - index * 0.45f);
+                Color gold = new Color(255, 200, 80, 0) * glow * Math.Max(alpha, 0.45f);
+                for (int i = 0; i < 4; i++)
+                    sb.Draw(tex, pos + (MathHelper.PiOver2 * i).ToRotationVector2() * 4f, frame, gold, rot, origin, scale, SpriteEffects.None, 0f);
+            }
         }
     }
 
@@ -724,6 +807,8 @@ namespace fisola.Content.Hallucination.Ouro
         public override bool CheckActive() => false;   // 멀리 있어도 혼자 사라지지 않음
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) => false;
         public override bool CanHitPlayer(Player target, ref int cooldownSlot) => Head?.SegmentSolid(Index) == true;
+
+        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers) => Head?.CapHit(ref modifiers);
 
         public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
         {

@@ -18,6 +18,9 @@ namespace fisola.Content.Projectiles
     // 우클릭은 에너지를 쓰지 않으며, 차징 시간으로 균형을 잡았습니다.
     public static class SerpentAlt
     {
+        // 검은 레벨 9부터 검기가 늘어 크게 강해지므로, 총의 연사와 소환수도 같은 때에 강해지게 맞춤
+        public static float Growth(int level) => level >= 9 ? 1f : 0.7f;
+
         // 검: 차징 후 거대 물결 검기 (검기 개수 증가 효과는 받지 않음, 항상 1개)
         public const int WaveChargeTicks = 72;        // 1.2초
         public const float WaveDamageRatio = 5f;      // 무기 공격력의 500% (큰 검기는 200%)
@@ -29,13 +32,14 @@ namespace fisola.Content.Projectiles
         public const int GunChargeTicks = 60;         // 1초
         public const int BarrageInterval = 6;         // 6틱마다 1발 = 초당 10발
         public const int BarrageTicks = 120;          // 최대 2초
-        public const float BarrageDamageRatio = 2f;    // 발당 무기 공격력의 200%
+        const float BarrageDamageRatio = 1.7f;        // 발당 무기 공격력의 170% (레벨 9 이후)
+        public static float BarrageRatio(int level) => BarrageDamageRatio * Growth(level);
         public const float BarrageSpeed = 17f;
         public const int BarrageCooldown = 0;         // 재사용 대기시간 없음
 
         // 지팡이: 캐스팅 후 누르는 동안 레이저
         public const int LaserCastTicks = 40;         // 약 0.7초
-        public const float LaserDamageRatio = 0.7f;   // 한 번 맞을 때 무기 공격력의 70%
+        public const float LaserDamageRatio = 0.9f;   // 한 번 맞을 때 무기 공격력의 90% (검의 우클릭과 비슷한 초당 피해)
         public const int LaserHitCooldown = 10;       // 같은 적을 10틱마다 (초당 6회)
         public const int LaserManaCost = 5;           // 이만큼을
         public const int LaserManaInterval = 12;      // 12틱마다 소모 (초당 25)
@@ -398,7 +402,7 @@ namespace fisola.Content.Projectiles
                     Vector2 dir = Aim;
                     Vector2 muzzle = Owner.MountedCenter + dir * 40f;
                     Vector2 vel = dir.RotatedByRandom(0.03f) * SerpentAlt.BarrageSpeed;
-                    int dmg = (int)(Projectile.damage * SerpentAlt.BarrageDamageRatio);
+                    int dmg = (int)(Projectile.damage * SerpentAlt.BarrageRatio(Owner.GetModPlayer<SerpentPlayer>().Level));
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), muzzle, vel,
                         ModContent.ProjectileType<gun_barrage_bullet>(), dmg, Projectile.knockBack, Projectile.owner);
                     SoundEngine.PlaySound(SoundID.Item11 with { Volume = 0.7f, PitchVariance = 0.15f }, Owner.Center);

@@ -17,8 +17,8 @@ namespace fisola.Content.Dialogue
         public Func<Player, bool> Condition;    // null이면 항상 가능
         public Action<Player> OnComplete;       // 마지막 단락 뒤에 클릭해서 대화가 끝났을 때 실행
         public bool Once;                       // true면 한 번 본 뒤에는 다시 나오지 않음
-        public string Speaker;                  // 우클릭으로 말을 거는 NPC ("fisola" = 잠자는 소녀, "halu" = 할루)
-        public string Box;                      // 대화창 종류 (null = 기본, "halu" = 할루 전용, "self" = 플레이어)
+        public string Speaker;                  // 우클릭으로 말을 거는 NPC (ITalkNpc.Speaker와 짝)
+        public string Box;                      // 대화창 종류 (null = 기본, "halu" = 할루, "asmo" = 아스모데이우스, "alt" = 알트린데, "self" = 플레이어)
 
         // 선택지 (마지막 단락에서 버튼으로 표시). 고른 번호(0부터)가 OnChoice로 전달됩니다.
         // 번역은 dlg.(Id).c0, dlg.(Id).c1 ... 키로 넣습니다.
@@ -28,6 +28,8 @@ namespace fisola.Content.Dialogue
         public const string Fisola = "fisola";
         public const string Halu = "halu";
         public const string Self = "self";      // 플레이어 자신의 대사 (단순한 대화창 + 내 캐릭터)
+        public const string Asmo = "asmo";      // 아스모데이우스
+        public const string Alt = "alt";        // 알트린데
 
         public DialogueEntry(string id, DialogueTrigger trigger, string[] pages,
             Func<Player, bool> condition = null, Action<Player> onComplete = null, bool once = true,

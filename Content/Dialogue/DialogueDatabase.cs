@@ -1,5 +1,6 @@
 using fisola.Content.Locale;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using fisola.Items;
@@ -9,6 +10,7 @@ using fisola.Content.Quest;
 using fisola.Content.Hallucination;
 using fisola.Content.Hallucination.Restore;
 using fisola.Content.Hallucination.Ouro;
+using fisola.Content.Hallucination.Sea;
 
 namespace fisola.Content.Dialogue
 {
@@ -18,7 +20,8 @@ namespace fisola.Content.Dialogue
         // 대사에 {player}를 쓰면 플레이어 이름으로 바뀌고, \n은 줄바꿈입니다.
         // 실제로 보이는 대사는 Content/Lang/Strings.tsv 의 dlg.(대화 Id).(번호) 줄입니다. (여기 한국어는 표에 그 줄이 없을 때만 쓰임)
         // [Sleep] 같은 표정 태그는 여기에서만 읽습니다.
-        public static readonly List<DialogueEntry> All = new List<DialogueEntry>
+        // 정보의 바다 퀘스트(아스모데이우스, 알트린데)의 대화는 Hallucination/Sea/SeaTalk.cs에 있습니다.
+        public static readonly List<DialogueEntry> All = SeaTalk.Entries().Concat(new List<DialogueEntry>
         {
             // ── 첫 대화: 끝나면 serpent 지급 ──
             new DialogueEntry("FirstMeet", Talk,
@@ -206,10 +209,7 @@ namespace fisola.Content.Dialogue
                 new[] { "[Happy](이제 이걸 가져다 주자!)" },
                 condition: p => GiftQuest.Started(p) && GiftQuest.Made(p)),
 
-            // ── 평소 대화 (맨 아래, 반복 가능) ──
-            new DialogueEntry("Idle", Talk,
-                new[] { "[Sleep](헤헤...)" },
-                once: false),
+            // 피솔라에게 위의 대화가 하나도 없을 때는 대화 대신 HUD가 열림 (DialogueManager.TalkTo)
 
             // ══ 할루 (할루시네이션 바이옴의 동공 방, 전용 대화창) ══
             // 첫 대화: 끝나면 Slop 세트 지급 + 퀘스트 시작 (HUD 6번째 칸)
@@ -332,7 +332,7 @@ namespace fisola.Content.Dialogue
             new DialogueEntry("Halu_End3", Talk,
                 new[] { "[HaluCalm]... 적어도 저는, 당신이 스스로 살아가길 바랍니다." },
                 onComplete: HalluEnding.RequestErase, speaker: "halu_end", box: DialogueEntry.Halu),
-        };
+        }).ToList();
 
         static bool Seen(Player p, string id) => p.GetModPlayer<DialoguePlayer>().Seen(id);
 

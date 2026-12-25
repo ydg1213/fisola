@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using fisola.Content.Locale;
 using Terraria.DataStructures;
@@ -78,8 +79,28 @@ namespace fisola.Content.Hud
             }
         }
 
+        bool typing;           // 지난 프레임에 채팅·표지판·전체 지도가 열려 있었는지 (그걸 닫은 ESC로 HUD까지 닫히지 않게)
+        bool holdInventory;    // HUD를 닫은 ESC에서 손을 뗄 때까지 인벤토리가 열리지 않게
+
+        static bool Typing => Main.drawingPlayerChat || Main.editSign || Main.mapFullscreen;
+
+        // ESC를 방금 눌렀는지. 인벤토리 키를 다른 키나 게임패드로 바꿨다면 그 키도 같이 봄
+        static bool ClosePressed()
+        {
+            if (Main.keyState.IsKeyDown(Keys.Escape))
+                return !Main.oldKeyState.IsKeyDown(Keys.Escape);
+            return PlayerInput.Triggers.JustPressed.Inventory;
+        }
+
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
+            if (HudOpen && !Typing && !typing && ClosePressed())
+            {
+                holdInventory = true;
+                SetHud(false);
+                return;
+            }
+
             ModKeybind key = FeedHudSystem.ToggleKey;
             if (key == null || !key.JustPressed)
                 return;
@@ -108,6 +129,13 @@ namespace fisola.Content.Hud
         // ===== 조작 정지 =====
         public override void SetControls()
         {
+            if (Player.whoAmI == Main.myPlayer)
+                typing = Typing;
+            if (holdInventory)
+            {
+                holdInventory = PlayerInput.Triggers.Current.Inventory || Main.keyState.IsKeyDown(Keys.Escape);
+                Player.controlInv = false;
+            }
             if (!HudOpen)
                 return;
 

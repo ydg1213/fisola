@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 using fisola.Content.Hallucination;
 using fisola.Content.Hallucination.Restore;
 using fisola.Content.Hallucination.Ouro;
+using fisola.Content.Hallucination.Sea;
 using fisola.Content.Locale;
 
 namespace fisola.Content.Hud
@@ -31,7 +32,7 @@ namespace fisola.Content.Hud
         static readonly Rectangle Area = new Rectangle(323, 166, 1449, 408);
         const float PortraitWidthRatio = 0.22f;   // 왼쪽 초상화 칸이 차지하는 비율
 
-        static Asset<Texture2D> icon, calm, smile;
+        static Asset<Texture2D> icon, calm, smile, asmo, alt;
 
         static float Scale => FeedHudSystem.PanelScale;
 
@@ -42,6 +43,8 @@ namespace fisola.Content.Hud
             icon = Req(IconPath);
             calm = Req(PortraitCalm);
             smile = Req(PortraitSmile);
+            asmo = Req("fisola/Content/Dialogue/Portraits/Asmodeius");
+            alt = Req("fisola/Content/Dialogue/Portraits/Altlinde");
         }
 
         static Asset<Texture2D> Req(string path) =>
@@ -49,14 +52,16 @@ namespace fisola.Content.Hud
 
         public override void Unload()
         {
-            icon = calm = smile = null;
+            icon = calm = smile = asmo = alt = null;
         }
 
         static void DrawButtonIcon(SpriteBatch sb, Rectangle button, bool hover, bool unlocked, bool cleared)
         {
             if (icon == null || !icon.IsLoaded)
                 return;
-            if (OuroQuest.Open(Main.LocalPlayer))   // 가장 나중 퀘스트의 완료 여부로 표시
+            if (SeaQuest.Open(Main.LocalPlayer))   // 가장 나중 퀘스트의 완료 여부로 표시
+                cleared = SeaQuest.FourthDone(Main.LocalPlayer);
+            else if (OuroQuest.Open(Main.LocalPlayer))
                 cleared = OuroQuest.Done(Main.LocalPlayer);
             else if (GiftQuest.Started(Main.LocalPlayer))
                 cleared = GiftQuest.Done(Main.LocalPlayer);
@@ -71,6 +76,12 @@ namespace fisola.Content.Hud
 
         static void Draw(SpriteBatch sb, Player player, Point mouse, float textScale)
         {
+            if (SeaQuest.Open(player))
+            {
+                if (SeaQuest.ThirdDone(player)) DrawFourth(sb, player, textScale);
+                else DrawThird(sb, player, textScale);
+                return;
+            }
             if (OuroQuest.Open(player))
             {
                 DrawOuro(sb, player, textScale);
@@ -272,6 +283,75 @@ namespace fisola.Content.Hud
             Step(sb, ref y, x, lineH, ts, done, L.T("gift.step.give"), null);
 
             string hint = done ? L.T("dlg.Ouro_Halu.0") : met ? L.T("ouro.hint") : L.T("ouro.hint.first");
+            FText.DrawBorderString(sb, hint, new Vector2(x, a.Bottom - 8f * sc), done ? new Color(175, 238, 255) : new Color(170, 190, 215),
+                textScale * 0.72f, 0f, 1f);
+        }
+
+        // ---- 아스모데이우스 퀘스트 [세 번째 계단] ----
+        static void DrawThird(SpriteBatch sb, Player player, float textScale)
+        {
+            bool met = SeaQuest.Met(player, false), won = SeaQuest.Won(player, false);
+            bool made = SeaQuest.ThirdMade(player);
+            int tears = Math.Min(player.CountItem(ModContent.ItemType<DespairTear>()), SeaQuest.TearCost);
+            Sheet(sb, textScale, asmo, met, "sea3.title", false, new[]
+            {
+                (met, L.T("sea3.step.talk"), null),
+                (won, L.T("sea3.step.beat"), met && !won ? L.T("sea3.retry") : null),
+                (made, L.T("sea3.step.craft"), won && !made ? L.F("sea3.recipe", tears, SeaQuest.TearCost) : null),
+                (false, L.T("sea3.step.give"), made ? L.T("sea3.bring") : null),
+            }, L.T(!met ? "sea3.hint.first" : !won ? "sea3.hint.beat" : "sea3.hint.give"));
+        }
+
+        // ---- 알트린데 퀘스트 [네 번째 계단] ----
+        static void DrawFourth(SpriteBatch sb, Player player, float textScale)
+        {
+            bool met = SeaQuest.Met(player, true), won = SeaQuest.Won(player, true), done = SeaQuest.FourthDone(player);
+            bool made = done || won && player.HasItem(ModContent.ItemType<FourthStep>());
+            int teeth = Math.Min(player.CountItem(ModContent.ItemType<PassionTooth>()), SeaQuest.ToothCost);
+            int iron = Math.Min(player.CountItem(ItemID.IronBar) + player.CountItem(ItemID.LeadBar), SeaQuest.IronCost);
+            int luminite = Math.Min(player.CountItem(ItemID.LunarBar), SeaQuest.LuminiteCost);
+            Sheet(sb, textScale, alt, met, "sea4.title", done, new[]
+            {
+                (met, L.T("sea4.step.talk"), null),
+                (won, L.T("sea4.step.beat"), met && !won ? L.T("sea4.retry") : null),
+                (made, L.T("sea4.step.craft"), won && !made ? L.F("sea4.recipe", teeth, SeaQuest.ToothCost, iron, SeaQuest.IronCost, luminite, SeaQuest.LuminiteCost) : null),
+                (done, L.T("sea4.step.give"), made && !done ? L.T("sea4.bring") : null),
+            }, done ? L.T("dlg.Sea_AltAfter.1") : L.T(!met ? "sea4.hint.first" : !won ? "sea4.hint.beat" : "sea4.hint.give"));
+        }
+
+        // 퀘스트 한 장: 왼쪽 초상화(만나기 전에는 그림자) + 제목 + 단계 + 아래 안내
+        static void Sheet(SpriteBatch sb, float textScale, Asset<Texture2D> portrait, bool met, string title, bool done,
+            (bool done, string text, string detail)[] steps, string hint)
+        {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle one = new Rectangle(0, 0, 1, 1);
+            Rectangle a = FeedHudSystem.Scaled(Area);
+            float sc = Scale;
+
+            Rectangle pr = new Rectangle(a.X, a.Y, (int)(a.Width * PortraitWidthRatio), a.Height);
+            sb.Draw(pixel, pr, one, new Color(10, 30, 45) * 0.55f);
+            if (portrait != null && portrait.IsLoaded)
+            {
+                Texture2D t = portrait.Value;
+                float s = Math.Min((pr.Height - 8f * sc) / t.Height, (pr.Width - 8f * sc) / t.Width);
+                sb.Draw(t, new Vector2(pr.Center.X, pr.Bottom - 4f * sc), null, met ? Color.White : new Color(8, 12, 24), 0f,
+                    new Vector2(t.Width / 2f, t.Height), s, SpriteEffects.None, 0f);
+            }
+
+            float x = pr.Right + 24f * sc;
+            float y = a.Y + 8f * sc;
+            float right = a.Right - 10f * sc;
+            FText.DrawBorderString(sb, L.T(title), new Vector2(x, y), new Color(130, 235, 255), textScale * 1.35f);
+            FText.DrawBorderString(sb, done ? L.T("hallu.done") : L.T("hallu.sub"), new Vector2(right, y + 10f * sc),
+                done ? new Color(255, 220, 120) : new Color(180, 205, 230), textScale * 0.8f, 1f, 0f);
+            y += FText.LineSpacing * textScale * 1.35f + 6f * sc;
+            sb.Draw(pixel, new Rectangle((int)x, (int)y, (int)(right - x), Math.Max(1, (int)(2f * sc))), one, new Color(90, 220, 240) * 0.5f);
+            y += 12f * sc;
+
+            float lineH = FText.LineSpacing * textScale * 0.92f;
+            foreach (var step in steps)
+                Step(sb, ref y, x, lineH, textScale * 0.9f, step.done, step.text, step.detail);
+
             FText.DrawBorderString(sb, hint, new Vector2(x, a.Bottom - 8f * sc), done ? new Color(175, 238, 255) : new Color(170, 190, 215),
                 textScale * 0.72f, 0f, 1f);
         }
