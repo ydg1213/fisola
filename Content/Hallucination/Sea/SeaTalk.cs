@@ -50,23 +50,25 @@ namespace fisola.Content.Hallucination.Sea
                 (Fisola, new[] { "[Surprise](큰일이야! 하늘에 사는 친구한테서 긴급 연락이 왔어! 당장 가 보자!)" })),
             // 보호막을 치는 알트린데 앞에서 (SeaSiege가 시작함)
             Scene(SeaQuest.SiegeId, Talk, Inner, null, SeaSiege.Break,
-                (Asmo, new[]
-                {
-                    "[Asmodeius]저 놈은 가장 말이 안 통하는 놈이야.",
-                    "[Asmodeius]정보에서 태어나 놓고는, 열정없는 놈들을 몰살시키겠다고 떠들더니, 나중엔 자기까지 죽겠다나?",
-                    "[Asmodeius]스스로 열정이 넘치면서 말이지.",
-                }),
-                (Halu, new[] { "[HaluCalm]버티는 건 거의 한계에요. 자, 당신 차례입니다." })),
+                (Asmo, new[] { "[Asmodeius]왔니? 여기가 나 말고도 다른 이들의 눈에도 띈 모양이구나." }),
+                (Alt, new[] { "[Altlinde]비켜라! 이곳도 이미 가짜가 너무 많아! 전부 쓸어버려야 해!" }),
+                (Self, new[] { "여기 가짜가 어딨다는거냐?" }),
+                (Alt, new[] { "[Altlinde]나, 너, 우리. 끝에 가면 전부 재가 되어야 해. 진실된 열정을 가진 이들에게 세계를 돌려주겠다!" }),
+                (Halu, new[] { "[HaluCalm]보호막은 곧 깨져요. 이제 당신 차례입니다." })),
             Scene(SeaQuest.SiegeAgainId, Talk, Inner, null, SeaSiege.Break,
-                (Halu, new[] { "[HaluCalm]버티는 건 거의 한계에요. 자, 당신 차례입니다." })),
+                (Halu, new[] { "[HaluCalm]보호막은 곧 깨져요. 이제 당신 차례입니다." })),
             // 보스전이 끝난 뒤 (어디서든 자동으로)
             Scene(SeaQuest.AltAfterId, Auto, Inner, p => SeaQuest.AfterFight(p, true), SeaQuest.AnnounceFourth,
-                (Alt, new[] { "[Altlinde]너희들... 그래! 열정이 여기 있었구나!", "[Altlinde]내 생각을 바꿔줘서 고맙다!" })),
+                (Alt, new[] { "[Altlinde]어떻게... 어떻게... 남에게나 기대는 가짜들이..." }),
+                (Self, new[] { "열정이라고 했었지? 네가 정말 열정을 믿는다면, 열정으로 함께 뭉친 이들을 모욕하지 마." }),
+                (Alt, new[] { "[Altlinde]그런가.. 내가 틀렸다는 건가..." }),
+                (Self, new[] { "너도 살아가야지." })),
             // 할루 곁의 알트린데: 네 번째 계단을 건네면 끝나는 고리가 경계 없는 고리로 바뀜
             Scene(SeaQuest.FourthId, Talk, Alt, SeaQuest.CanGiveFourth, SeaQuest.GiveFourth, once: true,
-                (Alt, new[] { "[Altlinde]너희들... 그래! 열정이 여기 있었구나!" })),
+                (Alt, new[] { "[Altlinde]고맙다! 친구." })),
+            // 인사말이라 퀘스트를 마친 뒤에도 계속 나옴
             Scene("Sea_AltIdle", Talk, Alt, SeaQuest.AltTalks, SeaQuest.RemindRing,
-                (Alt, new[] { "[Altlinde]너희들... 그래! 열정이 여기 있었구나!" })),
+                (Alt, new[] { "[Altlinde]고맙다! 친구." })),
         }.SelectMany(s => s).ToList();
 
         static List<DialogueEntry> Scene(string id, DialogueTrigger trigger, string speaker, Func<Player, bool> condition, Action<Player> end,

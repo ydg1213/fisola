@@ -5,6 +5,8 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using fisola.Content.Hallucination.Ouro;
+using fisola.Content.Hallucination.Sea;
 using fisola.Content.Locale;
 
 namespace fisola.Content.Hallucination
@@ -14,6 +16,7 @@ namespace fisola.Content.Hallucination
     //   - Slop: 할루와의 첫 대화 보상으로만 얻음
     //   - Singularity: 고대 조작기에서 Slop 부위 + 루나 파편 4종 + 루미나이트 주괴로 제작
     //     세 부위를 모두 만들면 할루시네이션 퀘스트가 끝납니다.
+    //     투구는 두 번 더 강화됨: Singularity 투구 → 무너지지 않을 정신 → 가치 있는 생각 (셋 다 Singularity 세트로 판정)
     //   - 입었을 때의 모습: Items 폴더의 …_Head / _Body / _Legs.png (없으면 아래 LookItem 바닐라 갑옷 모습으로 대신함)
     // ================================================================
     public abstract class HalluArmorPiece : ModItem
@@ -29,6 +32,7 @@ namespace fisola.Content.Hallucination
         protected abstract string TipKey { get; }
         protected abstract object[] TipArgs { get; }
         public abstract bool Singularity { get; }
+        protected virtual (string key, Color color)? Flavor => null;    // 마지막 설명 줄
 
         public override string Texture => "fisola/Content/Hallucination/Items/" + ImageName;
 
@@ -72,8 +76,8 @@ namespace fisola.Content.Hallucination
             if (insert >= 0) tooltips.Insert(insert + 1, tip);
             else tooltips.Add(tip);
 
-            if (!Singularity)
-                tooltips.Add(new TooltipLine(Mod, "HalluFlavor", L.T("tip.slop.flavor")) { OverrideColor = new Color(150, 220, 235) });
+            if (Flavor is (string key, Color color))
+                tooltips.Add(new TooltipLine(Mod, "HalluFlavor", L.T(key)) { OverrideColor = color });
         }
 
         public override bool PreDrawTooltip(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
@@ -106,6 +110,7 @@ namespace fisola.Content.Hallucination
         public const int LegsDamage = 6, LegsSpeed = 10;
         // 세트 보너스 (들고 있는 무기 종류에 맞춰)
         public const int MeleeSpeed = 12, MeleeDefense = 6, AmmoSave = 25, ManaCost = 15, Minions = 1;
+        public static (string, Color)? Flavor => ("tip.slop.flavor", new Color(150, 220, 235));
     }
 
     [AutoloadEquip(EquipType.Head)]
@@ -120,6 +125,7 @@ namespace fisola.Content.Hallucination
         protected override string TipKey => "tip.arm.dmgCrit";
         protected override object[] TipArgs => new object[] { SlopStats.HeadDamage, SlopStats.HeadCrit };
         public override bool Singularity => false;
+        protected override (string, Color)? Flavor => SlopStats.Flavor;
 
         public override void UpdateEquip(Player player)
         {
@@ -148,6 +154,7 @@ namespace fisola.Content.Hallucination
         protected override string TipKey => "tip.arm.dmgManaMinion";
         protected override object[] TipArgs => new object[] { SlopStats.BodyDamage, SlopStats.BodyMana, SlopStats.BodyMinions };
         public override bool Singularity => false;
+        protected override (string, Color)? Flavor => SlopStats.Flavor;
 
         public override void UpdateEquip(Player player)
         {
@@ -169,6 +176,7 @@ namespace fisola.Content.Hallucination
         protected override string TipKey => "tip.arm.dmgSpeed";
         protected override object[] TipArgs => new object[] { SlopStats.LegsDamage, SlopStats.LegsSpeed };
         public override bool Singularity => false;
+        protected override (string, Color)? Flavor => SlopStats.Flavor;
 
         public override void UpdateEquip(Player player)
         {
@@ -181,6 +189,8 @@ namespace fisola.Content.Hallucination
     public static class SingularityStats
     {
         public const int HeadDamage = 12, HeadCrit = 10;
+        public const int MindDamage = 17, MindCrit = 14, MindEndure = 5;             // 무너지지 않을 정신 (Endure: 받는 피해 감소 %)
+        public const int ThoughtDamage = 23, ThoughtCrit = 18, ThoughtEndure = 8;    // 가치 있는 생각
         public const int BodyDamage = 12, BodyMana = 60, BodyMinions = 2;
         public const int LegsDamage = 9, LegsSpeed = 15, LegsMinions = 1;
         // 세트 보너스 (Slop의 두 배) + 정보 붕괴
@@ -194,6 +204,8 @@ namespace fisola.Content.Hallucination
         public static readonly int[] HeadCost = { 3, 8 };
         public static readonly int[] BodyCost = { 5, 16 };
         public static readonly int[] LegsCost = { 4, 12 };
+        // 투구 강화 재료
+        public const int MindBars = 30, MindAnguish = 25, ThoughtPassion = 25;
     }
 
     public abstract class SingularityPiece : HalluArmorPiece
@@ -225,18 +237,26 @@ namespace fisola.Content.Hallucination
         protected override Slot Part => Slot.Head;
         protected override int Defense => 22;
         protected override int LookItem => ItemID.VortexHelmet;
-        protected override string TipKey => "tip.arm.dmgCrit";
-        protected override object[] TipArgs => new object[] { SingularityStats.HeadDamage, SingularityStats.HeadCrit };
+        protected override string TipKey => Endure > 0 ? "tip.arm.dmgCritEndure" : "tip.arm.dmgCrit";
+        protected override object[] TipArgs => new object[] { Damage, Crit, Endure };
         protected override int SlopType => ModContent.ItemType<SlopHelmet>();
         protected override int[] Cost => SingularityStats.HeadCost;
 
+        // 강화된 투구는 이 숫자들과 만드는 법만 바꿈
+        protected virtual int Damage => SingularityStats.HeadDamage;
+        protected virtual int Crit => SingularityStats.HeadCrit;
+        protected virtual int Endure => 0;
+
         public override void UpdateEquip(Player player)
         {
-            player.GetDamage(DamageClass.Generic) += SingularityStats.HeadDamage / 100f;
-            player.GetCritChance(DamageClass.Generic) += SingularityStats.HeadCrit;
+            player.GetDamage(DamageClass.Generic) += Damage / 100f;
+            player.GetCritChance(DamageClass.Generic) += Crit;
+            player.endurance += Endure / 100f;
         }
 
-        public override bool IsArmorSet(Item head, Item body, Item legs) => IsSet<SingularityHelmet, SingularityBreastplate, SingularityLeggings>(head, body, legs);
+        // 머리 자리가 이 투구 자신이면 됨: 강화된 투구도 같은 세트로 판정
+        public override bool IsArmorSet(Item head, Item body, Item legs) =>
+            head.type == Type && body.type == ModContent.ItemType<SingularityBreastplate>() && legs.type == ModContent.ItemType<SingularityLeggings>();
 
         public override void UpdateArmorSet(Player player)
         {
@@ -244,6 +264,47 @@ namespace fisola.Content.Hallucination
                 SingularityStats.ManaCost, SingularityStats.Minions, SingularityStats.CollapseChance, SingularityStats.CollapseDamage);
             player.GetModPlayer<HalluPlayer>().SetTier = 2;
         }
+    }
+
+    // [무너지지 않을 정신] 금 간 자리를 금으로 메운 투구
+    [AutoloadEquip(EquipType.Head)]
+    public class UnbreakingMind : SingularityHelmet
+    {
+        protected override string ImageName => "UnbreakingMind";
+        protected override int Defense => 28;
+        protected override int Price => Item.sellPrice(gold: 22);
+        protected override int Damage => SingularityStats.MindDamage;
+        protected override int Crit => SingularityStats.MindCrit;
+        protected override int Endure => SingularityStats.MindEndure;
+        protected override (string, Color)? Flavor => ("tip.UnbreakingMind.flavor", new Color(200, 170, 255));
+
+        public override void AddRecipes() =>
+            CreateRecipe()
+                .AddIngredient<SingularityHelmet>()
+                .AddIngredient<InfoBar>(SingularityStats.MindBars)
+                .AddIngredient<AntAnguish>(SingularityStats.MindAnguish)
+                .AddTile(TileID.LunarCraftingStation)
+                .Register();
+    }
+
+    // [가치 있는 생각] 열정이 볏처럼 타오르는 투구
+    [AutoloadEquip(EquipType.Head)]
+    public class WorthyThought : SingularityHelmet
+    {
+        protected override string ImageName => "WorthyThought";
+        protected override int Defense => 34;
+        protected override int Price => Item.sellPrice(gold: 30);
+        protected override int Damage => SingularityStats.ThoughtDamage;
+        protected override int Crit => SingularityStats.ThoughtCrit;
+        protected override int Endure => SingularityStats.ThoughtEndure;
+        protected override (string, Color)? Flavor => ("tip.WorthyThought.flavor", new Color(255, 200, 140));
+
+        public override void AddRecipes() =>
+            CreateRecipe()
+                .AddIngredient<UnbreakingMind>()
+                .AddIngredient<ThePassion>(SingularityStats.ThoughtPassion)
+                .AddTile(TileID.LunarCraftingStation)
+                .Register();
     }
 
     [AutoloadEquip(EquipType.Body)]

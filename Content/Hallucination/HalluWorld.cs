@@ -23,6 +23,7 @@ namespace fisola.Content.Hallucination
     //   - 월드에 하나뿐이고 멀티에서는 모두가 함께 씁니다. 누가 어떤 결말을 골라도 멀티에서는 사라지지 않습니다.
     //   - 양쪽 눈꼬리의 통로(눈물샘)로 들어가면 가운데 동공 방에 할루가 있습니다.
     //   - 바이옴 블럭은 골렘을 잡은 뒤부터 부술 수 있습니다.
+    //   - 지도에는 가 보지 않아도 항상 보입니다. (HalluMap.cs)
     // ================================================================
     public class HalluWorld : ModSystem
     {
@@ -229,14 +230,18 @@ namespace fisola.Content.Hallucination
         }
 
         // ===== 눈 모양 만들기 =====
-        static float HalfHeight(int lx)
+        internal static float HalfHeight(int lx)
         {
             float u = Math.Abs((lx - EyeW / 2f) / (EyeW / 2f));
             if (u >= 1f) return 0f;
             return LidHeight * (1f - (float)Math.Pow(u, LidCurve));
         }
 
-        static void Build(int ex, int ey)
+        // 눈을 이루는 칸 하나 (눈 왼쪽 위 기준 좌표). Tile = -1이면 빈 칸, Wall = 0이면 벽 없음
+        public readonly record struct Cell(int X, int Y, int Tile, int Wall);
+
+        // 눈 전체의 모양. 월드에 짓는 일(Build)과 지도에 표시하는 일(HalluMap)이 함께 씀
+        public static IEnumerable<Cell> Cells()
         {
             int shell = ModContent.TileType<HalluShellTile>();
             int sclera = ModContent.TileType<ScleraCrystalTile>();
@@ -257,10 +262,6 @@ namespace fisola.Content.Hallucination
 
                 for (int ly = 0; ly < EyeH; ly++)
                 {
-                    int x = ex + lx, y = ey + ly;
-                    if (!WorldGen.InWorld(x, y, 10))
-                        continue;
-
                     int dx = lx - cx, dy = ly - cy;
                     float r = (float)Math.Sqrt(dx * dx + dy * dy);
                     bool inEye = lx >= 0 && lx < EyeW && Math.Abs(dy) <= hh;
@@ -296,15 +297,7 @@ namespace fisola.Content.Hallucination
                     if (!inEye && !tunnelEdge)
                         continue;
 
-                    Tile t = Main.tile[x, y];
-                    t.ClearEverything();
-                    if (tile >= 0)
-                    {
-                        t.HasTile = true;
-                        t.TileType = (ushort)tile;
-                    }
-                    if (inEye)
-                        t.WallType = (ushort)wall;
+                    yield return new Cell(lx, ly, tile, wall);
                 }
             }
 
@@ -313,19 +306,28 @@ namespace fisola.Content.Hallucination
             {
                 float u = (lash - cx) / (float)cx;
                 int len = 5 + (int)(5 * (1f - Math.Abs(u)));
-                int topY = ey + cy - (int)HalfHeight(lash);
+                int topY = cy - (int)HalfHeight(lash);
                 int dir = Math.Sign(lash - cx);
                 for (int s = 1; s <= len; s++)
+                    yield return new Cell(lash + dir * (s / 3), topY - s, brick, 0);
+            }
+        }
+
+        static void Build(int ex, int ey)
+        {
+            foreach (Cell c in Cells())
+            {
+                int x = ex + c.X, y = ey + c.Y;
+                if (!WorldGen.InWorld(x, y, 10))
+                    continue;
+                Tile t = Main.tile[x, y];
+                t.ClearEverything();
+                if (c.Tile >= 0)
                 {
-                    int x = ex + lash + dir * (s / 3);
-                    int y = topY - s;
-                    if (!WorldGen.InWorld(x, y, 10))
-                        continue;
-                    Tile t = Main.tile[x, y];
-                    t.ClearEverything();
                     t.HasTile = true;
-                    t.TileType = (ushort)brick;
+                    t.TileType = (ushort)c.Tile;
                 }
+                t.WallType = (ushort)c.Wall;
             }
 
             WorldGen.RangeFrame(ex - LipLength - 2, ey - 14, ex + EyeW + LipLength + 2, ey + EyeH + 2);

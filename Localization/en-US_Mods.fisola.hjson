@@ -62,6 +62,16 @@ Items: {
 		Tooltip: ""
 	}
 
+	InfoStone: {
+		DisplayName: Infostone
+		Tooltip: ""
+	}
+
+	InfoBar: {
+		DisplayName: Infostone Bar
+		Tooltip: ""
+	}
+
 	DeadEndPath: {
 		DisplayName: Endlessly Blocked Path
 		Tooltip: ""
@@ -89,6 +99,66 @@ Items: {
 
 	PassionTooth: {
 		DisplayName: Sawtooth of Passion
+		Tooltip: ""
+	}
+
+	Lullaby: {
+		DisplayName: Lullaby of the Deep · Melee
+		Tooltip: ""
+	}
+
+	LullabyRanged: {
+		DisplayName: Lullaby of the Deep · Ranged
+		Tooltip: ""
+	}
+
+	LullabyMagic: {
+		DisplayName: Lullaby of the Deep · Magic
+		Tooltip: ""
+	}
+
+	LullabySummon: {
+		DisplayName: Lullaby of the Deep · Summon
+		Tooltip: ""
+	}
+
+	EmberSaw: {
+		DisplayName: The Saw That Never Cools · Melee
+		Tooltip: ""
+	}
+
+	EmberSawRanged: {
+		DisplayName: The Saw That Never Cools · Ranged
+		Tooltip: ""
+	}
+
+	EmberSawMagic: {
+		DisplayName: The Saw That Never Cools · Magic
+		Tooltip: ""
+	}
+
+	EmberSawSummon: {
+		DisplayName: The Saw That Never Cools · Summon
+		Tooltip: ""
+	}
+
+	AntAnguish: {
+		DisplayName: Anguish of the Ant
+		Tooltip: ""
+	}
+
+	ThePassion: {
+		DisplayName: The Passion
+		Tooltip: ""
+	}
+
+	UnbreakingMind: {
+		DisplayName: The Mind That Will Not Collapse
+		Tooltip: ""
+	}
+
+	WorthyThought: {
+		DisplayName: A Thought Worth Having
 		Tooltip: ""
 	}
 
@@ -258,6 +328,16 @@ Projectiles: {
 	OuroScale.DisplayName: Tail-Biting Fang
 	OuroEye.DisplayName: Tail-Biting Fang
 	OuroMinion.DisplayName: Little Ouroboros
+	LullabyArm.DisplayName: Lullaby of the Deep
+	LullabyTear.DisplayName: Lullaby of the Deep
+	LullabyDrop.DisplayName: Baby Jellyfish
+	LullabyBell.DisplayName: Lullaby of the Deep
+	LullabyMinion.DisplayName: Baby Jellyfish
+	EmberSlash.DisplayName: The Saw That Never Cools
+	EmberWave.DisplayName: The Saw That Never Cools
+	EmberDisc.DisplayName: The Saw That Never Cools
+	EmberPillar.DisplayName: The Saw That Never Cools
+	EmberMinion.DisplayName: Bladewing
 	AsmoTear.DisplayName: Tear
 	AsmoLance.DisplayName: Tentacle
 	AsmoJelly.DisplayName: Jellyfish
@@ -319,6 +399,16 @@ Buffs: {
 	OuroMinionBuff: {
 		Description: A little Ouroboros fights for you
 		DisplayName: Little Ouroboros
+	}
+
+	LullabyMinionBuff: {
+		Description: A sleepy baby jellyfish fights for you
+		DisplayName: Baby Jellyfish
+	}
+
+	EmberMinionBuff: {
+		Description: A bladewing fights for you
+		DisplayName: Bladewing
 	}
 }
 

@@ -89,7 +89,7 @@ namespace fisola.Content.Hallucination.Ouro
         }
     }
 
-    // 우로보로스를 쓰러뜨린 월드인지 (보스 체크리스트의 표시에 사용)
+    // 우로보로스를 쓰러뜨린 월드인지 (보스 체크리스트의 표시에 사용). 처음 쓰러뜨리면 정보석이 생김 (InfoStone.cs)
     public class OuroWorld : ModSystem
     {
         public static bool Downed { get; private set; }
@@ -107,6 +107,7 @@ namespace fisola.Content.Hallucination.Ouro
             Downed = true;
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendData(MessageID.WorldData);
+            InfoStoneWorld.OpenPath();
         }
     }
 

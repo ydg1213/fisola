@@ -59,7 +59,7 @@ namespace fisola.Content.Hallucination.Sea
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot) =>
-            BossDrops.Add(npcLoot, ModContent.ItemType<AltlindeBag>(), (ModContent.ItemType<PassionTooth>(), SeaLoot.ToothAmount));
+            BossDrops.Add(npcLoot, ModContent.ItemType<AltlindeBag>(), SeaLoot.Drops(true));
 
         protected override void MarkDowned() => SeaWorld.MarkDowned(true);
 

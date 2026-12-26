@@ -316,7 +316,7 @@ namespace fisola.Content.Hud
                 (won, L.T("sea4.step.beat"), met && !won ? L.T("sea4.retry") : null),
                 (made, L.T("sea4.step.craft"), won && !made ? L.F("sea4.recipe", teeth, SeaQuest.ToothCost, iron, SeaQuest.IronCost, luminite, SeaQuest.LuminiteCost) : null),
                 (done, L.T("sea4.step.give"), made && !done ? L.T("sea4.bring") : null),
-            }, done ? L.T("dlg.Sea_AltAfter.1") : L.T(!met ? "sea4.hint.first" : !won ? "sea4.hint.beat" : "sea4.hint.give"));
+            }, done ? L.T("dlg.Sea_AltIdle.0") : L.T(!met ? "sea4.hint.first" : !won ? "sea4.hint.beat" : "sea4.hint.give"));
         }
 
         // 퀘스트 한 장: 왼쪽 초상화(만나기 전에는 그림자) + 제목 + 단계 + 아래 안내

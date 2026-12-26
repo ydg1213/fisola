@@ -55,7 +55,7 @@ namespace fisola.Content.Hallucination.Sea
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot) =>
-            BossDrops.Add(npcLoot, ModContent.ItemType<AsmodeiusBag>(), (ModContent.ItemType<DespairTear>(), SeaLoot.TearAmount));
+            BossDrops.Add(npcLoot, ModContent.ItemType<AsmodeiusBag>(), SeaLoot.Drops(false));
 
         protected override void MarkDowned() => SeaWorld.MarkDowned(false);
 

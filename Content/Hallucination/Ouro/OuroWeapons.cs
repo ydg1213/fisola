@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -19,44 +18,10 @@ namespace fisola.Content.Hallucination.Ouro
     //   인벤토리에서 우클릭하면 근접 → 원거리 → 마법 → 소환 순서로 바뀝니다.
     //   네 형태 모두 '나갔다가 처음 자리로 돌아온다'는 하나의 움직임을 씁니다.
     // ================================================================
-    public abstract class OuroWeapon : LocalizedItem
+    public abstract class OuroWeapon : ShiftWeapon
     {
-        protected abstract int NextForm { get; }
-        protected abstract int TopPrefix { get; }        // 이 형태의 가장 좋은 접두사
-        protected abstract void SetForm();
-
-        public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
-
-        public override void SetDefaults()
-        {
-            Item.width = 44;
-            Item.height = 44;
-            Item.noMelee = true;
-            Item.autoReuse = true;
-            Item.knockBack = 4f;
-            Item.rare = ItemRarityID.Red;
-            Item.value = Item.sellPrice(gold: 30);
-            SetForm();
-        }
-
-        public override bool CanRightClick() => true;
-        public override bool ConsumeItem(Player player) => false;
-
-        public override void RightClick(Player player)
-        {
-            int prefix = Item.prefix;
-            Item.ChangeItemType(NextForm);
-            if (prefix > 0)   // 가장 좋은 접두사는 새 형태의 가장 좋은 접두사로, 그 밖은 쓸 수 있으면 그대로
-                Item.Prefix(SerpentForm.IsTopPrefix(prefix) ? ((OuroWeapon)Item.ModItem).TopPrefix : prefix);
-            SoundEngine.PlaySound(SoundID.Item37 with { Pitch = 0.3f });
-        }
-
-        protected override IEnumerable<(string, Color?)> Tip()
-        {
-            yield return (L.T("tip." + Name), null);
-            yield return (L.T("tip.OuroRing.switch"), new Color(130, 235, 255));
-            yield return (L.T("tip.OuroRing.flavor"), new Color(225, 190, 150));
-        }
+        protected override string FlavorKey => "tip.OuroRing.flavor";
+        protected override Color FlavorColor => new Color(225, 190, 150);
     }
 
     // ----- 근접: 고리를 던짐. 커서 근처에서 맴돌며 갈다가 돌아옴 -----

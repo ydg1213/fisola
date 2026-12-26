@@ -58,9 +58,10 @@ namespace fisola.Content.Hallucination.Sea
             Open(p) && !Seen(p, AsmoAfterId) && !Won(p, false) && !NPC.AnyNPCs(ModContent.NPCType<AsmodeiusBoss>());
         public static bool AsmoLivesHere(Player p) => ThirdMade(p);
         public static bool AltLivesHere(Player p) => Seen(p, AltAfterId);
-        // 할루 곁의 두 NPC에게 말을 걸 수 있는지: 계단을 건네 퀘스트를 마치면 이야기가 다시 나오지 않음
+        // 할루 곁의 두 NPC에게 말을 걸 수 있는지: 아스모데이우스는 퀘스트를 마치면 할 말이 없고, 알트린데는 계속 인사함
+        // (지난 이야기는 둘 다 다시 나오지 않음)
         public static bool AsmoTalks(Player p) => AsmoLivesHere(p) && !ThirdDone(p);
-        public static bool AltTalks(Player p) => AltLivesHere(p) && !FourthDone(p);
+        public static bool AltTalks(Player p) => AltLivesHere(p);
 
         // ---- 대화 조건 ----
         public static bool CanMeetAsmo(Player p) => VisitorHere(p) && !Busy(p);
@@ -70,7 +71,7 @@ namespace fisola.Content.Hallucination.Sea
         public static bool CanGiveThird(Player p) =>
             AsmoTalks(p) && p.HasItem(ModContent.ItemType<ThirdStep>()) && AccessorySwap.Has<EraCore>(p);
         public static bool CanGiveFourth(Player p) =>
-            AltTalks(p) && p.HasItem(ModContent.ItemType<FourthStep>()) && AccessorySwap.Has<EndingRing>(p);
+            AltTalks(p) && !FourthDone(p) && p.HasItem(ModContent.ItemType<FourthStep>()) && AccessorySwap.Has<EndingRing>(p);
 
         // ---- 대화가 끝났을 때 ----
         public static void Fight(Player p, bool altlinde, Vector2 from = default)
